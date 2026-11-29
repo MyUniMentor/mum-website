@@ -601,6 +601,76 @@ POSTS = [
   ("Can I still apply for NIFT or NID DAT 2027?", "Yes, this week. NIFT accepts applications with a late fee until 29 November 2026, and the NID B.Des application closes on 30 November 2026 at 11:59 pm. UCEED 2027 registration closed on 10 November 2026.")],
  "related": ["entrance-exam-deadlines-december-2026", "stream-after-class-10", "questions-to-ask-a-university"]
 },
+{
+ "slug": "christ-university-entrance-test-2027",
+ "date": "2026-11-29",
+ "tag": "Entrance exams",
+ "title": "CHRIST Entrance Test 2027: What to Expect | MyUniMentor",
+ "h1": "CHRIST University 2027: entrance test, skill assessment and interview",
+ "desc": "CHRIST University UG 2027: online entrance test on 5 December, skill assessment, micro presentation, interview and final list dates, from the official site.",
+ "read": 6,
+ "lede": "If you applied to CHRIST (Deemed to be University) for a UG programme starting in 2027, December is when your selection happens. There is an online entrance test for some programmes, then a writing task, a 90-second talk and an interview at a venue. Here is what each stage involves and the exact dates, taken from christuniversity.in on 29 November 2026.",
+ "body": """
+<h2>The dates for Selection Process I</h2>
+<p>CHRIST lists one round of UG dates so far, called Selection Process I, on its <a href="https://christuniversity.in/admission/ugpg-selection-process-dates-2027" target="_blank" rel="noopener">official dates page</a>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Date</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><strong>25 Nov 2026, 5 pm</strong></td><td>Applications closed for entrance-test (ET) programmes</td></tr>
+<tr><td><strong>3 Dec 2026, 11 pm</strong></td><td>Entrance test admit card released</td></tr>
+<tr><td><strong>5 Dec 2026</strong></td><td>Online entrance test (time as per your e-admit card)</td></tr>
+<tr><td><strong>6 Dec 2026, 5 pm</strong></td><td>Last day to apply for non-entrance-test programmes</td></tr>
+<tr><td><strong>9 Dec 2026, 11 pm</strong></td><td>Admit card for non-entrance-test programmes</td></tr>
+<tr><td><strong>11–13 Dec 2026</strong></td><td>Skill assessment, micro presentation and interview for ET programmes (at a venue)</td></tr>
+<tr><td><strong>11–12 Dec 2026</strong></td><td>Skill assessment, micro presentation and interview for non-ET programmes (at a venue)</td></tr>
+<tr><td><strong>21 Dec 2026, 10 pm</strong></td><td>Final selection list published</td></tr>
+</tbody></table></div>
+<p>NRI applicants have a separate dates page on the same site. All these dates are also on our <a href="exam-calendar.html">entrance exam calendar</a>.</p>
+
+<h2>Which programmes have an entrance test</h2>
+<p>Not every CHRIST programme has the online test. Each campus publishes its own list of programmes and the stages they use. For Bengaluru Central Campus, the 2027 lists show:</p>
+<ul>
+<li><strong>Entrance test, then skill assessment, micro presentation and interview:</strong> programmes such as BBA, B.Com (all its variants), BHM, the integrated MBA, BCA, BA LLB, BBA LLB, BA Communication and Media, BA Journalism and Digital Media, and BSc in Actuarial Science, Data Science, and Economics, Mathematics and Statistics.</li>
+<li><strong>No entrance test, only skill assessment, micro presentation and interview:</strong> many BA and BSc combinations, such as BA Economics and Sociology, BA Psychology and English, BSc Physics and Chemistry, BSc Computer Science and Mathematics, BSc Life Sciences, and the integrated BA B.Ed and BSc B.Ed.</li>
+<li><strong>Audition as well:</strong> music, performing arts and theatre programmes. Auditions are held only at Bengaluru Central Campus.</li>
+</ul>
+<p>Other campuses (Bengaluru BRC, Kengeri and Yeshwanthpur, Delhi NCR and Pune Lavasa) have their own lists, so check the one for the campus you applied to. If you still want a non-entrance-test programme, you can apply until 6 December 2026, 5 pm.</p>
+
+<h2>Stage 1: the online entrance test</h2>
+<p>The entrance test is online and lasts 90 minutes unless your programme says otherwise. It runs in shifts on 5 December 2026, with one more shift on 6 December for some programmes. Your e-admit card shows your shift and time. CHRIST sends the links to a mock test and the actual test to your registered email, and they also appear on the admit card.</p>
+<p>Because you take the test from home, CHRIST asks that you have a working camera, microphone, power backup and a stable internet connection for the whole test. It also says requests to reschedule will not be accepted under any circumstances. If you applied for two programmes whose tests fall at the same date and time, you write only one test.</p>
+
+<h2>Stage 2: skill assessment, micro presentation and interview</h2>
+<p>These happen in person, at the venue you chose when you applied. Some programmes require you to attend only at a particular campus. According to CHRIST's programme lists:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>What you do</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td><strong>Skill assessment</strong></td><td>Write on a given topic, on no more than one A4 sheet</td><td>Up to 10 minutes</td></tr>
+<tr><td><strong>Micro presentation</strong></td><td>Speak on a topic the panel gives you</td><td>90 seconds</td></tr>
+<tr><td><strong>Personal interview</strong></td><td>A conversation with the panel</td><td>10 minutes</td></tr>
+<tr><td><strong>Audition</strong> (some arts programmes)</td><td>Perform for the panel</td><td>10 minutes</td></tr>
+</tbody></table></div>
+<p>CHRIST recommends that you reach the venue at least 30 minutes before your time. Carry your admit card, all your original marks cards and a photo ID, because you may be asked for them at any stage. Candidates who do not turn up on the stated date and time are marked "Not Selected".</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>The 90-second micro presentation catches many students off guard, because you get the topic on the spot. Practise this week: ask a friend or parent to give you a random everyday topic, take ten seconds to think, then speak for 90 seconds with one clear point, one example and a one-line ending. For the writing task, practise writing a short, well-organised answer in 10 minutes by hand. Both skills help in the interview too.</p></div>
+
+<h2>Admit cards and updates</h2>
+<p>CHRIST says admit cards come out two to three days before each stage, and that the date and time of your selection process are generated by the system. It does not send email or SMS alerts about date and time updates. Check your application status on the CHRIST application portal regularly, because that is where every update about your application appears.</p>
+
+<h2>After the final list</h2>
+<p>The final selection list is due on 21 December 2026 at 10 pm. If you are selected, CHRIST asks you to complete the admission formalities within five working days, or as stated on your Offer of Admission Card. On admission day, you must attend in person with at least one parent and bring all the original documents listed on the offer card, one full set of black-and-white photocopies and two recent passport-size photos with a white background. CHRIST also says the final campus and programme allocation is at the discretion of the university management.</p>
+
+<h2>Plan December around it</h2>
+<p>The CHRIST test on 5 December falls a day before CLAT 2027 (6 December), and the interviews from 11 to 13 December overlap with pre-boards in many schools. If you are taking several exams, read our <a href="entrance-exam-deadlines-december-2026.html">December deadlines guide</a> and our guides to <a href="bba-after-12th.html">BBA</a>, <a href="bcom-hons-after-12th.html">B.Com (Hons)</a> and <a href="law-after-12th.html">law after 12th</a> to compare your options. If you want help preparing for the interview or choosing between offers, <a href="contact.html">book a free counselling session</a>.</p>
+<p>Dates and rules can change. Always confirm on christuniversity.in and your application portal before you act.</p>
+""",
+ "faq": [
+  ("When is the CHRIST University entrance test 2027?", "The online entrance test for UG 2027 is on 5 December 2026, with one more shift on 6 December for some programmes. The admit card comes out on 3 December 2026 at 11 pm and shows your shift and time."),
+  ("Can I still apply to CHRIST University for 2027?", "Applications for entrance-test programmes closed on 25 November 2026. Programmes without an entrance test accept applications until 6 December 2026, 5 pm, according to christuniversity.in."),
+  ("What is the micro presentation at CHRIST University?", "You speak for 90 seconds on a topic the panel gives you. It is held in person along with the skill assessment, a 10-minute writing task on one A4 sheet, and a 10-minute personal interview."),
+  ("When is the CHRIST University final selection list for 2027?", "The final selection list for Selection Process I is published on 21 December 2026 at 10 pm. Selected students must complete admission within five working days, or as stated on the Offer of Admission Card.")],
+ "related": ["entrance-exam-deadlines-december-2026", "questions-to-ask-a-university", "bba-vs-bcom"]
+},
 ]
 
 from content_boards import BOARD_POSTS

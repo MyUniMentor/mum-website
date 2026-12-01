@@ -68,7 +68,7 @@
   "date": "2026-12-20",
   "label": "20 Dec 2026",
   "status": "confirmed",
-  "note": "Last date to apply: 30 Nov 2026.",
+  "note": "Applications closed on 30 Nov 2026.",
   "site": "https://admissions.nid.edu",
   "id": "nid-dat-prelims",
   "auto": [],
@@ -211,13 +211,15 @@
    "com",
    "hum"
   ],
-  "date": "2027-02-10",
-  "label": "Feb–May 2027",
-  "status": "expected",
-  "note": "Not announced yet. NPAT 2026 was held from 10 Feb to 31 May 2026, with registration open from 28 Jan to 26 May 2026.",
+  "date": "2027-03-06",
+  "label": "Mar–May 2027",
+  "status": "confirmed",
+  "note": "Two phases. Phase 1 registration: 30 Nov 2026–15 Feb 2027; tests from 6 Mar 2027. Phase 2 registration: 16 Feb–30 Mar 2027; tests between 9 Apr and 17 May 2027. NMIMS allots each candidate's test date, session and centre; the admit card comes one week before the test.",
   "site": "https://npat.nmims.edu",
   "id": "nmims-npat",
-  "auto": []
+  "auto": [],
+  "deadline": "2027-02-15",
+  "deadline_label": "Register by 15 Feb 2027 (Phase 1)"
  },
  {
   "exam": "Symbiosis SET / SITEEE 2027",

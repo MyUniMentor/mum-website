@@ -40,8 +40,8 @@
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
  "blog": {
-  "date": "2026-11-29",
-  "hash": "8eba6e2200cb04e3f27b6fe9c97a0bdc"
+  "date": "2026-12-02",
+  "hash": "9dfc1bfb94492e81dddf610243d05c1d"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -136,8 +136,8 @@
   "hash": "567457654cf8b2540e19e316a414cb0d"
  },
  "exam-calendar": {
-  "date": "2026-12-01",
-  "hash": "83102dfe8bffe993e07446d802a22db5"
+  "date": "2026-12-02",
+  "hash": "9440815a304825a03767a401a2f03544"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -210,6 +210,10 @@
  "nid-nift-uceed-2027-compared": {
   "date": "2026-11-26",
   "hash": "3548161c2910a0655387d9f91ca4c1d4"
+ },
+ "nmims-npat-2027-guide": {
+  "date": "2026-12-02",
+  "hash": "3baeef46ccd6ddd3aeb753616b801e6c"
  },
  "o-p-jindal-global-university": {
   "date": "2026-11-25",

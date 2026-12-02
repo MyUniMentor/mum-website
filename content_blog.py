@@ -671,6 +671,91 @@ POSTS = [
   ("When is the CHRIST University final selection list for 2027?", "The final selection list for Selection Process I is published on 21 December 2026 at 10 pm. Selected students must complete admission within five working days, or as stated on the Offer of Admission Card.")],
  "related": ["entrance-exam-deadlines-december-2026", "questions-to-ask-a-university", "bba-vs-bcom"]
 },
+{
+ "slug": "nmims-npat-2027-guide",
+ "date": "2026-12-02",
+ "tag": "Entrance exams",
+ "title": "NMIMS NPAT 2027: Dates, Pattern, Retakes | MyUniMentor",
+ "h1": "NMIMS NPAT 2027: dates, test pattern and how retakes work",
+ "desc": "NPAT 2027 registration is open: Phase 1 and 2 dates, the 120-question pattern, eligibility, retakes and NMIMS campuses, from the official NMIMS handbook.",
+ "read": 6,
+ "lede": "NMIMS opened registration for NPAT 2027 on 30 November 2026. NPAT is the entrance test for most of its BBA, B.Com, B.Sc Finance, B.Sc Economics and liberal arts programmes. Here are the dates, the test pattern, who can apply and how the three attempts work, taken from npat.nmims.edu and the official NMIMS admissions handbook for 2027 on 2 December 2026.",
+ "body": """
+<h2>What NPAT is for</h2>
+<p>NPAT is the NMIMS entrance test for undergraduate programmes in commerce, economics, management and liberal arts. According to <a href="https://npat.nmims.edu/" target="_blank" rel="noopener">npat.nmims.edu</a>, it covers:</p>
+<ul>
+<li><strong>Commerce:</strong> BBA, B.Com, B.Sc (Finance), BBA (FinTech) and the integrated BBA-MBA</li>
+<li><strong>Economics:</strong> B.Sc (Economics)</li>
+<li><strong>Liberal arts:</strong> BA (Liberal Arts)</li>
+<li><strong>Branding and advertising:</strong> BBA (Branding &amp; Advertising)</li>
+<li><strong>International studies:</strong> BBA (International Business)</li>
+<li><strong>Management:</strong> BBA (Management &amp; Marketing) and BBA (Finance)</li>
+<li><strong>Hospitality:</strong> BBA (Hospitality Management) and BBA (Tourism Management)</li>
+</ul>
+<p>The NPAT campuses are Mumbai, Navi Mumbai, Bengaluru, Hyderabad, Indore, Chandigarh and Ahmedabad. Not every programme runs at every campus, so check the programme list for each campus in the handbook before you register. You can apply to at most five programmes.</p>
+<p>NMIMS runs separate tests for other courses: NMIMS-CET for B.Tech and B.Pharm, NMIMS-MST for its mathematics, statistics and data science degrees, and NMIMS-LAT for BA LLB and BBA LLB.</p>
+
+<h2>NPAT 2027 dates</h2>
+<p>NPAT 2027 has two phases. These dates are from the official <a href="https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf" target="_blank" rel="noopener">NMIMS UG admissions handbook 2027</a>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Phase 1</th><th>Phase 2</th></tr></thead>
+<tbody>
+<tr><td><strong>Registration</strong></td><td>30 Nov 2026 – 15 Feb 2027</td><td>16 Feb – 30 Mar 2027</td></tr>
+<tr><td><strong>Admit card</strong></td><td>On your dashboard from 26 Feb 2027</td><td>One week before your test</td></tr>
+<tr><td><strong>Tests</strong></td><td>From 6 Mar 2027</td><td>April and May 2027</td></tr>
+</tbody></table></div>
+<p>NMIMS allots each candidate's test date, session and centre, and the NPAT site says rescheduling is not possible. Merit lists and counselling for Phase 1 follow in April 2027, and for Phase 2 in June 2027. NPAT 2027 is also on our <a href="exam-calendar.html">entrance exam calendar</a>, which is updated as dates change.</p>
+
+<h2>The test pattern</h2>
+<p>NPAT is a computer-based test taken at a test centre, not from home. It has three sections and no negative marking:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Questions</th><th>Marks</th></tr></thead>
+<tbody>
+<tr><td>Quantitative Reasoning</td><td>60</td><td>60</td></tr>
+<tr><td>Logical Reasoning</td><td>40</td><td>40</td></tr>
+<tr><td>Verbal Reasoning</td><td>20</td><td>20</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>120</strong></td><td><strong>120</strong></td></tr>
+</tbody></table></div>
+<p>You get 100 minutes for 120 questions, which is under a minute per question. Half the paper is quantitative, so speed with Class 9–10 level arithmetic, percentages, ratios and data interpretation matters a lot. Because wrong answers cost nothing, you should never leave a question blank.</p>
+<p>On test day, carry a printed admit card and a government photo ID. The name on the ID must match the admit card exactly. NMIMS asks candidates to reach the centre at least 30 minutes early.</p>
+
+<h2>Who can apply</h2>
+<p>The handbook sets these main rules for NPAT programmes:</p>
+<ul>
+<li><strong>Marks:</strong> at least 50% aggregate in Class 12 for most programmes. The international business programmes ask for 60% and English as a compulsory subject.</li>
+<li><strong>Maths:</strong> needed (Mathematics or Statistics, passed) for B.Sc Finance, BBA (FinTech), B.Sc Economics and BBA (Finance). Programmes open without maths include BBA, B.Com, BBA (Branding &amp; Advertising), BBA (International Business), BA (Liberal Arts), BBA (Management &amp; Marketing), and the hospitality and tourism BBAs.</li>
+<li><strong>Age:</strong> 25 years at most.</li>
+<li><strong>Class 12 students:</strong> you can apply now and submit your final result before the programme starts.</li>
+</ul>
+<p>NMIMS also accepts SAT and ACT scores for these programmes, as an alternative route for students who have them.</p>
+
+<h2>How attempts and merit work</h2>
+<p>For each test category you can take one main attempt and up to two retakes, so three attempts in all. NMIMS uses your highest score across attempts for merit in each phase. You cannot register twice for the same category; the handbook warns that duplicate registrations can be annulled.</p>
+<p>The merit list is based on the test score, and NMIMS sets the cut-off. Selected candidates then attend counselling, where seats are given by merit, your choices and seat availability. You choose campus preferences when you register, and in Phase 2 you can move up to a preferred campus if your merit and the seats allow it.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>Use the retakes as a plan, not a safety net. Phase 1 tests start in March, when many boards are holding their Class 12 exams, so check your <a href="class-12-board-exams-2027.html">board date sheet</a> before you register and keep the first attempt as a practice run if it lands close to a board paper. Decide on a retake once you see your score. Before the first attempt, do at least three full 100-minute timed papers, and practise switching to the next question quickly when a quant problem takes longer than a minute.</p></div>
+
+<h2>Other management tests to plan around</h2>
+<p>If you want a BBA or an integrated management programme, NPAT is rarely the only test you take. Here is where the others stand on official sites today:</p>
+<ul>
+<li><strong>IPMAT Indore 2027:</strong> IIM Indore will hold the test on 24 April 2027 (afternoon shift). Registration dates are not out yet.</li>
+<li><strong>JIPMAT 2027</strong> (IIM Bodh Gaya and IIM Jammu): not announced yet. The NTA site still shows only the 2026 cycle.</li>
+<li><strong>Symbiosis SET 2027:</strong> not announced yet. SET 2026 was held on 2 and 10 May 2026.</li>
+<li><strong>CUET UG 2027:</strong> not announced yet. It is needed for BBA and B.Com seats at central universities; read our <a href="cuet-guide-class-12.html">CUET guide</a>.</li>
+</ul>
+<p>Our <a href="exam-calendar.html">exam calendar</a> lists all of these and updates when the dates are confirmed. If you are still deciding between commerce degrees, our guides to <a href="bba-after-12th.html">BBA after 12th</a>, <a href="bcom-hons-after-12th.html">B.Com (Hons)</a> and <a href="bba-vs-bcom.html">BBA vs B.Com</a> explain the differences.</p>
+
+<h2>What to do this month</h2>
+<p>Read the handbook for your chosen programmes and campuses, check that you meet the maths and marks rules, and register for Phase 1 before 15 February 2027 if you want the earliest test and the most room for retakes. Keep the email address you register with active, because the admit card and updates come there. If you want help picking programmes, campuses or a test plan, <a href="contact.html">book a free counselling session</a>.</p>
+<p>Dates and rules can change. Always confirm on npat.nmims.edu and the NMIMS handbook before you act.</p>
+""",
+ "faq": [
+  ("When is NMIMS NPAT 2027?", "NPAT 2027 has two phases. Phase 1 registration runs from 30 November 2026 to 15 February 2027, with tests from 6 March 2027. Phase 2 registration runs from 16 February to 30 March 2027, with tests in April and May 2027. NMIMS allots your test date, session and centre."),
+  ("What is the NPAT 2027 exam pattern?", "NPAT is a computer-based test at a test centre with 120 questions in 100 minutes: Quantitative Reasoning (60), Logical Reasoning (40) and Verbal Reasoning (20). Each question carries one mark and there is no negative marking."),
+  ("How many times can I take NPAT?", "You can take one main attempt and up to two retakes per test category, so three attempts in all. NMIMS uses your highest score across attempts for merit in each phase."),
+  ("Do I need maths in Class 12 for NPAT programmes?", "Only for some. Mathematics or Statistics is required for B.Sc Finance, BBA (FinTech), B.Sc Economics and BBA (Finance). BBA, B.Com, BA (Liberal Arts) and several other BBAs are open without maths. Most programmes need at least 50% in Class 12.")],
+ "related": ["bba-vs-bcom", "cuet-guide-class-12", "entrance-exam-deadlines-december-2026"]
+},
 ]
 
 from content_boards import BOARD_POSTS

@@ -756,7 +756,7 @@ def build_home():
     </div>
     <div class="mosaic" data-reveal>{''.join(photo_btn(s) for s in ['beverly-summit-hall','saigrace-summit-corridor','alpine-summit-hall','brooklyn-summit-stalls','olympus-summit-auditorium'])}</div>
     <h3 class="reels-h">Watch the highlights</h3>
-    <ul class="reels" data-hs>{reel_cards([s['name'] for s in SCHOOLS if s.get('reel')][:4])}</ul>
+    <ul class="reels" data-hs>{reel_cards([s['name'] for s in SCHOOLS if s.get('reel')])}</ul>
   </div>
 </section>
 

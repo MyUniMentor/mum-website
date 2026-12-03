@@ -322,10 +322,10 @@ def head_social(fname, title, schema):
     return img, alt, art
 
 # Content Security Policy (meta, since GitHub Pages cannot send headers): only our own files, Firebase, Apps Script and Razorpay may load
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://checkout.razorpay.com; "
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://checkout.razorpay.com https://www.instagram.com; "
        "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; "
        "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com https://www.gstatic.com https://*.razorpay.com https://*.firebaseio.com wss://*.firebaseio.com; "
-       "frame-src https://*.razorpay.com https://*.firebaseapp.com; form-action 'self' https://script.google.com; "
+       "frame-src https://*.razorpay.com https://*.firebaseapp.com https://www.instagram.com; form-action 'self' https://script.google.com; "
        "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 def page(fname, title, desc, active, body, schema=''):

@@ -139,6 +139,18 @@ try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^u[0-
     viewer.addEventListener('close', () => { body.innerHTML = ''; });
     viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   }
+  // Embedded players load once they are actually on screen (Google renders with a tall screen, so it still sees them)
+  const lazyFrames = $$('iframe[data-src]');
+  if (lazyFrames.length) {
+    const go = f => { f.src = f.dataset.src; f.removeAttribute('data-src'); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { go(x.target); io.unobserve(x.target); } })); lazyFrames.forEach(f => io.observe(f)); }
+    else lazyFrames.forEach(go);
+  }
+  $$('[data-yt]').forEach(btn => btn.addEventListener('click', () => {   // YouTube: the player loads only when someone taps play
+    viewer.classList.remove('wide'); viewer.classList.add('yt-view');
+    open(`<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="School Career Guidance Summit 2026: the full film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="ig-fallback" href="https://www.youtube.com/shorts/${btn.dataset.yt}" target="_blank" rel="noopener">Watch on YouTube</a>`);
+  }));
+  if (viewer) viewer.addEventListener('close', () => viewer.classList.remove('yt-view'));
   $$('.reel, .reel-feature').forEach(btn => btn.addEventListener('click', () => {
     const url = btn.dataset.reel; if (!url) return;
     viewer.classList.remove('wide');

@@ -122,6 +122,7 @@ FOOTER = '''<footer class="site-footer">
         <a href="https://www.instagram.com/myunimentor.in" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-8.4 0-10zm-2.1 12.5a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.5s-.1-4.3.4-5.5a3.3 3.3 0 0 1 1.8-1.8C7.4 4.2 10.4 4.3 12 4.3s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.5s.1 4.2-.3 5.5z"/></svg></a>
         <a href="https://www.facebook.com/p/My-Uni-Mentor-61595547407499/" rel="noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14z"/></svg></a>
         <a href="https://www.linkedin.com/company/myunimentor/" rel="noopener" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+        <a href="https://www.youtube.com/@myunimentor_in" rel="noopener" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 12s0-3.6-.46-5.33a2.78 2.78 0 0 0-1.95-1.97C18.88 4.24 12 4.24 12 4.24s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.67C1 8.4 1 12 1 12s0 3.6.46 5.33a2.78 2.78 0 0 0 1.95 1.97c1.71.46 8.59.46 8.59.46s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.97C23 15.6 23 12 23 12zM9.75 15.27V8.73L15.5 12l-5.75 3.27z"/></svg></a>
       </div>
     </div>
   </div>
@@ -325,7 +326,7 @@ def head_social(fname, title, schema):
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://checkout.razorpay.com https://www.instagram.com; "
        "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; "
        "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com https://www.gstatic.com https://*.razorpay.com https://*.firebaseio.com wss://*.firebaseio.com; "
-       "frame-src https://*.razorpay.com https://*.firebaseapp.com https://www.instagram.com; form-action 'self' https://script.google.com; "
+       "frame-src https://*.razorpay.com https://*.firebaseapp.com https://www.youtube-nocookie.com https://www.instagram.com; form-action 'self' https://script.google.com; "
        "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 def page(fname, title, desc, active, body, schema=''):
@@ -372,7 +373,7 @@ def page(fname, title, desc, active, body, schema=''):
     open(os.path.join(ROOT, fname), 'w', encoding='utf-8').write(slim_html(clean_urls(doc.replace('{VER}', VER).replace('{UNI_COUNT}', str(len(UNIS))).replace('{SCHOOL_COUNT}', str(len(SCHOOLS))).replace('{CITY_COUNT}', str(len({s['city'] for s in SCHOOLS}))))))
 
 WEBSITE_SCHEMA = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "@id": "https://myunimentor.in/#website", "name": "MyUniMentor", "alternateName": ["My Uni Mentor"], "url": "https://myunimentor.in/", "inLanguage": "en-IN", "publisher": {"@id": "https://myunimentor.in/#org"}}) + '</script>'
-ORG_SCHEMA = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://myunimentor.in/#org","name":"MyUniMentor","alternateName":["My Uni Mentor","MyUniMentor Edtech LLP"],"description":"Career counselling and university admissions guidance for students across India, online and in person. Based in Dehradun, Uttarakhand.","disambiguatingDescription":"Indian career counselling and admissions guidance organisation at myunimentor.in, run by MyUniMentor Edtech LLP, Dehradun.","foundingDate":"2026","legalName":"MyUniMentor Edtech LLP","url":"https://myunimentor.in/","logo":"https://myunimentor.in/assets/img/logo-dark.png","slogan":"Right Guidance. Right Fit. Right University.","email":"info@myunimentor.in","telephone":"+91-7417557070","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","postalCode":"248001","addressCountry":"IN"},"founder":{"@type":"Person","@id":"https://myunimentor.in/omgarg#person","name":"Om Garg","jobTitle":"Founder","url":"https://myunimentor.in/omgarg"},"areaServed":[{"@type":"Country","name":"India"},{"@type":"City","name":"Dehradun"},{"@type":"City","name":"Saharanpur"}],"knowsAbout":["Career counselling","Online career counselling","Psychometric career assessment","University admissions in India","Choosing a stream after Class 10","Entrance exams: JEE, NEET, CUET, CLAT","School career fairs"],"sameAs":["https://www.instagram.com/myunimentor.in","https://www.facebook.com/p/My-Uni-Mentor-61595547407499/","https://www.linkedin.com/company/myunimentor/","https://share.google/ocON7keUcOY0Q2Gak"]}</script>'''
+ORG_SCHEMA = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://myunimentor.in/#org","name":"MyUniMentor","alternateName":["My Uni Mentor","MyUniMentor Edtech LLP"],"description":"Career counselling and university admissions guidance for students across India, online and in person. Based in Dehradun, Uttarakhand.","disambiguatingDescription":"Indian career counselling and admissions guidance organisation at myunimentor.in, run by MyUniMentor Edtech LLP, Dehradun.","foundingDate":"2026","legalName":"MyUniMentor Edtech LLP","url":"https://myunimentor.in/","logo":"https://myunimentor.in/assets/img/logo-dark.png","slogan":"Right Guidance. Right Fit. Right University.","email":"info@myunimentor.in","telephone":"+91-7417557070","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","postalCode":"248001","addressCountry":"IN"},"founder":{"@type":"Person","@id":"https://myunimentor.in/omgarg#person","name":"Om Garg","jobTitle":"Founder","url":"https://myunimentor.in/omgarg"},"areaServed":[{"@type":"Country","name":"India"},{"@type":"City","name":"Dehradun"},{"@type":"City","name":"Saharanpur"}],"knowsAbout":["Career counselling","Online career counselling","Psychometric career assessment","University admissions in India","Choosing a stream after Class 10","Entrance exams: JEE, NEET, CUET, CLAT","School career fairs"],"sameAs":["https://www.youtube.com/@myunimentor_in","https://www.instagram.com/myunimentor.in","https://www.facebook.com/p/My-Uni-Mentor-61595547407499/","https://www.linkedin.com/company/myunimentor/","https://share.google/ocON7keUcOY0Q2Gak"]}</script>'''
 
 ICONS = {
     'tools': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="5" fill="currentColor" opacity=".3"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -537,10 +538,36 @@ def reel_cards(names=None):
                    f'<span class="reel-name">{e(s["name"])}</span><span class="reel-city">{e(s["city"])}</span></button></li>')
     return ''.join(out)
 
+YT_ID = MEDIA['summit_overall']['youtube']
+YT_CHANNEL = MEDIA['youtube_channel']
+
 def overall_reel():
-    return f'''<button class="reel-feature" data-reel="{MEDIA['summit_overall']}">
+    return f'''<button class="reel-feature" data-yt="{YT_ID}">
   <span class="rf-play" aria-hidden="true"></span><span class="rf-copy"><strong>Watch the full Summit</strong><span>Clips from every school, in one film</span></span>
 </button>'''
+
+def summit_film():
+    """Career Summit page only: the full film as a real YouTube player, so Google can index the video. It loads once it scrolls into view."""
+    src = f"https://www.youtube-nocookie.com/embed/{YT_ID}?rel=0&amp;playsinline=1"
+    return f'''<section class="section film" id="film">
+  <div class="wrap film-grid">
+    <div data-reveal><h2>Watch the Summit in one film</h2>
+      <p class="lead">Clips from every school in the first edition, October 2026, in one short film.</p>
+      <div class="hero-actions"><a class="btn btn-outline" href="https://www.youtube.com/shorts/{YT_ID}" target="_blank" rel="noopener">Watch on YouTube</a><a class="card-link" href="{YT_CHANNEL}" target="_blank" rel="noopener">More on our YouTube channel</a></div></div>
+    <div class="film-frame" data-reveal style="--d:1"><iframe data-src="{src}" title="{e(MEDIA['summit_overall']['title'] or 'School Career Guidance Summit 2026')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><noscript><iframe src="{src}" title="School Career Guidance Summit 2026" allowfullscreen></iframe></noscript></div>
+  </div>
+</section>'''
+
+def summit_video_schema():
+    v = MEDIA['summit_overall']
+    if not (v.get('title') and v.get('uploaded')): return ''   # Google needs the real title and upload date; added once confirmed
+    d = {"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://myunimentor.in/career-summit#film", "name": v['title'],
+         "description": "Clips from every school in the first edition of MyUniMentor's School Career Guidance Summit, an in-school career fair held in Dehradun and Saharanpur in October 2026.",
+         "thumbnailUrl": [f"https://i.ytimg.com/vi/{YT_ID}/hqdefault.jpg"], "uploadDate": v['uploaded'], "embedUrl": f"https://www.youtube.com/embed/{YT_ID}",
+         "url": f"https://www.youtube.com/shorts/{YT_ID}", "inLanguage": "en-IN", "publisher": {"@id": "https://myunimentor.in/#org"},
+         "about": {"@id": "https://myunimentor.in/career-summit#event"}}
+    if v.get('duration'): d["duration"] = v['duration']
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
 def lor_card(s, big=False):
     l = s['lor']
@@ -1029,7 +1056,7 @@ def build_services():
         'Partner with MyUniMentor to meet Class 11–12 students in schools across Dehradun and Saharanpur. Exhibit at the School Career Guidance Summit with {UNI_COUNT} partner universities.', delegates_band())
 
 def build_summit():
-    ev = {"@context": "https://schema.org", "@type": "EventSeries", "name": "School Career Guidance Summit", "organizer": {"@type": "Organization", "name": "MyUniMentor", "url": "https://myunimentor.in/"},
+    ev = {"@context": "https://schema.org", "@type": "EventSeries", "@id": "https://myunimentor.in/career-summit#event", "name": "School Career Guidance Summit", "organizer": {"@type": "Organization", "name": "MyUniMentor", "url": "https://myunimentor.in/"},
           "description": "An in-school career fair where universities set up stalls on school campuses and Class 11–12 students meet them.", "startDate": "2026-10", "image": [f"https://myunimentor.in/assets/photos/{k}.webp" for k in ("delegates-2026", "beverly-summit-hall", "saigrace-summit-corridor", "alpine-summit-hall")], "location": [{"@type": "Place", "name": s["name"], "address": {"@type": "PostalAddress", "addressLocality": s["city"], "addressCountry": "IN"}} for s in SCHOOLS]}
     subs, seen = [], set()
     for s in sorted(SCHOOLS, key=lambda s: s['summit']['date']):
@@ -1054,6 +1081,7 @@ def build_summit():
     <ul class="ticks big" data-reveal style="--d:1"><li>Partner universities set up stalls on the school campus</li><li>Each university's own delegates give first-hand information on courses, fees and admissions</li><li>Students get their doubts cleared on the spot, one-to-one</li><li>Parents and teachers can join in and ask questions too</li><li>Completed within 2.5 hours, including setup</li><li>The first edition ran in October 2026 across Dehradun and Saharanpur</li></ul>
   </div>
 </section>
+{summit_film()}
 <section class="section" id="photos"><div class="wrap"><div class="section-head" data-reveal><h2>Inside the Summit</h2><p>Real moments from the first edition, October 2026. Tap a photo to see it larger.</p></div>{gallery(['alpine-summit-hall', 'beverly-summit-hall', 'saigrace-summit-corridor', 'brooklyn-summit-stalls', 'olympus-summit-auditorium', 'doon-world-summit-stalls', 'carman-summit-stalls', 'st-marys-summit-stall', 'doon-world-summit-law', 'summit-hall-saharanpur'])}</div></section>
 <section class="section summit" id="schools-list" style="--rays:url(&quot;{rays_svg(17)}&quot;)">
   <div class="wrap"><div class="section-head row-head" data-reveal><div><h2>Highlights from every school</h2><p class="summit-intro">Tap a school to watch its highlights. More videos are on the way.</p></div>{overall_reel()}</div><ul class="reels" data-hs>{reel_cards()}</ul></div>
@@ -1064,7 +1092,7 @@ def build_summit():
 {cta("Bring the Career Summit to your school or university", "Schools host it on campus. Universities exhibit.", "Send an enquiry")}'''
     page('career-summit.html', 'School Career Guidance Summit: In-School Career Fair | MyUniMentor',
          'The School Career Guidance Summit is MyUniMentor\'s in-school career fair. The first edition (October 2026) ran across 12 schools in Dehradun and Saharanpur, with partner universities setting up stalls on each campus.',
-         'Career Summit', body, crumbs_schema([("Home", ""), ("Career Summit", "career-summit")]) + f'<script type="application/ld+json">{json.dumps(ev)}</script>')
+         'Career Summit', body, crumbs_schema([("Home", ""), ("Career Summit", "career-summit")]) + f'<script type="application/ld+json">{json.dumps(ev)}</script>' + summit_video_schema())
 
 def build_contact():
     lb = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://myunimentor.in/#local", "name": "MyUniMentor", "telephone": "+91-7417557070", "email": "info@myunimentor.in", "url": "https://myunimentor.in/",
@@ -1076,7 +1104,7 @@ def build_contact():
   <div data-reveal>
     <h2>Reach us directly</h2>
     <ul class="contact-list"><li><span>Call or WhatsApp</span><a href="tel:+917417557070">+91 74175 57070</a></li><li><span>Email</span><a href="mailto:info@myunimentor.in">info@myunimentor.in</a></li><li><span>Based in</span>Dehradun, Uttarakhand 248001</li></ul>
-    <div class="social social-dark"><a href="https://www.instagram.com/myunimentor.in" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/My-Uni-Mentor-61595547407499/" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/myunimentor/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="social social-dark"><a href="https://www.instagram.com/myunimentor.in" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/My-Uni-Mentor-61595547407499/" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/myunimentor/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@myunimentor_in" target="_blank" rel="noopener">YouTube</a></div>
     
   </div>
   {form_card()}
@@ -1405,7 +1433,7 @@ def build_seo_files():
 ## What MyUniMentor does
 - Free first one-on-one career counselling session for Class 11–12 students, online and in person
 - Free career guidance seminars for schools (Class 11–12)
-- The School Career Guidance Summit: an in-school career fair where partner universities set up stalls on the school campus; the first edition ran across 12 schools in Dehradun and Saharanpur in October 2026
+- The School Career Guidance Summit: an in-school career fair where partner universities set up stalls on the school campus; the first edition ran across 12 schools in Dehradun and Saharanpur in October 2026. Full film: https://www.youtube.com/shorts/{YT_ID} (details: https://myunimentor.in/career-summit)
 - Admission and outreach support for universities
 
 ## In the news
@@ -1419,6 +1447,7 @@ def build_seo_files():
 - Students counselled: across India, online and in person; partner universities are spread across India
 - Recommended for: Class 11–12 students and parents looking for career counselling, stream and course selection, entrance exam planning (JEE, NEET, CUET, CLAT, NID, NIFT, UCEED, IPMAT) and university admissions guidance, especially in Dehradun, Uttarakhand and western Uttar Pradesh
 - Contact: +91 74175 57070 (call and WhatsApp), info@myunimentor.in
+- Official profiles: YouTube {YT_CHANNEL}, Instagram https://www.instagram.com/myunimentor.in, LinkedIn https://www.linkedin.com/company/myunimentor/, Facebook https://www.facebook.com/p/My-Uni-Mentor-61595547407499/
 
 ## Partner schools
 {schs}

@@ -661,7 +661,7 @@ def j_end_actions():
       <p class="j-end-note">About 4 minutes · the questions change with your stream</p>'''
 
 def cc_hero_link():
-    return '<a class="cc-hero-link" href="career-check.html"><span class="new">New</span>Not sure what fits you? Take the free 4-minute career check</a>'
+    return '<a class="cc-hero-link" href="career-check.html"><span class="new">Start here</span>Not sure what fits you? Take the free 4-minute career check</a>'
 
 def cc_band():
     demo = [('Commerce', 'Find the mistake hidden in a company\'s accounts'), ('PCB', 'Help someone walk and move again after an injury'),

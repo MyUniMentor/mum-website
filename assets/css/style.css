@@ -1460,7 +1460,7 @@ body { background: var(--paper); }
 /* ===== v18: career check — homepage band, hero link, PDF print ===== */
 .cc-hero-link { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.3rem; padding: .45rem .9rem .45rem .45rem; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #E4EDF4; text-decoration: none; font-weight: 600; font-size: .95rem; transition: background .2s, border-color .2s; }
 .cc-hero-link:hover { background: rgba(17,189,222,.16); border-color: var(--cyan); color: #fff; }
-.cc-hero-link .new { padding: .2rem .55rem; border-radius: 99px; background: var(--sun); color: var(--night); font-size: .75rem; font-weight: 800; }
+.cc-hero-link .new { padding: .2rem .55rem; border-radius: 99px; background: var(--sun); color: var(--night); font-size: .75rem; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 .cc-band { position: relative; overflow: hidden; background: radial-gradient(60% 80% at 85% 20%, rgba(17,189,222,.22), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgba(59,91,219,.25), transparent 70%), #08203A; color: #C9D8E5; padding: clamp(4rem, 8vw, 6.5rem) 0; }
 .cc-band::before { content: ""; position: absolute; inset: 0; background: var(--rays) center/cover no-repeat; opacity: .12; pointer-events: none; }
 .ccb-grid { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }

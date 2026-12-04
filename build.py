@@ -530,7 +530,7 @@ def delegates_band():
 def reel_cards(names=None):
     out = []
     pool = [x for x in (SCHOOLS if names is None else [x for x in SCHOOLS if x['name'] in names]) if not x.get('no_reel')]
-    pool = sorted(pool, key=lambda s: (not s.get('reel'), s['name'].lower()))
+    pool = sorted(pool, key=lambda s: (not (s.get('reel') or s.get('youtube')), s['name'].lower()))
     def thumb(s):   # a real Summit photo from that school behind the play button (local, lazy, ~30 KB)
         ph = [x for x in PHOTOS.values() if x.get('school') == s['name']]
         ph = sorted(ph, key=lambda x: 'summit' not in x['slug'])
@@ -539,8 +539,9 @@ def reel_cards(names=None):
             return f'<img class="reel-img reel-cover" src="{cover}" alt="" width="540" height="959" loading="lazy" decoding="async" draggable="false">'
         return f'<img class="reel-img" src="assets/photos/{ph[0]["slug"]}-sm.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false">' if ph else ''
     for i, s in enumerate(pool):
-        has = bool(s.get('reel'))
-        out.append(f'<li data-reveal style="--d:{i % 4}"><button class="reel{"" if has else " soon"}" data-reel="{e(s.get("reel", ""))}" {"" if has else " disabled"}><span class="sr-only">{"Play" if has else "Coming soon:"} Career Summit highlights from </span>'
+        has = bool(s.get('reel') or s.get('youtube'))
+        src = f'data-yt="{e(s["youtube"])}" data-title="{e(s["name"])}: Career Summit highlights"' if s.get('youtube') else f'data-reel="{e(s.get("reel", ""))}"'
+        out.append(f'<li data-reveal style="--d:{i % 4}"><button class="reel{"" if has else " soon"}" {src} {"" if has else " disabled"}><span class="sr-only">{"Play" if has else "Coming soon:"} Career Summit highlights from </span>'
                    f'<span class="reel-thumb">{thumb(s)}{logo("schools", s, "logo logo-round")}{"<span class=" + chr(34) + "play" + chr(34) + " aria-hidden=" + chr(34) + "true" + chr(34) + "></span>" if has else "<span class=" + chr(34) + "soon-tag" + chr(34) + ">Video coming soon</span>"}</span>'
                    f'<span class="reel-name">{e(s["name"])}</span><span class="reel-city">{e(s["city"])}</span></button></li>')
     return ''.join(out)
@@ -796,7 +797,7 @@ def build_home():
     </div>
     <div class="mosaic" data-reveal>{''.join(photo_btn(s) for s in ['beverly-summit-hall','saigrace-summit-corridor','alpine-summit-hall','brooklyn-summit-stalls','olympus-summit-auditorium'])}</div>
     <h3 class="reels-h">Watch the highlights</h3>
-    <ul class="reels" data-hs>{reel_cards([s['name'] for s in SCHOOLS if s.get('reel')])}</ul>
+    <ul class="reels" data-hs>{reel_cards([s['name'] for s in SCHOOLS if s.get('reel') or s.get('youtube')])}</ul>
   </div>
 </section>
 

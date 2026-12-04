@@ -148,7 +148,7 @@ try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^u[0-
   }
   $$('[data-yt]').forEach(btn => btn.addEventListener('click', () => {   // YouTube: the player loads only when someone taps play
     viewer.classList.remove('wide'); viewer.classList.add('yt-view');
-    open(`<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="School Career Guidance Summit 2026: the full film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="ig-fallback" href="https://www.youtube.com/shorts/${btn.dataset.yt}" target="_blank" rel="noopener">Watch on YouTube</a>`);
+    open(`<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="${btn.dataset.title || 'School Career Guidance Summit 2026: the full film'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="ig-fallback" href="https://www.youtube.com/shorts/${btn.dataset.yt}" target="_blank" rel="noopener">Watch on YouTube</a>`);
   }));
   if (viewer) viewer.addEventListener('close', () => viewer.classList.remove('yt-view'));
   $$('.reel, .reel-feature').forEach(btn => btn.addEventListener('click', () => {

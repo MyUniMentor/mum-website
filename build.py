@@ -531,10 +531,14 @@ def reel_cards(names=None):
     out = []
     pool = [x for x in (SCHOOLS if names is None else [x for x in SCHOOLS if x['name'] in names]) if not x.get('no_reel')]
     pool = sorted(pool, key=lambda s: (not s.get('reel'), s['name'].lower()))
+    def thumb(s):   # a real Summit photo from that school behind the play button (local, lazy, ~30 KB)
+        ph = [x for x in PHOTOS.values() if x.get('school') == s['name']]
+        ph = sorted(ph, key=lambda x: 'summit' not in x['slug'])
+        return f'<img class="reel-img" src="assets/photos/{ph[0]["slug"]}-sm.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false">' if ph else ''
     for i, s in enumerate(pool):
         has = bool(s.get('reel'))
         out.append(f'<li data-reveal style="--d:{i % 4}"><button class="reel{"" if has else " soon"}" data-reel="{e(s.get("reel", ""))}" {"" if has else " disabled"}><span class="sr-only">{"Play" if has else "Coming soon:"} Career Summit highlights from </span>'
-                   f'<span class="reel-thumb">{logo("schools", s, "logo logo-round")}{"<span class=" + chr(34) + "play" + chr(34) + " aria-hidden=" + chr(34) + "true" + chr(34) + "></span>" if has else "<span class=" + chr(34) + "soon-tag" + chr(34) + ">Video coming soon</span>"}</span>'
+                   f'<span class="reel-thumb">{thumb(s)}{logo("schools", s, "logo logo-round")}{"<span class=" + chr(34) + "play" + chr(34) + " aria-hidden=" + chr(34) + "true" + chr(34) + "></span>" if has else "<span class=" + chr(34) + "soon-tag" + chr(34) + ">Video coming soon</span>"}</span>'
                    f'<span class="reel-name">{e(s["name"])}</span><span class="reel-city">{e(s["city"])}</span></button></li>')
     return ''.join(out)
 

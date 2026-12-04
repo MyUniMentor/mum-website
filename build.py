@@ -534,6 +534,9 @@ def reel_cards(names=None):
     def thumb(s):   # a real Summit photo from that school behind the play button (local, lazy, ~30 KB)
         ph = [x for x in PHOTOS.values() if x.get('school') == s['name']]
         ph = sorted(ph, key=lambda x: 'summit' not in x['slug'])
+        cover = f'assets/reel-covers/{slug(s["name"])}.webp'   # the video's own cover, when Om has sent it
+        if os.path.exists(os.path.join(ROOT, cover)):
+            return f'<img class="reel-img reel-cover" src="{cover}" alt="" width="540" height="959" loading="lazy" decoding="async" draggable="false">'
         return f'<img class="reel-img" src="assets/photos/{ph[0]["slug"]}-sm.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false">' if ph else ''
     for i, s in enumerate(pool):
         has = bool(s.get('reel'))

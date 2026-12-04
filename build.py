@@ -556,11 +556,17 @@ def overall_reel():
 def summit_film():
     """Career Summit page only: the full film as a real YouTube player, so Google can index the video. It loads once it scrolls into view."""
     src = f"https://www.youtube-nocookie.com/embed/{YT_ID}?rel=0&amp;playsinline=1"
-    return f'''<section class="section film" id="film">
+    covers = [x for x in SCHOOLS if os.path.exists(os.path.join(ROOT, f'assets/reel-covers/{slug(x["name"])}.webp'))]
+    strip = ''.join(f'<li><img src="assets/reel-covers/{slug(x["name"])}.webp" alt="{e(x["name"])} highlights cover" width="540" height="959" loading="lazy" decoding="async" draggable="false"></li>' for x in covers)
+    strip = f'<a class="film-covers" href="#schools-list"><ul>{strip}</ul><span>Highlights from each school</span></a>' if covers else ''
+    return f'''<section class="section summit film" id="film" style="--rays:url(&quot;{rays_svg(13)}&quot;)">
   <div class="wrap film-grid">
-    <div data-reveal><h2>Watch the Summit in one film</h2>
-      <p class="lead">Clips from every school in the first edition, October 2026, in one short film.</p>
-      <div class="hero-actions"><a class="btn btn-outline" href="https://www.youtube.com/shorts/{YT_ID}" target="_blank" rel="noopener">Watch on YouTube</a><a class="card-link" href="{YT_CHANNEL}" target="_blank" rel="noopener">More on our YouTube channel</a></div></div>
+    <div data-reveal><p class="edition"><span class="dot"></span>First edition · October 2026</p>
+      <h2>Watch the Summit in one film</h2>
+      <p class="summit-intro">Clips from every school in the first edition, in one short film. Universities on campus, students at the stalls, and the questions they came with.</p>
+      <dl class="film-facts"><div><dd>{SCHOOL_COUNT}</dd><dt>schools</dt></div><div><dd>{CITY_COUNT}</dd><dt>cities</dt></div><div><dd>{UNI_COUNT}</dd><dt>partner universities</dt></div></dl>
+      {strip}
+      <div class="hero-actions"><a class="btn btn-cyan" href="https://www.youtube.com/shorts/{YT_ID}" target="_blank" rel="noopener">Watch on YouTube</a><a class="card-link" href="{YT_CHANNEL}" target="_blank" rel="noopener">More on our YouTube channel</a></div></div>
     <div class="film-frame" data-reveal style="--d:1"><iframe data-src="{src}" title="{e(MEDIA['summit_overall']['title'] or 'School Career Guidance Summit 2026')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><noscript><iframe src="{src}" title="School Career Guidance Summit 2026" allowfullscreen></iframe></noscript></div>
   </div>
 </section>'''

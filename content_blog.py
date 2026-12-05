@@ -756,6 +756,84 @@ POSTS = [
   ("Do I need maths in Class 12 for NPAT programmes?", "Only for some. Mathematics or Statistics is required for B.Sc Finance, BBA (FinTech), B.Sc Economics and BBA (Finance). BBA, B.Com, BA (Liberal Arts) and several other BBAs are open without maths. Most programmes need at least 50% in Class 12.")],
  "related": ["bba-vs-bcom", "cuet-guide-class-12", "entrance-exam-deadlines-december-2026"]
 },
+{
+ "slug": "jee-advanced-2027-eligibility",
+ "date": "2026-12-05",
+ "tag": "Entrance exams",
+ "title": "JEE Advanced 2027: Date and Eligibility | MyUniMentor",
+ "h1": "JEE Advanced 2027: exam date, eligibility and what to do now",
+ "desc": "JEE Advanced 2027 is on 23 May 2027. Who qualifies from JEE Main, the age, attempt and Class 12 rules, and a plan from now to May, from jeeadv.ac.in.",
+ "read": 6,
+ "lede": "IIT Delhi, the organising institute, has announced that JEE Advanced 2027 will be held on Sunday, 23 May 2027, and has published the eligibility rules. If you are in Class 12 and aiming for an IIT, here is what the official site says about who can take the exam, what is still awaited, and how to plan the months between now and May. Everything below was checked on <a href=\"https://jeeadv.ac.in\" target=\"_blank\" rel=\"noopener\">jeeadv.ac.in</a> on 5 December 2026.",
+ "body": """
+<h2>JEE Advanced 2027 at a glance</h2>
+<p>JEE Advanced is the entrance exam for the bachelor's programmes at the IITs. You cannot register for it directly: Indian students first have to rank high enough in the B.E./B.Tech paper of JEE Main 2027, which is run by the National Testing Agency (NTA). The IIT Delhi press release of 13 November 2026 confirms these points:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>JEE Advanced 2027</th></tr></thead>
+<tbody>
+<tr><td><strong>Exam date</strong></td><td>Sunday, 23 May 2027</td></tr>
+<tr><td><strong>Organising institute</strong></td><td>IIT Delhi</td></tr>
+<tr><td><strong>Who can appear</strong></td><td>Top 2,50,000 candidates of the JEE Main 2027 B.E./B.Tech paper (all categories), who also meet the age, attempt and Class 12 rules</td></tr>
+<tr><td><strong>Calculator</strong></td><td>A basic on-screen calculator (not scientific) is available in the exam</td></tr>
+<tr><td><strong>Registration dates</strong></td><td>Not announced yet</td></tr>
+</tbody></table></div>
+<p>JEE Advanced 2027 is also on our <a href="exam-calendar.html">entrance exam calendar</a>, which we update when new dates are announced.</p>
+
+<h2>Step one: JEE Main 2027</h2>
+<p>Your route to JEE Advanced runs through JEE Main. NTA's examination calendar lists Session 1 for 20–24 and 28 January 2027 and Session 2 for 2–7 April 2027. NTA marks these dates as tentative. Session 1 applications have closed; if you missed them, you can still apply for Session 2 when NTA opens that window. Our <a href="jee-main-2027-session-1-guide.html">JEE Main Session 1 guide</a> covers the pattern and the admit card steps.</p>
+<p>Only the B.E./B.Tech paper (Paper 1) counts for JEE Advanced. The B.Arch and B.Planning papers do not.</p>
+
+<h2>Who qualifies: the five rules</h2>
+<p>The eligibility page says Indian nationals and OCI/PIO (I) candidates must meet all five rules at the same time. Missing even one makes you ineligible, however well you do in JEE Main.</p>
+<h3>1. Rank in JEE Main 2027</h3>
+<p>You must be among the top 2,50,000 successful candidates in the B.E./B.Tech paper of JEE Main 2027. The number can be slightly higher if there are ties at the cut-off. The seats are split by category, with 5% of each category for PwD candidates:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Share</th><th>Candidates (incl. PwD)</th></tr></thead>
+<tbody>
+<tr><td>OPEN</td><td>40.5%</td><td>1,01,250</td></tr>
+<tr><td>GEN-EWS</td><td>10%</td><td>25,000</td></tr>
+<tr><td>OBC-NCL</td><td>27%</td><td>67,500</td></tr>
+<tr><td>SC</td><td>15%</td><td>37,500</td></tr>
+<tr><td>ST</td><td>7.5%</td><td>18,750</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td><strong>2,50,000</strong></td></tr>
+</tbody></table></div>
+<p>OCI/PIO (I) candidates do not get reservation benefits, except under OPEN-PwD.</p>
+<h3>2. Age</h3>
+<p>You must be born on or after 1 October 2002. SC, ST and PwD candidates get five years of relaxation: born on or after 1 October 1997.</p>
+<h3>3. Attempts</h3>
+<p>You can take JEE Advanced at most twice, in two consecutive years. If you take it in 2027 as a Class 12 student, your only other chance is 2028.</p>
+<h3>4. Class 12 year and subjects</h3>
+<p>You must have appeared in Class 12 (or equivalent) for the first time in 2026 or 2027, with Physics, Chemistry and Mathematics as compulsory subjects. If you first appeared in 2025 or earlier, you are not eligible, whatever your subjects. There is one exception for boards that declared their 2025 results on or after 12 June 2025; the eligibility page explains it in full.</p>
+<h3>5. No earlier IIT admission</h3>
+<p>If you took admission to an IIT or IISc programme through JoSAA 2026, you are not eligible, even if you later left. Students who were allotted a seat but did not report, or who withdrew or had the seat cancelled before the last round, can still apply. So can students who joined an IIT preparatory course for the first time in 2026.</p>
+<p>Foreign nationals and OCI/PIO (F) candidates follow a separate route: they do not need JEE Main and can register for JEE Advanced directly, subject to the age, attempt and Class 12 rules.</p>
+
+<h2>What is still awaited</h2>
+<p>As of today, the official site has not published the registration dates, the information brochure for 2027, or the paper details for this year. We will add the registration window to our <a href="exam-calendar.html">exam calendar</a> as soon as IIT Delhi announces it. Until then, be careful with dates you see elsewhere: only jeeadv.ac.in is official.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>Plan the five months as one season, not four separate exams. Your <a href="class-12-board-exams-2027.html">board exams</a> sit between JEE Main Session 1 in January and Session 2 in April, and JEE Advanced follows in May. Make a single calendar with all of them, revise board theory alongside JEE problem practice in January and February, and keep the weeks after Session 2 for full-length timed papers. If Session 1 goes well, Session 2 becomes a chance to improve your score, not a must.</p></div>
+
+<h2>If the IITs are not the only plan</h2>
+<p>JEE Main is useful well beyond the IITs. Its score is used for B.Tech admission at the NITs, IIITs and many other institutes, so a good Main score matters even if you do not clear the Advanced cut-off. Other science and engineering routes on our calendar include the IISER Aptitude Test (expected in June 2027) and private universities with their own tests. BITS Pilani says on its admissions site that its 2027 first-degree admission cycle will open in December 2026 (tentatively); we will add BITSAT to the calendar once its dates are confirmed.</p>
+<p>If you are unsure which branch to aim for, read <a href="engineering-branches-explained.html">Engineering branches explained</a> and our guide to <a href="btech-cse-after-12th.html">B.Tech CSE after 12th</a>.</p>
+
+<h2>What to do this month</h2>
+<ul>
+<li>Check your date of birth, Class 12 year and subjects against the rules above.</li>
+<li>Download your JEE Main Session 1 exam city slip when NTA releases it, and keep your application number safe.</li>
+<li>Bookmark jeeadv.ac.in and check it regularly for the registration notice.</li>
+<li>Put JEE Main, your board papers and JEE Advanced in one study plan.</li>
+</ul>
+<p>If you want help building that plan or choosing between IIT, NIT and other options, <a href="contact.html">book a free counselling session</a>.</p>
+<p>Dates and rules can change. Always confirm on jeeadv.ac.in and jeemain.nta.nic.in before you act.</p>
+""",
+ "faq": [
+  ("When is JEE Advanced 2027?", "JEE Advanced 2027 will be held on Sunday, 23 May 2027. IIT Delhi is the organising institute. Registration dates have not been announced yet."),
+  ("How many students can take JEE Advanced 2027?", "The top 2,50,000 candidates of the JEE Main 2027 B.E./B.Tech paper across all categories (slightly more if there are ties): 1,01,250 OPEN, 25,000 GEN-EWS, 67,500 OBC-NCL, 37,500 SC and 18,750 ST, with 5% of each for PwD candidates."),
+  ("What is the age limit for JEE Advanced 2027?", "You must be born on or after 1 October 2002. SC, ST and PwD candidates must be born on or after 1 October 1997. You can attempt JEE Advanced at most twice, in consecutive years."),
+  ("Can I take JEE Advanced 2027 if I passed Class 12 in 2025?", "No. You must have appeared in Class 12 for the first time in 2026 or 2027 with Physics, Chemistry and Mathematics. The only exception is for boards that declared their 2025 results on or after 12 June 2025.")],
+ "related": ["jee-main-2027-session-1-guide", "engineering-branches-explained", "class-12-board-exams-2027"]
+},
 ]
 
 from content_boards import BOARD_POSTS

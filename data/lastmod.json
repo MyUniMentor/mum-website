@@ -40,8 +40,8 @@
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
  "blog": {
-  "date": "2026-12-02",
-  "hash": "9dfc1bfb94492e81dddf610243d05c1d"
+  "date": "2026-12-05",
+  "hash": "a7e83c043424c058283c734bdc63a0e6"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -136,8 +136,8 @@
   "hash": "567457654cf8b2540e19e316a414cb0d"
  },
  "exam-calendar": {
-  "date": "2026-12-02",
-  "hash": "9440815a304825a03767a401a2f03544"
+  "date": "2026-12-05",
+  "hash": "254653c708d63169dcfbd770ea5e4d2b"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -178,6 +178,10 @@
  "jaypee-university-of-information-technology": {
   "date": "2026-11-25",
   "hash": "0f3237cf1301d228d8c5c2bbb07782f6"
+ },
+ "jee-advanced-2027-eligibility": {
+  "date": "2026-12-05",
+  "hash": "7ace2b1df8e9bfae901c5b71ee43c8dc"
  },
  "jee-main-2027-session-1-guide": {
   "date": "2026-11-20",

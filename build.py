@@ -1739,7 +1739,7 @@ def build_404():
 EXAMS = D('exams.json')
 CITIES = D('cities.json')
 TESTIMONIALS = D('testimonials.json')
-CHECKED = '1 December 2026'
+CHECKED = '6 December 2026'
 
 def build_exam_calendar():
     from datetime import date
@@ -1760,7 +1760,7 @@ def build_exam_calendar():
         ("When is CLAT 2027?", "CLAT 2027 is on 6 December 2026, from 2 pm to 4 pm. Applications closed on 31 October 2026. See our <a href=\"law-after-12th.html\">law after 12th guide</a>."),
         ("When is AILET 2027?", "AILET 2027, the entrance test for the BA LLB (Hons.) programme at National Law University Delhi, is on 13 December 2026, from 2 pm to 4 pm. Applications closed on 10 November 2026, and admit cards can be downloaded from 24 November to 6 December 2026."),
         ("When are the design entrance exams (NID DAT, NIFT, UCEED) for 2027?", "NID DAT 2027 Prelims is on 20 December 2026 (applications closed on 30 November 2026). NIFT 2027 is on 10 January 2027 (tentative; late-fee applications until 29 November 2026, correction window 30 November–2 December) and UCEED 2027 is on 17 January 2027 (registration closed on 10 November 2026; admit cards from 1 January 2027). See our <a href=\"bdes-after-12th.html\">B.Des guide</a>."),
-        ("When is the CHRIST University entrance test for 2027?", "The CHRIST University online entrance test for UG 2027 admissions is on 5 December 2026. Applications for entrance-test programmes closed on 25 November 2026 (5 pm), admit cards are released on 3 December 2026, and skill assessment and interviews run from 11 to 13 December 2026."),
+        ("When is the CHRIST University entrance test for 2027?", "The CHRIST University online entrance test for UG 2027 admissions was held on 5 December 2026. Skill assessment, micro presentations and personal interviews run from 11 to 13 December 2026, and the final selection list is published on 21 December 2026 at 10 pm. Dates for the next cycle are awaited."),
         ("When is IPMAT 2027?", "IPMAT Indore 2027 is on 24 April 2027. Registration dates are awaited. It is the entrance exam for the five-year integrated management programme at IIM Indore."),
         ("When are NMIMS NPAT and Symbiosis SET 2027?", "NMIMS NPAT 2027 runs in two phases. Phase 1 registration is open from 30 November 2026 to 15 February 2027, with tests from 6 March 2027; Phase 2 registration runs from 16 February to 30 March 2027, with tests between 9 April and 17 May 2027. NMIMS allots each candidate's test date and centre. Symbiosis SET 2027 has not been announced yet; SET 2026 was held on 2 and 10 May 2026 (registration closed on 15 April). We will add the SET 2027 dates as soon as Symbiosis publishes them."),
         ("When are JIPMAT and the IISER Aptitude Test 2027?", "Neither has been announced yet. JIPMAT 2026 (for the integrated management programmes at IIM Bodh Gaya and IIM Jammu) and the IISER Aptitude Test 2026 were both held on 7 June 2026, so both are expected around June 2027."),

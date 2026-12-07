@@ -1740,7 +1740,7 @@ def build_404():
 EXAMS = D('exams.json')
 CITIES = D('cities.json')
 TESTIMONIALS = D('testimonials.json')
-CHECKED = '6 December 2026'
+CHECKED = '7 December 2026'
 
 def build_exam_calendar():
     from datetime import date
@@ -1758,7 +1758,7 @@ def build_exam_calendar():
         ("When is JEE Advanced 2027?", "JEE Advanced 2027 will be held on 23 May 2027, organised by IIT Delhi. Only the top JEE Main candidates are eligible to appear."),
         ("When is NEET UG 2027?", "NTA has not announced the NEET UG 2027 date yet. NEET is usually held on the first Sunday of May."),
         ("When is CUET UG 2027?", "CUET UG 2027 has not been announced yet. It is expected in May 2027, and registration is usually open in January–February. Read our <a href=\"cuet-guide-class-12.html\">CUET guide</a>."),
-        ("When is CLAT 2027?", "CLAT 2027 is on 6 December 2026, from 2 pm to 4 pm. Applications closed on 31 October 2026. See our <a href=\"law-after-12th.html\">law after 12th guide</a>."),
+        ("When is CLAT 2027?", "CLAT 2027 was scheduled for 6 December 2026, from 2 pm to 4 pm. Applications closed on 31 October 2026. Dates for CLAT 2028 are awaited. See our <a href=\"law-after-12th.html\">law after 12th guide</a>."),
         ("When is AILET 2027?", "AILET 2027, the entrance test for the BA LLB (Hons.) programme at National Law University Delhi, is on 13 December 2026, from 2 pm to 4 pm. Applications closed on 10 November 2026, and admit cards can be downloaded from 24 November to 6 December 2026."),
         ("When are the design entrance exams (NID DAT, NIFT, UCEED) for 2027?", "NID DAT 2027 Prelims is on 20 December 2026 (applications closed on 30 November 2026). NIFT 2027 is on 10 January 2027 (tentative; late-fee applications until 29 November 2026, correction window 30 November–2 December) and UCEED 2027 is on 17 January 2027 (registration closed on 10 November 2026; admit cards from 1 January 2027). See our <a href=\"bdes-after-12th.html\">B.Des guide</a>."),
         ("When is the CHRIST University entrance test for 2027?", "The CHRIST University online entrance test for UG 2027 admissions was held on 5 December 2026. Skill assessment, micro presentations and personal interviews run from 11 to 13 December 2026, and the final selection list is published on 21 December 2026 at 10 pm. Dates for the next cycle are awaited."),

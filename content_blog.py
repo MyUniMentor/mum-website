@@ -834,6 +834,96 @@ POSTS = [
   ("Can I take JEE Advanced 2027 if I passed Class 12 in 2025?", "No. You must have appeared in Class 12 for the first time in 2026 or 2027 with Physics, Chemistry and Mathematics. The only exception is for boards that declared their 2025 results on or after 12 June 2025.")],
  "related": ["jee-main-2027-session-1-guide", "engineering-branches-explained", "class-12-board-exams-2027"]
 },
+{
+ "slug": "ailet-2027-exam-pattern-final-week",
+ "date": "2026-12-08",
+ "tag": "Entrance exams",
+ "title": "AILET 2027: Pattern, Seats and Final-Week Plan | MyUniMentor",
+ "h1": "AILET 2027: exam pattern, seats and your final-week plan",
+ "desc": "AILET 2027 is on 13 Dec 2026, 2–4 pm. The 150-question pattern, negative marking, NLU Delhi's 120 BA LLB seats and a final-week plan, from official notices.",
+ "read": 6,
+ "lede": "CLAT 2027 was held on 6 December, and for many law aspirants the next big date is AILET 2027 on Sunday, 13 December 2026. AILET is National Law University Delhi's own entrance test for its five-year BA LLB (Hons.) programme. Here is what the official notices say about the paper, the seats and the exam day, and how to use the last few days well. Everything below was checked on <a href=\"https://nationallawuniversitydelhi.in\" target=\"_blank\" rel=\"noopener\">nationallawuniversitydelhi.in</a> on 8 December 2026.",
+ "body": """
+<h2>AILET 2027 at a glance</h2>
+<p>NLU Delhi fills its BA LLB (Hons.) seats through AILET merit. The admission notice, the admit card notice of 23 November 2026 and the programme's exam details page confirm these points:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>AILET 2027 (BA LLB Hons.)</th></tr></thead>
+<tbody>
+<tr><td><strong>Exam date</strong></td><td>Sunday, 13 December 2026, 2 pm to 4 pm</td></tr>
+<tr><td><strong>Mode</strong></td><td>Offline, pen and paper (OMR sheet)</td></tr>
+<tr><td><strong>Duration</strong></td><td>120 minutes</td></tr>
+<tr><td><strong>Questions</strong></td><td>150 multiple-choice questions, 150 marks</td></tr>
+<tr><td><strong>Negative marking</strong></td><td>0.25 marks deducted for each wrong answer</td></tr>
+<tr><td><strong>Admit card</strong></td><td>On the AILET portal from 24 November 2026 until 1:30 pm on 13 December 2026</td></tr>
+<tr><td><strong>Test cities</strong></td><td>33 cities across India</td></tr>
+<tr><td><strong>Applications</strong></td><td>Closed on 10 November 2026</td></tr>
+</tbody></table></div>
+<p>AILET is also on our <a href="exam-calendar.html">entrance exam calendar</a>, next to CLAT and the other exams open to every stream.</p>
+
+<h2>The paper: three sections, 150 questions</h2>
+<p>The exam details page for AILET 2027 lists three sections. Each question carries one mark.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Questions</th><th>Marks</th></tr></thead>
+<tbody>
+<tr><td>A. English Language</td><td>50</td><td>50</td></tr>
+<tr><td>B. Current Affairs and General Knowledge</td><td>30</td><td>30</td></tr>
+<tr><td>C. Logical Reasoning</td><td>70</td><td>70</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>150</strong></td><td><strong>150</strong></td></tr>
+</tbody></table></div>
+<p>Two things stand out. First, Logical Reasoning is almost half the paper. NLU Delhi says legal principles may appear in this section, but no prior knowledge of law is needed to answer them: the principle is given, and you apply it to the facts. Second, there is no separate maths section, so the time you spent on quantitative questions for CLAT is better spent on reasoning sets this week.</p>
+<p>With 150 questions in 120 minutes, you have less than a minute per question. Each wrong answer costs a quarter mark, so four wrong guesses wipe out one correct answer. Attempt a question when you can rule out at least two options; skip it when you cannot.</p>
+
+<h2>How ties are broken</h2>
+<p>If two candidates have the same total, NLU Delhi uses three steps, in this order:</p>
+<ol>
+<li>Higher marks in Logical Reasoning.</li>
+<li>If still tied, the older candidate is placed higher.</li>
+<li>If still tied, a computerised draw of lots.</li>
+</ol>
+<p>This is one more reason to protect your Logical Reasoning score: it decides your rank in a close finish.</p>
+
+<h2>Seats and eligibility</h2>
+<p>The seat matrix for AILET 2027 lists 110 BA LLB (Hons.) seats filled through AILET, plus 10 seats for foreign nationals and OCI/PIO candidates, who are admitted directly on merit without the test. That makes 120 in all.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Seats</th></tr></thead>
+<tbody>
+<tr><td>General</td><td>50</td></tr>
+<tr><td>OBC (non-creamy layer)</td><td>24</td></tr>
+<tr><td>SC</td><td>17</td></tr>
+<tr><td>ST</td><td>8</td></tr>
+<tr><td>EWS</td><td>11</td></tr>
+<tr><td><strong>Through AILET</strong></td><td><strong>110</strong></td></tr>
+</tbody></table></div>
+<p>Within these, 5% of seats are a horizontal reservation for persons with disabilities, and 30% of the total seats are a horizontal reservation for women.</p>
+<p>To be eligible, you need Class 12 (or equivalent) with at least 45% marks (42% for OBC, 40% for SC and ST). Students who will sit their Class 12 exams in 2027 can appear. There is no minimum or maximum age limit.</p>
+
+<h2>Your final-week plan</h2>
+<h3>Monday to Wednesday: reasoning and English</h3>
+<p>Spend most of your time on Logical Reasoning, because it carries 70 marks and breaks ties. Do timed sets and review every mistake. Then take one or two English reading sets a day. NLU Delhi publishes past BA LLB (Hons.) question papers from 2008 to 2026 on its exam details page; they are the best guide to the style of questions.</p>
+<h3>Thursday and Friday: one full paper and current affairs</h3>
+<p>Take one full past paper on paper, in exactly 120 minutes, and fill an OMR-style answer sheet as you go. The test is offline, so practise bubbling answers neatly and quickly. Use the rest of the time to revise current affairs notes from the past year.</p>
+<h3>Saturday: light revision and logistics</h3>
+<p>Download your admit card from the AILET portal if you have not already, and print it. Check your test centre address and plan how you will reach it. Read the instructions on the admit card and keep ready whatever it asks you to bring. If you are a PwD candidate, carry your valid disability certificate, which the notice says you must bring on the day of the test.</p>
+<h3>Sunday: exam day</h3>
+<p>The test runs from 2 pm to 4 pm. Eat a proper lunch, leave early, and follow the instructions printed on your admit card for reporting time and items you may carry. In the paper, do the section you are strongest in first, and keep an eye on the clock so that no section is left untouched.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>Do not let the CLAT paper decide your mood for AILET. The two tests are set differently: AILET has no quantitative section and gives Logical Reasoning far more weight. Whatever happened on 6 December, treat 13 December as a fresh start, and keep at least one law option open beyond these two tests by checking which universities near you admit BA LLB students through other routes.</p></div>
+
+<h2>PwD candidates and scribes</h2>
+<p>NLU Delhi's admit card notice says candidates who use a scribe get 40 minutes of compensatory time (20 minutes per hour). You can arrange your own scribe or ask NLU Delhi for one through your AILET portal account, using the forms (Appendices I and II) listed in the notice. For PwD questions, NLU Delhi lists helpdesk-ailetpwd@nludelhi.ac.in and its helpline, 011-40787555 (10 am to 5 pm on working days).</p>
+
+<h2>What is still awaited</h2>
+<p>The official site has not yet published the AILET 2027 answer key, result date or admission schedule. When you are selected, NLU Delhi's FAQ says you will need your original Class 10 and Class 12 mark statements, a character certificate, a transfer certificate and any category certificates at admission, so keep those in one place. We will update our <a href="exam-calendar.html">exam calendar</a> as new dates are announced.</p>
+<p>If you are weighing law against other courses, our guide to <a href="law-after-12th.html">law after 12th</a> explains the BA LLB, BBA LLB and other routes. If you want help planning your law applications for 2027, <a href="contact.html">book a free counselling session</a>.</p>
+<p>Dates and rules can change. Always confirm on nationallawuniversitydelhi.in before you act.</p>
+""",
+ "faq": [
+  ("When is AILET 2027?", "AILET 2027 is on Sunday, 13 December 2026, from 2 pm to 4 pm. It is an offline, pen-and-paper test held in 33 cities. Applications closed on 10 November 2026."),
+  ("What is the AILET 2027 exam pattern?", "150 multiple-choice questions for 150 marks in 120 minutes: English Language (50), Current Affairs and General Knowledge (30) and Logical Reasoning (70). Each wrong answer costs 0.25 marks."),
+  ("How many BA LLB seats does NLU Delhi have through AILET 2027?", "110 seats are filled through AILET: 50 General, 24 OBC (non-creamy layer), 17 SC, 8 ST and 11 EWS. Another 10 seats go to foreign nationals and OCI/PIO candidates, making 120 in all."),
+  ("Until when can I download the AILET 2027 admit card?", "The admit card is on the AILET portal from 24 November 2026 until 1:30 pm on 13 December 2026, the day of the test.")],
+ "related": ["entrance-exam-deadlines-december-2026", "class-12-board-exams-2027", "cuet-guide-class-12"]
+},
 ]
 
 from content_boards import BOARD_POSTS

@@ -924,6 +924,78 @@ POSTS = [
   ("Until when can I download the AILET 2027 admit card?", "The admit card is on the AILET portal from 24 November 2026 until 1:30 pm on 13 December 2026, the day of the test.")],
  "related": ["entrance-exam-deadlines-december-2026", "class-12-board-exams-2027", "cuet-guide-class-12"]
 },
+{
+ "slug": "ipmat-indore-2027-guide",
+ "date": "2026-12-11",
+ "tag": "Entrance exams",
+ "title": "IPMAT Indore 2027: Date, Pattern, Selection | MyUniMentor",
+ "h1": "IPMAT Indore 2027: exam date, test pattern and how selection works",
+ "desc": "IPMAT Indore 2027 is on 24 April 2027. The three-section test, marking, the 65:35 score-and-interview formula and what to do before registration opens.",
+ "read": 6,
+ "lede": "IIM Indore has fixed the date of its next Integrated Programme in Management Aptitude Test (IPM AT, widely called IPMAT): Saturday, 24 April 2027, in the afternoon shift. If you are in Class 12 and thinking about management straight after school, this is one of the few tests that leads to an IIM. Here is what IIM Indore has announced for 2027, what its rules said for the last admission cycle, and how to use the months before registration opens. Everything below was checked on <a href=\"https://www.iimidr.ac.in\" target=\"_blank\" rel=\"noopener\">iimidr.ac.in</a> on 11 December 2026.",
+ "body": """
+<h2>What is confirmed for 2027</h2>
+<p>IIM Indore's IPM admissions page carries one announcement for the 2027 cycle, posted on 9 November 2026: the IPM AT will be held on <strong>Saturday, 24 April 2027 (afternoon shift)</strong>. Registration dates, eligibility rules and the test cities for 2027 have not been published yet. We track the exam on our <a href="exam-calendar.html">entrance exam calendar</a> and will add the registration window as soon as IIM Indore announces it.</p>
+<p>Until then, the best guide is the admission procedure IIM Indore published for its last intake (the 2026–31 batch). The rules below come from that document. They may change for 2027, so treat them as a guide, not a promise.</p>
+
+<h2>The programme in brief</h2>
+<p>The IPM is a five-year integrated programme at IIM Indore. Students who complete it receive a Bachelor of Arts (Foundations of Management) and an MBA under a dual degree arrangement. For the last intake, IIM Indore listed a sanctioned intake of 150 seats for domestic applicants, with reservation as per Government of India norms: 27% for NC-OBC, 15% for SC, 7.5% for ST, up to 10% for EWS and 5% for PwD candidates.</p>
+
+<h2>The last cycle at a glance</h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>IPM AT for the 2026–31 batch</th></tr></thead>
+<tbody>
+<tr><td><strong>Applications</strong></td><td>Online, 2 February to 14 March 2026</td></tr>
+<tr><td><strong>Test date</strong></td><td>4 May 2026, 2 pm to 4 pm</td></tr>
+<tr><td><strong>Test centres</strong></td><td>39 cities (tentative list), including Indore, Delhi, Mumbai, Bengaluru and Kolkata</td></tr>
+<tr><td><strong>Class 12</strong></td><td>Passed in 2024 or 2025, or appearing in 2026</td></tr>
+<tr><td><strong>Age</strong></td><td>Born on or after 1 August 2006 (1 August 2001 for SC, ST and PwD candidates)</td></tr>
+<tr><td><strong>Domestic seats</strong></td><td>150</td></tr>
+</tbody></table></div>
+<p>If IIM Indore keeps the same pattern for 2027, students finishing Class 12 in 2027 would be eligible, and the age cut-off would move forward by a year. Wait for the 2027 admission procedure before you rely on either point.</p>
+
+<h2>The test: three timed sections</h2>
+<p>In the last cycle the aptitude test had three sections, each with its own 40-minute timer. The order was fixed and the same for every candidate, so you cannot go back to an earlier section.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Time</th><th>Negative marking</th><th>Weight in the test score</th></tr></thead>
+<tbody>
+<tr><td>Quantitative Ability (multiple choice)</td><td>40 minutes</td><td>Yes, 1 mark per wrong answer</td><td>25</td></tr>
+<tr><td>Quantitative Ability (short answer)</td><td>40 minutes</td><td>No</td><td>25</td></tr>
+<tr><td>Verbal Ability (multiple choice)</td><td>40 minutes</td><td>Yes, 1 mark per wrong answer</td><td>50</td></tr>
+</tbody></table></div>
+<p>Each question carried 4 marks. Two points matter for preparation. First, Verbal Ability carried half the weight of the aptitude test score, so reading, grammar and vocabulary count as much as the two maths sections together. Second, the short-answer maths section had no options to eliminate, so you must actually solve each problem; on the other hand, a wrong answer there cost nothing.</p>
+
+<h2>How selection worked</h2>
+<p>IIM Indore's procedure had several stages after the test:</p>
+<ol>
+<li><strong>Sectional cut-offs.</strong> The Admissions Committee set a cut-off for each section, by category. A positive raw score was needed in every section.</li>
+<li><strong>Aptitude Test Score.</strong> Candidates who cleared the cut-offs were ranked on a weighted score: 25 for Quant MCQ, 25 for Quant short answer and 50 for Verbal Ability.</li>
+<li><strong>Personal interview.</strong> Shortlisted candidates were called for a personal interview, held online or offline.</li>
+<li><strong>Composite Score.</strong> The final merit list used 65% weight for the aptitude test score and 35% for the interview. Offers were made from category-wise merit lists.</li>
+</ol>
+<p>The lesson: you cannot skip a section and make up for it elsewhere, and a strong interview can move you a long way, because it carries more than a third of the final score.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>Your Class 12 board exams come before IPMAT, so do not let IPMAT preparation crowd out your boards. Use December and January for a few hours of reading and mental maths each week, switch fully to boards in February and March, and keep April for timed IPMAT sections. Read one long newspaper article a day from now on: it helps the Verbal section and gives you something real to talk about in the interview.</p></div>
+
+<h2>A plan from now to April</h2>
+<h3>December to January: build the base</h3>
+<p>Revise Class 10 and Class 11 maths topics that aptitude tests rely on, such as arithmetic, algebra and number work, without a calculator. Start a daily reading habit and note new words in context.</p>
+<h3>February to March: boards first</h3>
+<p>Check your board date sheet (we list the <a href="class-12-board-exams-2027.html">Class 12 board exam dates for 2027</a>) and give these weeks to your boards. Keep an eye on IIM Indore's site: in the last cycle applications opened in early February and closed in mid-March, so the 2027 window could open while you are writing your boards. Keep your Class 10 and Class 12 details and any category certificate ready so the form takes one sitting.</p>
+<h3>April: timed practice</h3>
+<p>Practise each section separately in 40 minutes, then full three-section mocks in two hours, in the same order as the real test. For the multiple-choice sections, attempt a question only when you can rule out options; in the short-answer section, attempt everything you can solve.</p>
+
+<h2>Other routes to keep open</h2>
+<p>IPMAT is competitive, so apply to more than one route. Our calendar also lists <a href="nmims-npat-2027-guide.html">NMIMS NPAT 2027</a>, whose Phase 1 registration is open until 15 February 2027, and the CUET UG, which many universities use for BBA and B.Com admission. Our guides to <a href="bba-after-12th.html">BBA after 12th</a> and <a href="bba-vs-bcom.html">BBA vs B.Com</a> explain how these degrees compare. If you want help deciding whether an integrated management programme suits you, <a href="contact.html">book a free counselling session</a>.</p>
+<p>Dates and rules can change. Always confirm on iimidr.ac.in before you act.</p>
+""",
+ "faq": [
+  ("When is IPMAT Indore 2027?", "IIM Indore will hold the IPM Aptitude Test on Saturday, 24 April 2027, in the afternoon shift. Registration dates for 2027 have not been announced yet."),
+  ("What was the IPMAT Indore test pattern?", "In the last cycle there were three sections of 40 minutes each in a fixed order: Quantitative Ability (multiple choice), Quantitative Ability (short answer) and Verbal Ability (multiple choice). Each question carried 4 marks, with 1 mark deducted for a wrong multiple-choice answer and no negative marking in the short-answer section."),
+  ("How does IIM Indore select IPM students?", "Candidates must clear sectional cut-offs. They are ranked on a weighted test score (Quant MCQ 25, Quant short answer 25, Verbal 50), and shortlisted candidates take a personal interview. The final composite score gives 65% weight to the test and 35% to the interview."),
+  ("Can Class 12 students of 2027 apply for IPMAT 2027?", "IIM Indore has not yet published 2027 eligibility. In the last cycle, students who had passed Class 12 in the two previous years or were appearing that year could apply, subject to an age limit. Check the 2027 admission procedure on iimidr.ac.in when it is released.")],
+ "related": ["nmims-npat-2027-guide", "bba-vs-bcom", "cuet-guide-class-12"]
+},
 ]
 
 from content_boards import BOARD_POSTS

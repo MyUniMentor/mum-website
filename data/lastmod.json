@@ -44,8 +44,8 @@
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
  "blog": {
-  "date": "2026-12-08",
-  "hash": "20d5c69088b2ece7ee3523b27397d3d3"
+  "date": "2026-12-11",
+  "hash": "0ef62da9fcaa1367f967d687dddb7cba"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -140,8 +140,8 @@
   "hash": "567457654cf8b2540e19e316a414cb0d"
  },
  "exam-calendar": {
-  "date": "2026-12-08",
-  "hash": "4a244bd36164c41d88224cccb5020273"
+  "date": "2026-12-11",
+  "hash": "15e5b4b49c26755080bf61d944b7cbce"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -174,6 +174,10 @@
  "ims-unison-university": {
   "date": "2026-11-25",
   "hash": "ed6ec5ba07fbaf407d160c81ab2c051b"
+ },
+ "ipmat-indore-2027-guide": {
+  "date": "2026-12-11",
+  "hash": "4fbd51183c38ddd692a60bade019149a"
  },
  "isc-date-sheet-2027": {
   "date": "2026-11-24",

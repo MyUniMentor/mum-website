@@ -44,8 +44,8 @@
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
  "blog": {
-  "date": "2026-12-11",
-  "hash": "0ef62da9fcaa1367f967d687dddb7cba"
+  "date": "2026-12-14",
+  "hash": "f851d36b0877adc709335e29679e3be8"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -141,7 +141,7 @@
  },
  "exam-calendar": {
   "date": "2026-12-14",
-  "hash": "c09071752c9b745d671f63682a2fc290"
+  "hash": "b7c739b19ecf416b1dcaede24c589561"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -182,6 +182,10 @@
  "isc-date-sheet-2027": {
   "date": "2026-11-24",
   "hash": "e395b755facddfb7616eeea6c0ae51dd"
+ },
+ "january-2027-entrance-exams-exam-day-rules": {
+  "date": "2026-12-14",
+  "hash": "178521fc860bdbeef1a0eecc8341fda9"
  },
  "jaypee-university-of-information-technology": {
   "date": "2026-11-25",

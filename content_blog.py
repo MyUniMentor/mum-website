@@ -996,6 +996,80 @@ POSTS = [
   ("Can Class 12 students of 2027 apply for IPMAT 2027?", "IIM Indore has not yet published 2027 eligibility. In the last cycle, students who had passed Class 12 in the two previous years or were appearing that year could apply, subject to an age limit. Check the 2027 admission procedure on iimidr.ac.in when it is released.")],
  "related": ["nmims-npat-2027-guide", "bba-vs-bcom", "cuet-guide-class-12"]
 },
+{
+ "slug": "january-2027-entrance-exams-exam-day-rules",
+ "date": "2026-12-14",
+ "tag": "Entrance exams",
+ "title": "January 2027 Exams: Admit Cards and Rules | MyUniMentor",
+ "h1": "NIFT, UCEED and JEE Main in January 2027: admit cards and exam-day rules",
+ "desc": "Admit card dates, reporting times and what you may carry for NIFT (10 Jan), UCEED (17 Jan) and JEE Main Session 1 (20–28 Jan 2027), from the official notices.",
+ "read": 6,
+ "lede": "Three national entrance exams fall in January 2027: the NIFT entrance exam on 10 January, UCEED on 17 January and JEE Main Session 1 from 20 January. Each has its own admit card date, reporting time and list of what you may carry, and the rules differ in ways that can cost you a paper. A pencil box that is fine for one exam can be confiscated at another. Here is what the official bulletins and exam pages say. We checked them on 14 December 2026.",
+ "body": """
+<h2>The January calendar at a glance</h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>NIFT 2027 (UG)</th><th>UCEED 2027</th><th>JEE Main 2027 Session 1</th></tr></thead>
+<tbody>
+<tr><td><strong>Exam date</strong></td><td>10 January 2027 (shown as tentative by NTA)</td><td>17 January 2027</td><td>20, 21, 22, 23, 24 and 28 January 2027</td></tr>
+<tr><td><strong>Timing</strong></td><td>GAT in the morning, CAT 3 pm to 6 pm</td><td>9 am to 12 noon</td><td>9 am to 12 noon or 3 pm to 6 pm</td></tr>
+<tr><td><strong>Admit card</strong></td><td>4 January 2027</td><td>From 1 January 2027</td><td>13 January 2027</td></tr>
+<tr><td><strong>Official site</strong></td><td><a href="https://www.nift.ac.in/admissions" target="_blank" rel="noopener">nift.ac.in</a></td><td><a href="https://www.uceed.iitb.ac.in/2027/important-dates.html" target="_blank" rel="noopener">uceed.iitb.ac.in</a></td><td><a href="https://jeemain.nta.nic.in" target="_blank" rel="noopener">jeemain.nta.nic.in</a></td></tr>
+</tbody></table></div>
+<p>Applications for all three have closed. If you applied, the next step is your admit card. All three dates are on our <a href="exam-calendar.html">entrance exam calendar</a>, where you can also follow an exam and get a reminder.</p>
+
+<h2>NIFT entrance exam: two papers on one day</h2>
+<p>The NIFTEE 2027 information bulletin sets out the day for undergraduate candidates. The General Ability Test (GAT) is a computer-based test in the morning: 9 am to 11 am for B.Des (Section A, 100 questions) and 9 am to 12 noon for B.FTech (Section A plus a one-hour Section B of 50 questions). B.Des candidates then return for the Creative Ability Test (CAT), a pen-and-paper test from 3 pm to 6 pm with three questions answered in a printed booklet.</p>
+<p>Points from the bulletin that matter on the day:</p>
+<ul>
+<li><strong>Reach two hours early.</strong> The bulletin asks candidates to report two hours before the exam.</li>
+<li><strong>Carry:</strong> the admit card with its self-declaration filled in, two passport-size photographs, an original photo ID and, if you like, a transparent water bottle.</li>
+<li><strong>For the CAT, bring your own colouring and drawing material.</strong> The bulletin says CAT candidates may keep their colours in a transparent pencil box or pouch. Another section bans pencil boxes in general, so read the instructions printed on your admit card and follow those.</li>
+<li><strong>Negative marking in GAT.</strong> Each correct answer earns 1 mark and each wrong answer loses 0.25 marks; unanswered questions score zero.</li>
+<li><strong>No scribe for CAT.</strong> The bulletin states that scribes are not available for the Creative Ability Test.</li>
+</ul>
+<p>For B.Des, GAT carries 30% of the final score, CAT 50% and the later Situation Test 20%. The Situation Test, a hands-on model-making test for shortlisted candidates, is scheduled for March or April 2027. Our <a href="nid-nift-uceed-2027-compared.html">NID vs NIFT vs UCEED comparison</a> explains each test in more detail.</p>
+
+<h2>UCEED: strict rules on drawing material</h2>
+<p>IIT Bombay's UCEED 2027 exam-day page is short and strict. Admit cards can be downloaded from 1 January 2027, and if you spot a mistake on yours, the window to report it closes at 5 pm on 8 January 2027.</p>
+<ul>
+<li><strong>Timing.</strong> You may report from 7 am on Sunday, 17 January 2027. Nobody is let in after the exam starts at 9 am. Arrive early, because biometric details are captured at entry.</li>
+<li><strong>Carry:</strong> a printout of the admit card and a valid original photo ID.</li>
+<li><strong>Allowed:</strong> pencils in a transparent packet (shades of black only) and a clean A4 writing board. One scribble pad is given to you at the start.</li>
+<li><strong>Not allowed:</strong> phones, watches of any kind, calculators, geometry boxes, sketch pens, colour pencils, poster colours and any other colouring material.</li>
+</ul>
+<p>This is the key difference from NIFT: no colours at UCEED. If you are taking both exams, pack two separate bags so you do not carry NIFT colours into the UCEED centre.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>Download each admit card on the day it is released, not the night before the exam. Check your name, photo, exam centre address and shift at once, while there is still time to report a mistake. Then visit or map the centre a few days ahead, and print two copies of every admit card. Keep one set of documents per exam in a separate clear folder.</p></div>
+
+<h2>JEE Main Session 1: six exam days in January</h2>
+<p>The JEE (Main) 2027 information bulletin gives two release dates to note: the exam city intimation slip on 30 December 2026, so you know which city to travel to, and the admit card on 13 January 2027, with your exact centre, date and shift.</p>
+<p>Paper 1 (B.E./B.Tech) and the separate B.Arch and B.Planning papers run in two shifts: 9 am to 12 noon and 3 pm to 6 pm. Candidates taking B.Arch and B.Planning together sit for 3 hours 30 minutes, until 12:30 pm or 6:30 pm. Entry and frisking run from 7 am to 8:30 am for the first shift and 1 pm to 2:30 pm for the second, and gates close 30 minutes before the exam starts.</p>
+<ul>
+<li><strong>Carry:</strong> the admit card printed on A4 paper with the self-declaration filled in, two passport-size photographs matching the one you uploaded, and one original, valid photo ID from the list in the bulletin, such as an Aadhaar card, passport, school ID or Class 12 admit card with photograph. PwD candidates must also carry the certificates the bulletin lists.</li>
+<li><strong>Not allowed:</strong> geometry or pencil boxes, calculators, phones, earphones, watches of any kind, wallets, belts, caps, metallic ornaments and food (with an exception for diabetic candidates). A transparent water bottle is allowed.</li>
+<li><strong>Rough sheets are provided.</strong> Do all your working on them, write your name and roll number on each sheet and hand them back at the end.</li>
+<li><strong>B.Arch drawing test (Paper 2A):</strong> here you must bring your own geometry box, pencils, erasers and colour pencils or crayons. Water colours are not allowed.</li>
+</ul>
+<p>Paper 1 has 75 questions: 25 each in Mathematics, Physics and Chemistry (20 multiple-choice and 5 numerical per subject). A correct answer earns 4 marks and a wrong answer costs 1 mark. Our <a href="jee-main-2027-session-1-guide.html">JEE Main Session 1 guide</a> covers the rest of the process, and Session 2 is scheduled for 2 to 7 April 2027.</p>
+
+<h2>A two-week checklist</h2>
+<ol>
+<li><strong>Now:</strong> find your application numbers and passwords for each exam and keep them in one place.</li>
+<li><strong>30 December:</strong> download the JEE Main city slip and book travel if your city is far away.</li>
+<li><strong>1 to 4 January:</strong> download the UCEED and NIFT admit cards and check every detail. UCEED corrections close on 8 January.</li>
+<li><strong>13 January:</strong> download the JEE Main admit card and fill in the self-declaration.</li>
+<li><strong>The day before each exam:</strong> pack only what that exam allows, plus your photo ID and photographs.</li>
+</ol>
+<p>Your board practicals and pre-boards may fall in the same weeks, so plan revision around both. Our <a href="class-12-board-exams-2027.html">Class 12 board exam guide</a> lists the 2027 board dates. If you are unsure which exams are worth your time, <a href="contact.html">book a free counselling session</a> and we will help you plan.</p>
+<p>Rules can change. Read the instructions printed on each admit card, and confirm on the official website before exam day.</p>
+""",
+ "faq": [
+  ("When will the NIFT, UCEED and JEE Main admit cards for January 2027 be released?", "NIFT 2027 admit cards are due on 4 January 2027 and UCEED 2027 admit cards from 1 January 2027. For JEE Main 2027 Session 1, the exam city slip is due on 30 December 2026 and the admit card on 13 January 2027."),
+  ("Can I carry colour pencils to UCEED 2027?", "No. UCEED does not allow sketch pens, colour pencils, poster colours or any other colouring material. You may bring pencils in shades of black in a transparent packet and a clean A4 writing board."),
+  ("What should I bring for the NIFT Creative Ability Test?", "The NIFTEE 2027 bulletin asks CAT candidates to bring their own colouring and drawing material, along with the admit card, two passport-size photographs and an original photo ID. Follow the instructions printed on your admit card for how to carry them."),
+  ("What time should I reach the JEE Main 2027 centre?", "Entry runs from 7 am to 8:30 am for the morning shift and 1 pm to 2:30 pm for the afternoon shift. Gates close 30 minutes before the exam starts, so plan to arrive about two hours early.")],
+ "related": ["jee-main-2027-session-1-guide", "nid-nift-uceed-2027-compared", "class-12-board-exams-2027"]
+},
 ]
 
 from content_boards import BOARD_POSTS

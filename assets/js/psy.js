@@ -445,17 +445,41 @@ const STREAM_HOME = {
   agri: { pcb: 1 }, ca: { comm: 1 }, fin: { comm: 1 }, mkt: { comm: .6 }, biz: { comm: 1 }, eco: { comm: .8, hum: .8 },
   law: { hum: .6 }, civil: { hum: 1 }, media: { hum: 1 }, lang: { hum: 1 }, social: { hum: 1 }, hosp: {}
 };
-function streamFit(r) {
-  const six = r.areas.slice(0, 6), w = [1, .85, .7, .55, .45, .35];
+/* How ready the student looks for each stream today: the aptitude that stream leans on most, plus the subjects they enjoy. */
+const STREAM_READY = {
+  pcm: { apt: ['num', 'log', 'mec'], subj: ['Maths', 'Physics', 'Chemistry', 'Computer Science'] },
+  pcb: { apt: ['log', 'num'], subj: ['Biology', 'Chemistry', 'Psychology'] },
+  comm: { apt: ['num', 'log'], subj: ['Maths', 'Accountancy', 'Business Studies', 'Economics'] },
+  hum: { apt: ['ver'], subj: ['English', 'Hindi or another language', 'History', 'Political Science', 'Geography', 'Psychology', 'Economics'] }
+};
+function streamFit(r, ab) {
+  const six = r.areas.slice(0, 6), w = [1, .85, .7, .55, .45, .35], subs = (ab && ab.subjects) || [];
   const aff = (st, k) => Math.max(.3, (STREAM_HOME[k] || {})[st] || 0);     // .3 = open to any stream
-  const list = STREAM_PICK.map(st => ({ st, score: six.reduce((t, a, i) => t + a.fit * w[i] * aff(st, a.k), 0), areas: six.filter(a => ((STREAM_HOME[a.k] || {})[st] || 0) >= .5).map(a => a.k) }))
-    .sort((a, b) => b.score - a.score);
+  const raw = STREAM_PICK.map(st => ({ st, path: six.reduce((t, a, i) => t + a.fit * w[i] * aff(st, a.k), 0), areas: six.filter(a => ((STREAM_HOME[a.k] || {})[st] || 0) >= .5).map(a => a.k) }));
+  const pmax = Math.max(...raw.map(x => x.path)) || 1;
+  raw.forEach(x => {
+    const R = STREAM_READY[x.st], apt = R.apt.reduce((t, k) => t + ((r.A[k] || {}).p || 0), 0) / R.apt.length;
+    const liked = subs.filter(sb => R.subj.includes(sb));
+    x.ready = Math.min(100, Math.round(.6 * apt + 20 * liked.length)); x.liked = liked; x.apt = Math.round(apt);
+    x.score = .65 * (x.path / pmax * 100) + .35 * x.ready;         // career paths decide most; aptitude and liked subjects settle close calls
+  });
+  const list = raw.sort((a, b) => b.score - a.score);
   const max = list[0].score || 1;
   list.forEach(x => { x.p = Math.round(x.score / max * 100); });
   const top3 = r.areas.slice(0, 3).map(a => a.k), home = (k, st) => ((STREAM_HOME[k] || {})[st] || 0) >= .7;
   const both = top3.some(k => home(k, 'pcm') && !home(k, 'pcb')) && top3.some(k => home(k, 'pcb') && !home(k, 'pcm'));
-  const pick = both && ['pcm', 'pcb'].includes(list[0].st) && list.slice(0, 2).every(x => ['pcm', 'pcb'].includes(x.st)) ? 'pcmb' : list[0].st;
-  return { list, pick };
+  const sci2 = list.slice(0, 2).every(x => ['pcm', 'pcb'].includes(x.st)) && list[1].p >= 85;
+  const likesBoth = subs.includes('Biology') && (subs.includes('Maths') || subs.includes('Physics'));
+  const pick = both && sci2 && likesBoth ? 'pcmb' : list[0].st;   // PCMB only if they also enjoy Biology and Maths or Physics
+  const close = pick !== 'pcmb' && list[1].p >= 95 ? list[1].st : '';    // within 5%: say it is a close call
+  const notes = [], A = k => (r.A[k] || {}).p || 0;
+  if (['pcm', 'pcmb', 'comm'].includes(pick) && A('num') < 40) notes.push('Maths is a big part of this stream and your numerical reasoning score was low today. Practise it in Class 10, and check your Maths marks before you decide.');
+  if (['pcm', 'pcmb'].includes(pick) && !subs.includes('Maths') && !subs.includes('Physics')) notes.push('You did not pick Maths or Physics as subjects you enjoy. PCM is mostly those two, so make sure you like them before you choose it.');
+  if (['pcb', 'pcmb'].includes(pick) && !subs.includes('Biology')) notes.push('You did not pick Biology as a subject you enjoy. PCB is built around it, so make sure you like it before you choose it.');
+  const k0 = r.areas[0].k;
+  if (!Object.keys(STREAM_HOME[k0] || {}).length) notes.push(`Your top match, ${CL[k0].n}, is open from any stream, so the stream above is about your other matches. Choose the subjects you enjoy and do well in.`);
+  if (pick === 'hum' && A('ver') < 40) notes.push('Humanities needs a lot of reading and writing, and your verbal reasoning score was low today. Reading every day will help a lot.');
+  return { list, pick, close, notes };
 }
 
 /* ---------- welcome and parts ---------- */
@@ -713,7 +737,7 @@ function plan(r, top) {
 function report(state, meta) {
   stopTimer(); S = state;
   const r = scoreAll(state), top = r.areas.slice(0, 5), best = top[0], ab = state.about || {};
-  const sf = r.early ? streamFit(r) : null;
+  const sf = r.early ? streamFit(r, ab) : null;
   const first = esc(String(meta.name || '').split(' ')[0]);
   const when = meta.when && meta.when.toDate ? meta.when.toDate() : new Date(meta.when && meta.when.seconds ? meta.when.seconds * 1000 : meta.when || Date.now());
   const date = when.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -748,7 +772,7 @@ function report(state, meta) {
       <div class="psy-top3"><span>Your top matches</span><ol>${top.slice(0, 3).map(x => `<li><b>${esc(CL[x.k].n)}</b><em>${fitLabel(x.fit)}</em></li>`).join('')}</ol></div>
       <div class="psy-str"><span>Your strongest aptitude</span><b>${aptName(APT_ALL.slice().sort((a, b) => r.A[b.k].p - r.A[a.k].p)[0].k)}</b><small>Top trait: ${TRAITS[Object.keys(TRAITS).sort((a, b) => r.P[b] - r.P[a])[0]].n}</small></div>
     </div>
-    ${sf ? `<div class="psy-pick"><span>Best stream for you in Class 11</span><b>${esc(STREAM_NAME[sf.pick])}</b><small>${sf.pick === 'pcmb' ? 'Your top matches need both Maths and Biology. PCMB keeps both open, but it is the heaviest load.' : sf.list[0].areas.length ? `Best route to ${sf.list[0].areas.slice(0, 3).map(k => esc(CL[k].n)).join(', ')}.` : 'Your top paths are open from any stream, so pick the subjects you enjoy most.'}</small></div>` : ''}
+    ${sf ? `<div class="psy-pick"><span>Best stream for you in Class 11</span><b>${esc(STREAM_NAME[sf.pick])}</b><small>${sf.pick === 'pcmb' ? 'Your top matches need both Maths and Biology. PCMB keeps both open, but it is the heaviest load.' : (sf.list[0].areas.length ? `Best route to ${sf.list[0].areas.slice(0, 3).map(k => esc(CL[k].n)).join(', ')}.` : 'Your top paths are open from any stream, so pick the subjects you enjoy most.') + (sf.close ? ` A close second: ${esc(STREAM_NAME[sf.close])}.` : '')}</small></div>` : ''}
     ${r.rushed ? '<p class="cc-note">Many of your answers were the same. If you rushed, your result may be less accurate. A counsellor can go through it with you.</p>' : ''}
     ${r.flat ? '<p class="cc-note">Your interests are spread quite evenly, so you are open to many paths. Your aptitude and values matter more in narrowing them down. A counsellor can help.</p>' : ''}
     <div class="hero-actions psy-actions"><button type="button" class="btn btn-cyan psy-pdf">Download as PDF</button>${meta.demo ? '' : `<a class="btn btn-outline" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Share on WhatsApp</a>`}<a class="btn btn-outline" href="${link('contact')}">Talk it through: free session</a></div>
@@ -758,9 +782,11 @@ function report(state, meta) {
     <p class="psy-lead">We matched your answers against 24 career areas. Each match weighs your interests (50%), aptitude (25%), personality (15%) and values (10%), plus the subjects you enjoy${early ? '' : ' and whether your stream allows it'}.</p>
     <div class="psy-areas">${top.map(areaCard).join('')}</div>
     ${sf ? `<div class="psy-streams"><h3>Which stream suits you in Class 11</h3>
-      <p class="psy-lead">Each stream is scored by how well it leads to your best-fit career paths, and how strong those matches are. Paths open from any stream count a little for every stream.${ab.stream && ab.stream !== 'und' ? (ab.stream === sf.pick || (sf.pick === 'pcmb' && ['pcm', 'pcb'].includes(ab.stream)) ? ` You are thinking of <b>${esc(STREAM_NAME[ab.stream])}</b>, which fits your result.` : ` You are thinking of <b>${esc(STREAM_NAME[ab.stream])}</b>. Your result points to <b>${esc(STREAM_NAME[sf.pick])}</b>, so it is worth talking this through with a counsellor before you decide.`) : ''}</p>
-      <div class="psy-strlist">${sf.list.map((x, i) => `<div class="psy-strrow${x.st === sf.pick || (sf.pick === 'pcmb' && ['pcm', 'pcb'].includes(x.st) && i < 2) ? ' on' : ''}"><b>${esc(STREAM_NAME[x.st])}</b>${bar(x.p)}<span>${x.p}%</span><small>${x.areas.length ? 'Best route to: ' + x.areas.map(k => esc(CL[k].n)).join(', ') : 'Not the usual route to your top 6 paths'}</small></div>`).join('')}</div>
-      <p class="psy-fine">Marks in Class 10 and how much you enjoy Maths and Science matter too. Read <a href="${link('stream')}">how to choose your stream after Class 10</a>, or book a free session and we will go through it with you.</p></div>` : ''}</section>
+      <p class="psy-lead">Each stream is scored mostly (65%) on how well it leads to your best-fit career paths, and partly (35%) on how ready you look for it today: the aptitude it leans on and the subjects you enjoy. Paths open from any stream count a little for every stream.${ab.stream && ab.stream !== 'und' ? (ab.stream === sf.pick || (sf.pick === 'pcmb' && ['pcm', 'pcb'].includes(ab.stream)) ? ` You are thinking of <b>${esc(STREAM_NAME[ab.stream])}</b>, which fits your result.` : ` You are thinking of <b>${esc(STREAM_NAME[ab.stream])}</b>. Your result points to <b>${esc(STREAM_NAME[sf.pick])}</b>, so it is worth talking this through with a counsellor before you decide.`) : ''}</p>
+      <div class="psy-strlist">${sf.list.map((x, i) => `<div class="psy-strrow${x.st === sf.pick || (sf.pick === 'pcmb' && ['pcm', 'pcb'].includes(x.st) && i < 2) ? ' on' : ''}"><b>${esc(STREAM_NAME[x.st])}</b>${bar(x.p)}<span>${x.p}%</span><small>${x.areas.length ? 'Best route to: ' + x.areas.map(k => esc(CL[k].n)).join(', ') : 'Not the usual route to your top 6 paths'}${x.liked.length ? ' · You enjoy ' + x.liked.map(esc).join(', ') : ''}</small></div>`).join('')}</div>
+      ${sf.close ? `<p class="psy-fine"><b>Close call.</b> ${esc(STREAM_NAME[sf.pick])} and ${esc(STREAM_NAME[sf.close])} are within 5% of each other. Let your Class 10 marks and the subjects you enjoy most decide between them.</p>` : ''}
+      ${sf.notes.length ? `<div class="psy-watch"><b>Keep in mind</b><ul>${sf.notes.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
+      <p class="psy-fine">Your Class 10 marks matter too. Read <a href="${link('stream')}">how to choose your stream after Class 10</a>, or book a free session and we will go through it with you.</p></div>` : ''}</section>
 
   <section class="psy-sec psy-brk"><h2><span>2</span>Your interests</h2>
     <p class="psy-lead">Interests are the strongest single guide to a career you will enjoy and stick with. We use Holland’s six interest types (RIASEC), the model behind most career tests worldwide.</p>

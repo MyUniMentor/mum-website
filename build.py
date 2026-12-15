@@ -54,7 +54,7 @@ ACCOUNT = {'authUrl': 'https://script.google.com/macros/s/AKfycbzKTnZKtIM1WRjTqR
     'storageBucket': 'myunimentor-web.firebasestorage.app', 'messagingSenderId': '817646080151', 'appId': '1:817646080151:web:343bcb2c1b62d9a2d699d2'}}
 NOINDEX = {'account.html', 'admin.html', 'test.html', '404.html'}
 SHOW_PSY = True        # ₹99 psychometric test: landing page /psychometric-test, the test itself at /test (noindex)
-PSY = {'price': 99, 'payLive': False}   # payLive: True only after Razorpay is activated and its keys are in the accounts Apps Script
+PSY = {'price': 99, 'payLive': True}   # payLive: True only after Razorpay is activated and its keys are in the accounts Apps Script
 
 NAV = [
     ('Home', 'index.html', None),

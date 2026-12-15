@@ -615,12 +615,13 @@ function testTab() {
     <div class="adm-grid2">
       <section class="acct-box"><h3>Give free access</h3><p class="acct-muted">For a student who already has an account.</p>
         <form class="adm-grant acct-form" novalidate><label>Student’s email<input type="email" name="email" placeholder="student@example.com" required></label><p class="acct-err" hidden></p><button class="btn btn-cyan btn-small" type="submit">Unlock their test</button></form></section>
-      <section class="acct-box"><h3>Make an access code</h3><p class="acct-muted">For a school, an event or a seminar. Each use unlocks one student.</p>
+      <section class="acct-box"><h3>Make a code</h3><p class="acct-muted">For a school, an event or a seminar. A code can unlock the test free, or take a % or a ₹ amount off the price.</p>
         <form class="adm-code acct-form" novalidate><div class="acct-grid"><label>Code<input name="code" maxlength="16" value="${newCode()}" style="text-transform:uppercase"></label><label>How many uses<input name="max" type="number" min="1" max="2000" value="50"></label>
+        <label>What it gives<select name="kind"><option value="free">Free access</option><option value="pct">% off</option><option value="flat">₹ off</option></select></label><label class="adm-off-l" hidden>Discount<input name="off" type="number" min="1" max="100" placeholder="e.g. 30"></label>
         <label class="acct-span">Note (who it is for)<input name="note" maxlength="80" placeholder="e.g. Olympus High seminar, 2 Dec"></label></div><p class="acct-err" hidden></p><button class="btn btn-cyan btn-small" type="submit">Create code</button></form></section>
     </div>
-    ${S.codes.length ? `<h3 class="adm-h">Access codes</h3><div class="adm-table-wrap"><table class="adm-table adm-cards"><thead><tr><th>Code</th><th>Used of allowed</th><th>For</th><th>Made</th><th><span class="sr-only">On or off</span></th></tr></thead><tbody>
-      ${S.codes.map(c => `<tr${c.active === false ? ' class="adm-row-off"' : ''}><td><b>${esc(c.id)}</b>${c.active === false ? ' <small class="adm-off">Off</small>' : ''}</td><td data-l="Used of allowed"><div class="adm-lim"><span>${c.used || 0} of</span><button type="button" class="adm-step" data-id="${esc(c.id)}" data-d="-10" aria-label="10 fewer uses for ${esc(c.id)}">−</button><input class="adm-max" type="number" min="${Math.max(1, c.used || 0)}" max="5000" value="${c.max}" data-id="${esc(c.id)}" aria-label="Uses allowed for ${esc(c.id)}"><button type="button" class="adm-step" data-id="${esc(c.id)}" data-d="10" aria-label="10 more uses for ${esc(c.id)}">+</button><button type="button" class="btn btn-cyan btn-small adm-max-save" data-id="${esc(c.id)}" hidden>Save</button></div>${(c.used || 0) >= c.max ? '<small class="adm-full">Full: no more students can use it</small>' : ''}<small class="acct-err" hidden></small></td><td data-l="For">${esc(c.note || '—')}</td><td data-l="Made" class="adm-nw">${fmt(c.created)}</td><td><button type="button" class="acct-link adm-code-tg" data-id="${esc(c.id)}" data-on="${c.active !== false}">${c.active === false ? 'Turn on' : 'Turn off'}</button></td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${S.codes.length ? `<h3 class="adm-h">Access codes</h3><div class="adm-table-wrap"><table class="adm-table adm-cards"><thead><tr><th>Code</th><th>Gives</th><th>Used of allowed</th><th>For</th><th>Made</th><th><span class="sr-only">On or off</span></th></tr></thead><tbody>
+      ${S.codes.map(c => `<tr${c.active === false ? ' class="adm-row-off"' : ''}><td><b>${esc(c.id)}</b>${c.active === false ? ' <small class="adm-off">Off</small>' : ''}</td><td data-l="Gives">${esc(codeGives(c))}</td><td data-l="Used of allowed"><div class="adm-lim"><span>${c.used || 0} of</span><button type="button" class="adm-step" data-id="${esc(c.id)}" data-d="-10" aria-label="10 fewer uses for ${esc(c.id)}">−</button><input class="adm-max" type="number" min="${Math.max(1, c.used || 0)}" max="5000" value="${c.max}" data-id="${esc(c.id)}" aria-label="Uses allowed for ${esc(c.id)}"><button type="button" class="adm-step" data-id="${esc(c.id)}" data-d="10" aria-label="10 more uses for ${esc(c.id)}">+</button><button type="button" class="btn btn-cyan btn-small adm-max-save" data-id="${esc(c.id)}" hidden>Save</button></div>${(c.used || 0) >= c.max ? '<small class="adm-full">Full: no more students can use it</small>' : ''}<small class="acct-err" hidden></small></td><td data-l="For">${esc(c.note || '—')}</td><td data-l="Made" class="adm-nw">${fmt(c.created)}</td><td><button type="button" class="acct-link adm-code-tg" data-id="${esc(c.id)}" data-on="${c.active !== false}">${c.active === false ? 'Turn on' : 'Turn off'}</button></td></tr>`).join('')}</tbody></table></div>` : ''}
     ${invited.length ? `<h3 class="adm-h">Top inviters</h3>${bars(invited)}` : ''}
     <h3 class="adm-h">Students</h3>
     <div class="adm-tools"><div class="adm-tools-row">${searchBox('tq', TQ, 'Search name, email or code')}</div>
@@ -630,6 +631,9 @@ function testTab() {
         <td data-l="Status" class="adm-nw">${r.done ? 'Finished ' + fmt(r.done) : r.state ? 'In progress' : 'Not started'}</td><td class="adm-bin-acts">${r.done ? `<a class="btn btn-small btn-outline" href="${link('test')}?u=${esc(a.id)}">View report</a><button type="button" class="acct-link adm-reset" data-id="${esc(a.id)}">Let them retake</button>` : ''}<button type="button" class="acct-link adm-lock" data-id="${esc(a.id)}">${u.uid ? 'Take back access' : 'Remove'}</button></td></tr>`).join('') || `<tr><td colspan="6" class="adm-empty">${S.access.length ? 'Nobody matches.' : 'Nobody has unlocked the test yet.'}</td></tr>`}
     </tbody></table></div>`;
 }
+const PRICE = 99;   // keep equal to PSY['price'] in build.py and TEST_PRICE in the accounts Apps Script
+function codePrice(c) { return c.kind === 'pct' ? Math.max(1, Math.round(PRICE * (100 - c.off) / 100)) : c.kind === 'flat' ? Math.max(1, PRICE - c.off) : 0; }
+function codeGives(c) { return c.kind === 'pct' ? `${c.off}% off (₹${codePrice(c)})` : c.kind === 'flat' ? `₹${c.off} off (₹${codePrice(c)})` : 'Free access'; }
 function newCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = 'MUM-'; for (let i = 0; i < 5; i++) c += A[Math.random() * A.length | 0]; return c; }
 function wireTest() {
   const F = fb.F, me = fb.auth && fb.auth.currentUser;
@@ -644,14 +648,18 @@ function wireTest() {
     const d = { via: 'admin', by: me ? me.uid : '', at: F.serverTimestamp() };
     try { await F.setDoc(F.doc(fb.db, 'access', u.uid), d); S.access.push(Object.assign({ id: u.uid }, d, { at: new Date() })); render(); } catch (x) { ge.textContent = rulesMsg(x); ge.hidden = false; }
   });
-  const c = $('.adm-code'), ce = c.querySelector('.acct-err');
+  const c = $('.adm-code'), ce = c.querySelector('.acct-err'), offL = c.querySelector('.adm-off-l');
+  c.kind.addEventListener('change', () => { offL.hidden = c.kind.value === 'free'; c.off.max = c.kind.value === 'pct' ? 99 : PRICE - 1; c.off.placeholder = c.kind.value === 'pct' ? 'e.g. 30 (%)' : 'e.g. 40 (₹)'; });
   c.addEventListener('submit', async e => {
     e.preventDefault(); ce.hidden = true;
     const code = c.code.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, ''), max = parseInt(c.max.value, 10);
     if (!/^[A-Z0-9-]{4,16}$/.test(code)) { ce.textContent = 'Use 4–16 letters, numbers or dashes.'; ce.hidden = false; return; }
     if (!(max >= 1)) { ce.textContent = 'Enter how many students can use it.'; ce.hidden = false; return; }
     if (S.codes.some(x => x.id === code)) { ce.textContent = 'That code already exists.'; ce.hidden = false; return; }
-    const d = { max, used: 0, note: c.note.value.trim(), active: true, created: F.serverTimestamp() };
+    const kind = c.kind.value, off = parseInt(c.off.value, 10);
+    if (kind === 'pct' && !(off >= 1 && off <= 99)) { ce.textContent = 'Enter a discount from 1 to 99%. For 100%, choose Free access.'; ce.hidden = false; return; }
+    if (kind === 'flat' && !(off >= 1 && off < PRICE)) { ce.textContent = `Enter ₹1 to ₹${PRICE - 1} off. For the full ₹${PRICE}, choose Free access.`; ce.hidden = false; return; }
+    const d = Object.assign({ max, used: 0, note: c.note.value.trim(), active: true, created: F.serverTimestamp(), kind }, kind === 'free' ? {} : { off });
     await F.setDoc(F.doc(fb.db, 'codes', code), d); S.codes.unshift(Object.assign({ id: code }, d, { created: new Date() })); render();
   });
   // Change how many students a code can unlock: never below the number already used
@@ -712,7 +720,7 @@ function demo() {
   S.links = [{ status: 'accepted' }]; S.sentToday = 12;
   S.access = [{ id: 'a', via: 'code', code: 'MUM-OLY26', at: ts(1) }, { id: 'c', via: 'admin', at: ts(0) }];
   S.results = [{ id: 'a', done: ts(0), code: 'ICE', topN: ['Software, AI and computing', 'Maths, statistics and analytics', 'Core engineering'] }, { id: 'c', state: {} }];
-  S.codes = [{ id: 'MUM-OLY26', max: 120, used: 37, note: 'Olympus High seminar', created: ts(3), active: true }];
+  S.codes = [{ id: 'MUM-OLY26', max: 120, used: 37, note: 'Olympus High seminar', created: ts(3), active: true, kind: 'free' }, { id: 'DIWALI30', max: 500, used: 12, note: 'Instagram offer', created: ts(1), active: true, kind: 'pct', off: 30 }, { id: 'SCHOOL40', max: 200, used: 5, note: 'Partner school parents', created: ts(2), active: true, kind: 'flat', off: 40 }];
   const nop = async () => {}, batch = () => ({ set() {}, update() {}, delete() {}, commit: nop });
   fb = { F: { doc: () => ({}), collection: () => ({}), updateDoc: nop, setDoc: nop, addDoc: nop, deleteDoc: nop, writeBatch: batch, getDoc: async () => ({ exists: () => false }), serverTimestamp: () => null, arrayUnion: x => x } };
   TAB = new URLSearchParams(location.search).get('tab') || 'overview';

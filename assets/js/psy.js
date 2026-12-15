@@ -368,9 +368,9 @@ async function unlock(msg) {
         <div class="psy-refs"><span class="psy-ref-n">…</span><div class="psy-ref-bar"><span></span></div></div>
         <div class="psy-share"><input class="psy-link" readonly value="${esc(share)}" aria-label="Your invite link"><button type="button" class="btn btn-outline btn-small psy-copy">Copy</button></div>
         <div class="psy-row"><a class="btn btn-small psy-wa" href="${wa}" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="acct-link psy-recheck">Check again</button></div></section>
-      <section class="psy-way"><h3>Pay ₹${TEST.price || 99}</h3><p>One-time payment by UPI, card or net banking. Your test unlocks straight away.</p>
+      <section class="psy-way psy-way-pay"><h3>Pay <span class="psy-price">₹${TEST.price || 99}</span></h3><p>One-time payment by UPI, card or net banking. Your test unlocks straight away.</p>
         ${TEST.payLive ? `<button type="button" class="btn btn-cyan psy-pay">Pay ₹${TEST.price || 99} and start</button><p class="psy-err" hidden></p>` : '<p class="psy-soon">Online payment opens soon. Until then, unlock it free with three friends or a code.</p>'}</section>
-      <section class="psy-way"><h3>Have a code?</h3><p>Your school or MyUniMentor may have given you one.</p>
+      <section class="psy-way"><h3>Have a code?</h3><p>Your school or MyUniMentor may have given you one. Some codes unlock the test free, others lower the price.</p>
         <form class="psy-code" novalidate><input name="code" maxlength="16" autocomplete="off" placeholder="e.g. SCHOOL2026" aria-label="Access code"><button class="btn btn-outline btn-small" type="submit">Use code</button></form><p class="psy-err psy-code-err" hidden></p></section>
     </div>
     <p class="psy-fine">Questions? WhatsApp <a href="https://wa.me/917417557070">+91 74175 57070</a>.</p></div>`);
@@ -393,6 +393,13 @@ async function unlock(msg) {
     if (code.length < 4) { ce.textContent = 'Enter your code.'; ce.hidden = false; return; }
     const b = cf.querySelector('button'); b.disabled = true; b.textContent = 'Checking…';
     const r = await api('redeem_code', { code }).catch(() => ({}));
+    if (r.ok && r.discount) {   // a discount code: the server works out the price again when the order is made
+      payCode = code; const full = TEST.price || 99, price = r.price;
+      ROOT.querySelector('.psy-price').innerHTML = `<s>₹${full}</s> ₹${price}`;
+      const pb = ROOT.querySelector('.psy-pay'); if (pb) pb.textContent = `Pay ₹${price} and start`;
+      ce.textContent = `${r.label || 'Discount'} applied. You pay ₹${price}.`; ce.className = 'psy-ok psy-code-err'; ce.hidden = false;
+      b.disabled = false; b.textContent = 'Use code'; return;
+    }
     if (r.ok) return start();
     ce.textContent = r.error || 'That code did not work.'; ce.hidden = false; b.disabled = false; b.textContent = 'Use code';
   });
@@ -401,12 +408,13 @@ async function unlock(msg) {
   let pending = null; try { pending = localStorage.getItem('mum-pay'); } catch (e) {}
   if (pending && TEST.payLive) { const r = await api('pay_check', { order_id: pending }).catch(() => ({})); if (r.ok && r.unlocked) { try { localStorage.removeItem('mum-pay'); } catch (e) {} return start(); } }
 }
+let payCode = '';
 function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 async function pay(btn) {
-  const err = ROOT.querySelector('.psy-way .psy-err'); err.hidden = true; btn.disabled = true; btn.textContent = 'Opening…';
-  const fail = m => { err.textContent = m; err.hidden = false; btn.disabled = false; btn.textContent = `Pay ₹${TEST.price || 99} and start`; };
+  const err = ROOT.querySelector('.psy-way .psy-err'); err.hidden = true; const label = btn.textContent; btn.disabled = true; btn.textContent = 'Opening…';
+  const fail = m => { err.textContent = m; err.hidden = false; btn.disabled = false; btn.textContent = label; };
   try {
-    const r = await api('pay_order');
+    const r = await api('pay_order', payCode ? { code: payCode } : {});
     if (!r.ok) return fail(r.error || 'Could not start the payment. Try again.');
     if (!window.Razorpay) await loadScript('https://checkout.razorpay.com/v1/checkout.js');
     try { localStorage.setItem('mum-pay', r.order); } catch (e) {}

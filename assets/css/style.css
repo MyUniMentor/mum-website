@@ -2491,3 +2491,17 @@ body:has(#adm) .mbar { display: none; }
 .adm-pay dd { margin: .15rem 0 0; font-size: .92rem; overflow-wrap: anywhere; }
 .adm-pay dd small { display: block; color: var(--ink-2); }
 .adm-pay code { font-size: .82rem; }
+
+/* psychometric report: Class 11 stream suggestion for Class 9 and 10 */
+.psy-pick { position: relative; z-index: 1; display: grid; gap: .15rem; margin: 0 0 1.2rem; padding: 1rem 1.2rem; border-radius: 18px; background: linear-gradient(120deg, rgba(17,189,222,.22), rgba(255,201,77,.14)); border: 1px solid rgba(95,220,242,.35); }
+.psy-pick span { font-size: .85rem; font-weight: 700; color: var(--cyan-hi); }
+.psy-pick b { font: 800 1.5rem/1.2 var(--f-display); color: #fff; }
+.psy-pick small { font-size: .88rem; color: rgba(255,255,255,.78); }
+.psy-streams { margin-top: 1.6rem; padding: clamp(1rem, 3vw, 1.4rem); border-radius: 20px; background: var(--sky); break-inside: avoid; }
+.psy-streams h3 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.psy-strlist { display: grid; gap: .55rem; margin: 1rem 0; }
+.psy-strrow { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3rem; gap: .2rem .8rem; align-items: center; padding: .7rem .9rem; border-radius: 14px; background: #fff; border: 1.5px solid transparent; }
+.psy-strrow.on { border-color: var(--teal); }
+.psy-strrow > span:last-of-type { font-weight: 800; text-align: right; }
+.psy-strrow small { grid-column: 1 / -1; font-size: .84rem; color: var(--ink-2); }
+@media (max-width: 560px) { .psy-strrow { grid-template-columns: 1fr 3rem; } .psy-strrow > b { grid-column: 1 / -1; } }

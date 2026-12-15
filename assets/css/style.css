@@ -2482,3 +2482,12 @@ body:has(#adm) .mbar { display: none; }
 .film .film-frame { box-shadow: 0 0 0 1px rgba(95,220,242,.35), 0 30px 70px -20px rgba(17,189,222,.45); }
 .film-frame { position: relative; width: min(100%, 340px); aspect-ratio: 9 / 16; justify-self: center; border-radius: 22px; overflow: hidden; background: var(--ink); box-shadow: 0 30px 60px -30px rgba(6,22,41,.6); }
 @media (max-width: 860px) { .film-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* admin: payment details under a paid row */
+.adm-paybtn { font-size: inherit; padding: 0; }
+.adm-payrow td { background: #F5F9FB; }
+.adm-pay { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .7rem 1.4rem; margin: 0 0 .7rem; }
+.adm-pay dt { font-size: .78rem; font-weight: 700; color: var(--ink-2); }
+.adm-pay dd { margin: .15rem 0 0; font-size: .92rem; overflow-wrap: anywhere; }
+.adm-pay dd small { display: block; color: var(--ink-2); }
+.adm-pay code { font-size: .82rem; }

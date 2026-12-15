@@ -67,7 +67,7 @@ async function load() {
   const F = fb.F, all = async col => (await F.getDocs(F.collection(fb.db, col))).docs.map(d => Object.assign({ id: d.id }, d.data()));
   const [users, requests, ann, bin, links, stat, crm] = await Promise.all([all('users'), all('requests'), all('announcements'), all('archive').catch(() => []), all('links'), F.getDoc(F.doc(fb.db, 'stats', 'mail-' + ymd())).catch(() => null), all('crm').catch(() => [])]);
   Object.assign(S, { users: users.map(u => Object.assign(u, { uid: u.id })), requests, ann, bin, links, sentToday: stat && stat.exists() ? stat.data().sent || 0 : 0, crm: Object.fromEntries(crm.map(c => [c.id, c])) });
-  if (link('test') !== '#') { const [access, results, codes] = await Promise.all([all('access').catch(() => []), all('results').catch(() => []), all('codes').catch(() => [])]); Object.assign(S, { access, results, codes }); }
+  if (link('test') !== '#') { const [access, results, codes, payments] = await Promise.all([all('access').catch(() => []), all('results').catch(() => []), all('codes').catch(() => []), all('payments').catch(() => [])]); Object.assign(S, { access, results, codes, payments }); }
   sortAll();
 }
 function sortAll() {
@@ -289,7 +289,7 @@ function drawer(uid, editing) {
       ${(u.exams || []).length ? `<p class="adm-dr-lab">Exams they follow (${u.exams.length})</p><p class="adm-tags">${u.exams.map(x => `<span>${esc(exName(x))}</span>`).join('')}</p>` : ''}
       ${(u.saved || []).length ? `<p class="adm-dr-lab">Saved pages (${u.saved.length})</p><p class="adm-tags">${u.saved.map(x => `<span>${esc(x.title || x.slug)}</span>`).join('')}</p>` : ''}</section>
       ${u.role === 'student' ? `<section class="adm-dr-sec"><h4>Career check</h4>${u.check && u.check.top ? `<p class="adm-dim">Taken ${fmt(u.check.at)}. Top matches:</p><ol class="adm-top3">${u.check.top.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${u.check.a && link('check') !== '#' ? `<a class="btn btn-outline btn-small" href="${link('check')}#r=${enc(u.check.a)}" target="_blank" rel="noopener">Open full result</a>` : ''}` : '<p class="adm-dim">Not taken yet.</p>'}</section>` : ''}
-      ${t && u.role === 'student' ? `<section class="adm-dr-sec"><h4>Psychometric test</h4><p>${res && res.done ? `Finished ${fmt(res.done)}${res.code ? `, interest code <b>${esc(res.code)}</b>` : ''}${(res.topN || [])[0] ? `. Top match: ${esc(res.topN[0])}` : ''}` : res && res.state ? 'In progress' : acc ? 'Unlocked, not started' : 'Not unlocked'}${acc ? ` <small class="adm-dim">(${esc(VIA[acc.via] || acc.via)})</small>` : ''}</p>
+      ${t && u.role === 'student' ? `<section class="adm-dr-sec"><h4>Psychometric test</h4><p>${res && res.done ? `Finished ${fmt(res.done)}${res.code ? `, interest code <b>${esc(res.code)}</b>` : ''}${(res.topN || [])[0] ? `. Top match: ${esc(res.topN[0])}` : ''}` : res && res.state ? 'In progress' : acc ? 'Unlocked, not started' : 'Not unlocked'}${acc ? ` <small class="adm-dim">(${esc(viaLabel(acc))}${payCode(acc) ? ', code ' + esc(payCode(acc)) : ''})</small>` : ''}</p>
         <div class="adm-dr-acts">${res && res.done ? `<a class="btn btn-outline btn-small" href="${link('test')}?u=${esc(uid)}" target="_blank" rel="noopener">View report</a><button type="button" class="acct-link adm-dr-retake">Let them retake</button>` : ''}${acc ? '<button type="button" class="acct-link adm-dr-lock">Take back access</button>' : '<button type="button" class="btn btn-cyan btn-small adm-dr-unlock">Unlock the test for free</button>'}</div></section>` : ''}
       <section class="adm-dr-sec"><h4>Counselling requests</h4>${reqs.length ? `<ul class="adm-mini">${reqs.map(r => `<li><span><b>${esc(r.topic || 'No topic written')}</b><small>${fmt(r.created)}${r.when ? ', session ' + esc(r.when) : ''}</small></span><span class="acct-pill p-${esc(r.status)}">${RSTAT[r.status] || esc(r.status)}</span></li>`).join('')}</ul>` : '<p class="adm-dim">None.</p>'}</section>
       <section class="adm-dr-sec adm-dr-danger"><button type="button" class="acct-link adm-dr-bin">Move ${esc(u.name.split(' ')[0])} to the Bin</button><small>Their dashboard and emails stop${t ? ', and their test unlock and report go with them' : ''}. You can restore everything from the Bin.</small></section>
@@ -600,7 +600,19 @@ function wireAnn() {
 }
 
 /* ---------- psychometric test: free access, codes, results ---------- */
-const VIA = { payment: 'Paid ₹99', invites: '3 friends joined', code: 'Access code', admin: 'Given by staff' };
+const VIA = { payment: 'Paid', invites: '3 friends joined', code: 'Access code', admin: 'Given by staff' };
+const METHOD = { upi: 'UPI', card: 'Card', netbanking: 'Net banking', wallet: 'Wallet', emi: 'EMI', paylater: 'Pay later' };
+const payOf = a => a.via === 'payment' && (S.payments || []).find(p => p.id === a.order) || null;
+const rs = paise => '₹' + (paise % 100 ? (paise / 100).toFixed(2) : paise / 100);
+function viaLabel(a) { if (a.via !== 'payment') return VIA[a.via] || a.via; const p = payOf(a); return p && p.amount ? 'Paid ' + rs(Number(p.amount)) : 'Paid'; }
+function payCode(a) { const p = payOf(a); return (p && p.code) || (a.via === 'code' ? a.code : '') || ''; }
+/* Everything we know about one payment, shown when the amount is clicked. */
+function payDetails(a) {
+  const p = payOf(a) || {}, paid = Number(p.amount || 0), full = PRICE * 100, pid = p.payment || a.payment || '', code = p.code || '', when = toDate(p.paidAt || a.at);
+  const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
+  const extra = p.vpa || p.bank || p.wallet || p.card || '';
+  return `<dl class="adm-pay">${row('Amount paid', paid ? `<b>${rs(paid)}</b>` : '')}${row('Price', rs(full))}${row('Discount', paid && paid < full ? `${rs(full - paid)}${code ? ` with code <b>${esc(code)}</b>` : ''}` : 'None')}${row('Method', p.method ? esc(METHOD[p.method] || p.method) + (extra ? ` <small>${esc(extra)}</small>` : '') : 'Not saved for this payment. See Razorpay.')}${row('Paid on', when ? fmt(when) + ', ' + when.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '')}${row('Payment ID', pid ? `<code>${esc(pid)}</code>` : '')}${row('Order ID', a.order ? `<code>${esc(a.order)}</code>` : '')}</dl>${pid ? `<a class="acct-link" href="https://dashboard.razorpay.com/app/payments/${encodeURIComponent(pid)}" target="_blank" rel="noopener">Open in Razorpay</a>` : ''}`;
+}
 function testRows() {
   const q = low(TQ);
   return S.access.map(a => ({ a, u: userOf(a.id) || {}, r: resultOf(a.id) || {} })).filter(({ a, u, r }) =>
@@ -627,8 +639,8 @@ function testTab() {
     <div class="adm-tools"><div class="adm-tools-row">${searchBox('tq', TQ, 'Search name, email or code')}</div>
       <div class="adm-segtabs" role="group" aria-label="Show">${[['', 'All', S.access.length], ['done', 'Finished', S.access.filter(a => (resultOf(a.id) || {}).done).length], ['progress', 'In progress', S.access.filter(a => { const r = resultOf(a.id); return r && !r.done && r.state; }).length], ['none', 'Not started', S.access.filter(a => { const r = resultOf(a.id); return !r || (!r.done && !r.state); }).length]].map(([k, x, n]) => `<button type="button" data-tf="${k}" aria-pressed="${TF === k}">${x} <i>${n}</i></button>`).join('')}</div></div>
     <div class="adm-table-wrap"><table class="adm-table adm-cards"><thead><tr><th>Name</th><th>Unlocked by</th><th>Interest code</th><th>Top match</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
-    ${rows.map(({ a, u, r }) => `<tr><td>${u.uid ? `<a href="#" class="adm-name" data-open="${esc(a.id)}"><b>${esc(u.name)}</b></a><small>${esc(u.email || '')}</small>` : `<b>${esc(r.name || 'No name')}</b> <small class="adm-off">Account deleted</small>`}</td><td data-l="Unlocked by">${esc(VIA[a.via] || a.via)}${a.code ? `<small>${esc(a.code)}</small>` : ''}<small>${fmt(a.at)}</small></td><td data-l="Interest code">${esc(r.code || '—')}</td><td data-l="Top match">${esc((r.topN || [])[0] || '—')}</td>
-        <td data-l="Status" class="adm-nw">${r.done ? 'Finished ' + fmt(r.done) : r.state ? 'In progress' : 'Not started'}</td><td class="adm-bin-acts">${r.done ? `<a class="btn btn-small btn-outline" href="${link('test')}?u=${esc(a.id)}">View report</a><button type="button" class="acct-link adm-reset" data-id="${esc(a.id)}">Let them retake</button>` : ''}<button type="button" class="acct-link adm-lock" data-id="${esc(a.id)}">${u.uid ? 'Take back access' : 'Remove'}</button></td></tr>`).join('') || `<tr><td colspan="6" class="adm-empty">${S.access.length ? 'Nobody matches.' : 'Nobody has unlocked the test yet.'}</td></tr>`}
+    ${rows.map(({ a, u, r }) => `<tr><td>${u.uid ? `<a href="#" class="adm-name" data-open="${esc(a.id)}"><b>${esc(u.name)}</b></a><small>${esc(u.email || '')}</small>` : `<b>${esc(r.name || 'No name')}</b> <small class="adm-off">Account deleted</small>`}</td><td data-l="Unlocked by">${a.via === 'payment' ? `<button type="button" class="acct-link adm-paybtn" data-pay="${esc(a.id)}" aria-expanded="false">${esc(viaLabel(a))}</button>` : esc(viaLabel(a))}${payCode(a) ? `<small>${esc(payCode(a))}</small>` : ''}<small>${fmt(a.at)}</small></td><td data-l="Interest code">${esc(r.code || '—')}</td><td data-l="Top match">${esc((r.topN || [])[0] || '—')}</td>
+        <td data-l="Status" class="adm-nw">${r.done ? 'Finished ' + fmt(r.done) : r.state ? 'In progress' : 'Not started'}</td><td class="adm-bin-acts">${r.done ? `<a class="btn btn-small btn-outline" href="${link('test')}?u=${esc(a.id)}">View report</a><button type="button" class="acct-link adm-reset" data-id="${esc(a.id)}">Let them retake</button>` : ''}<button type="button" class="acct-link adm-lock" data-id="${esc(a.id)}">${u.uid ? 'Take back access' : 'Remove'}</button></td></tr>${a.via === 'payment' ? `<tr class="adm-payrow" data-payrow="${esc(a.id)}" hidden><td colspan="6">${payDetails(a)}</td></tr>` : ''}`).join('') || `<tr><td colspan="6" class="adm-empty">${S.access.length ? 'Nobody matches.' : 'Nobody has unlocked the test yet.'}</td></tr>`}
     </tbody></table></div>`;
 }
 const PRICE = 99;   // keep equal to PSY['price'] in build.py and TEST_PRICE in the accounts Apps Script
@@ -639,6 +651,7 @@ function wireTest() {
   const F = fb.F, me = fb.auth && fb.auth.currentUser;
   const s = $('[data-keep="tq"]'); s.addEventListener('input', () => { TQ = s.value; render(); });
   $$('[data-tf]').forEach(b => b.addEventListener('click', () => { TF = b.dataset.tf; render(); }));
+  $$('.adm-paybtn').forEach(b => b.addEventListener('click', () => { const r = $(`[data-payrow="${b.dataset.pay}"]`); r.hidden = !r.hidden; b.setAttribute('aria-expanded', String(!r.hidden)); }));
   const g = $('.adm-grant'), ge = g.querySelector('.acct-err');
   g.addEventListener('submit', async e => {
     e.preventDefault(); ge.hidden = true;
@@ -718,7 +731,8 @@ function demo() {
   S.bin = [{ id: 'uaaaa-1', name: 'Test Student', email: 'test@example.com', role: 'student', cls: 'Class 12', stream: 'pcb', city: 'Dehradun', created: ts(5), deletedAt: ts(1), deletedBy: 'user' },
     { id: 'h-report-1', kind: 'report', uid: 'h', name: 'Old Report', email: 'old@example.com', data: { done: ts(6), code: 'SAE' }, deletedAt: ts(2), deletedBy: 'admin', deletedByEmail: 'om@myunimentor.in' }];
   S.links = [{ status: 'accepted' }]; S.sentToday = 12;
-  S.access = [{ id: 'a', via: 'code', code: 'MUM-OLY26', at: ts(1) }, { id: 'c', via: 'admin', at: ts(0) }];
+  S.access = [{ id: 'a', via: 'code', code: 'MUM-OLY26', at: ts(1) }, { id: 'c', via: 'admin', at: ts(0) }, { id: 'd', via: 'payment', order: 'order_Demo12345', payment: 'pay_Demo12345', at: ts(0) }];
+  S.payments = [{ id: 'order_Demo12345', amount: 6900, code: 'DIWALI30', method: 'upi', vpa: 'riya@okaxis', status: 'paid', payment: 'pay_Demo12345', paidAt: ts(0) }];
   S.results = [{ id: 'a', done: ts(0), code: 'ICE', topN: ['Software, AI and computing', 'Maths, statistics and analytics', 'Core engineering'] }, { id: 'c', state: {} }];
   S.codes = [{ id: 'MUM-OLY26', max: 120, used: 37, note: 'Olympus High seminar', created: ts(3), active: true, kind: 'free' }, { id: 'DIWALI30', max: 500, used: 12, note: 'Instagram offer', created: ts(1), active: true, kind: 'pct', off: 30 }, { id: 'SCHOOL40', max: 200, used: 5, note: 'Partner school parents', created: ts(2), active: true, kind: 'flat', off: 40 }];
   const nop = async () => {}, batch = () => ({ set() {}, update() {}, delete() {}, commit: nop });

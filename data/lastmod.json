@@ -44,8 +44,8 @@
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
  "blog": {
-  "date": "2026-12-14",
-  "hash": "f851d36b0877adc709335e29679e3be8"
+  "date": "2026-12-17",
+  "hash": "ab7ab775307f47a6a2fa76c620cf4f5e"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -140,8 +140,8 @@
   "hash": "567457654cf8b2540e19e316a414cb0d"
  },
  "exam-calendar": {
-  "date": "2026-12-15",
-  "hash": "e219d207b906d16ce4bb1175edcf6db0"
+  "date": "2026-12-17",
+  "hash": "5f034fb2b4e458529756cd187424da53"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -222,6 +222,10 @@
  "network": {
   "date": "2026-11-26",
   "hash": "f84f419abc2e6e37f3a4d2aab03a5b62"
+ },
+ "nid-dat-prelims-2027-guide": {
+  "date": "2026-12-17",
+  "hash": "500048ed65ab6c623021b8d22e9acf46"
  },
  "nid-nift-uceed-2027-compared": {
   "date": "2026-11-26",

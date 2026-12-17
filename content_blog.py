@@ -1070,6 +1070,84 @@ POSTS = [
   ("What time should I reach the JEE Main 2027 centre?", "Entry runs from 7 am to 8:30 am for the morning shift and 1 pm to 2:30 pm for the afternoon shift. Gates close 30 minutes before the exam starts, so plan to arrive about two hours early.")],
  "related": ["jee-main-2027-session-1-guide", "nid-nift-uceed-2027-compared", "class-12-board-exams-2027"]
 },
+{
+ "slug": "nid-dat-prelims-2027-guide",
+ "date": "2026-12-17",
+ "tag": "Entrance exams",
+ "title": "NID DAT Prelims 2027: Final-Week Guide | MyUniMentor",
+ "h1": "NID DAT Prelims 2027 on 20 December: what to know and what comes next",
+ "desc": "NID DAT Prelims 2027 is on 20 December 2026 in 17 cities. Admit card, test format, Mains shortlisting, seats and the result date from the NID handbook.",
+ "read": 6,
+ "lede": "The National Institute of Design holds its DAT Prelims for the 2027 intake on Sunday, 20 December 2026. If you applied for the B.Des or the 5.5-year Master of Design (Integrated Pathway), this is the first of two stages, and it decides only who moves on to the Mains. Here is what NID's admissions handbook and website say about the test, the admit card, the Mains and the seats. We checked <a href=\"https://admissions.nid.edu\" target=\"_blank\" rel=\"noopener\">admissions.nid.edu</a> on 17 December 2026.",
+ "body": """
+<h2>The key dates</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Date (IST)</th></tr></thead>
+<tbody>
+<tr><td><strong>Applications</strong></td><td>Closed (extended to 2 pm, 1 December 2026)</td></tr>
+<tr><td><strong>Admit card download</strong></td><td>From 4 pm, 10 December 2026</td></tr>
+<tr><td><strong>DAT Prelims</strong></td><td>Sunday, 20 December 2026</td></tr>
+<tr><td><strong>One-time edit of category certificate</strong></td><td>4 pm, 16 February to 11:59 pm, 28 February 2027</td></tr>
+<tr><td><strong>Prelims result</strong></td><td>4 pm, 16 March 2027</td></tr>
+<tr><td><strong>Re-totalling request</strong></td><td>4 pm, 16 March to 11:59 pm, 17 March 2027 (online only)</td></tr>
+<tr><td><strong>DAT Mains, Mains result, counselling</strong></td><td>To be announced by NID</td></tr>
+</tbody></table></div>
+<p>NID says it may change the schedule, so keep checking the admissions site. The Prelims date is also on our <a href="exam-calendar.html">entrance exam calendar</a>, where you can follow the exam for reminders.</p>
+
+<h2>What the Prelims paper is</h2>
+<p>The handbook describes the DAT Prelims as a <strong>paper-and-pencil/pen test</strong>, held at the same time on the same day at every centre. The questions may involve text and visuals, and the paper is in English only. NID has not published the duration, the number of questions or a syllabus in the handbook. The duration will be printed on your admit card, so read it carefully.</p>
+<p>The test is held in 17 cities: Ahmedabad, Bengaluru, Bhopal, Bhubaneswar, Chandigarh, Chennai, Dehradun, Hyderabad, Jaipur, Jorhat, Kochi, Kolkata, Lucknow, Mumbai, Nagpur, New Delhi and Patna. A city may have more than one centre, so check the exact address on your admit card rather than assuming the one a friend has.</p>
+
+<h2>Your admit card</h2>
+<ul>
+<li><strong>Download and print it yourself.</strong> NID will not send a separate admit card, digital or printed. It has been on the admissions portal since 10 December 2026.</li>
+<li><strong>Reporting time</strong> is printed on the admit card, not in the handbook. Plan your travel around it.</li>
+<li><strong>Keep the admit card after the test.</strong> If you later ask for re-totalling, NID needs a scan of the admit card signed by the invigilator and stamped with the test centre's seal. Make sure the invigilator signs it on the day.</li>
+<li><strong>No accommodation.</strong> NID does not arrange stay for candidates, so book early if your centre is in another city.</li>
+</ul>
+<p>The handbook does not list what you may or may not carry. Follow the instructions printed on the admit card, and if they allow drawing material, take your own pencils, erasers and sharpeners so you are not borrowing in the hall.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>In the last few days, do not try to learn new techniques. Sketch for 20 minutes a day from real objects around you, practise writing a short idea in plain English under a time limit, and get a full night's sleep before Sunday. Then put the Prelims behind you and return to your board preparation: the result comes only in March.</p></div>
+
+<h2>How the Prelims leads to the Mains</h2>
+<p>The Prelims is only a filter. NID's handbook states that the Prelims score is <strong>not carried forward</strong> as any weightage to the Mains stage. Its rules are:</p>
+<ol>
+<li><strong>Shortlisting.</strong> For each category, NID calls 2.5 times the number of available seats to the Mains.</li>
+<li><strong>DAT Mains.</strong> The Mains has two parts: a Studio Sensitivity Test and an In-Person Sensitivity Test. You must take both to be on the merit list. NID has not yet announced the Mains dates, centres or the detailed format.</li>
+<li><strong>Final merit.</strong> Final marks are based on the Mains. The weightages are still to be announced.</li>
+</ol>
+<p>In short, a good Prelims gets you into the Mains, and the Mains decides your seat. Students who reach the Mains start fresh there.</p>
+
+<h2>Where the seats are</h2>
+<p>The 5.5-year Master of Design (Integrated Pathway) runs for eleven semesters and is offered at NID Ahmedabad, Gandhinagar and Bengaluru. The handbook lists 15 design disciplines under five streams (Industrial Design, Communication Design, Spatial Experience Design, Textile and Apparel Design, and Digital Design Futures), each with 9 seats.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Campus</th><th>Disciplines</th></tr></thead>
+<tbody>
+<tr><td><strong>Ahmedabad</strong></td><td>Ceramic &amp; Glass Design, Product Design, Animation Film Design, Film &amp; Video Communication, Graphic Design, Exhibition Design, Furniture &amp; Interior Design, Textile Design</td></tr>
+<tr><td><strong>Gandhinagar</strong></td><td>Transportation &amp; Automobile Design, Apparel Design, Lifestyle Accessory Design</td></tr>
+<tr><td><strong>Bengaluru</strong></td><td>Design for Retail Experience, Digital Game Design, Interaction Design, Information Design</td></tr>
+</tbody></table></div>
+<p>The other NIDs admit through the same DAT. NID Assam offers a four-year B.Des in Industrial Design, Communication Design and Textile &amp; Apparel Design. NID Andhra Pradesh, NID Haryana and NID Madhya Pradesh are listed for the B.Des / 5.5-year integrated programme; the handbook's amendments give NID Haryana 13 seats in each of its six disciplines, and NID Madhya Pradesh 13 seats in each of its four Industrial and Textile &amp; Apparel disciplines and 9 in each of its three Communication Design disciplines. A notice of 26 November 2026 on the admissions site adds that admission to new NID campuses for 2027–28 will be based strictly on DAT Mains merit, subject to approvals.</p>
+
+<h2>Eligibility, once more</h2>
+<p>If you are in Class 12 now, check two conditions in the handbook before you plan around NID:</p>
+<ul>
+<li><strong>Age.</strong> General, GEN-EWS and overseas candidates must be born on or after 1 July 2006; OBC-NCL, SC and ST candidates on or after 1 July 2003; and PwD candidates on or after 1 July 2001.</li>
+<li><strong>Class 12.</strong> Any stream is accepted. If you are appearing for Class 12 in 2027, you must pass on the first attempt and submit your marksheet by 15 July 2027. NID says that any backlog cancels the admission.</li>
+</ul>
+<p>The second rule makes your board exams count. A strong DAT is of no use if a compartment in one subject cancels the seat. Our <a href="class-12-board-exams-2027.html">Class 12 board exam guide</a> lists the 2027 board dates.</p>
+
+<h2>After Sunday: your next design exams</h2>
+<p>NID is not the only route. The NIFT entrance exam is on 10 January 2027 (tentative in NTA's calendar) and UCEED on 17 January 2027. Our <a href="january-2027-entrance-exams-exam-day-rules.html">January exam-day guide</a> covers their admit cards and what you may carry, and our <a href="nid-nift-uceed-2027-compared.html">NID vs NIFT vs UCEED comparison</a> explains how the three tests differ. To see what a design degree involves and where it can lead, read our <a href="bdes-after-12th.html">B.Des after 12th guide</a>. If you want help choosing between design schools or planning for the Mains, <a href="contact.html">book a free counselling session</a>.</p>
+<p>Dates and rules can change. Always confirm on admissions.nid.edu and your admit card before you act.</p>
+""",
+ "faq": [
+  ("When is NID DAT Prelims 2027?", "NID holds the DAT Prelims for the 2027 intake on Sunday, 20 December 2026, at the same time at every centre in 17 cities. The reporting time and duration are printed on the admit card."),
+  ("Is NID DAT Prelims pen and paper?", "Yes. NID's admissions handbook describes it as a paper-and-pencil/pen test. Questions may involve text and visuals, and the paper is in English only."),
+  ("Does the NID DAT Prelims score count in the final merit list?", "No. The Prelims score is used only to shortlist candidates for the DAT Mains, where NID calls 2.5 times the available seats in each category. Final marks are based on the Mains, which has a Studio Sensitivity Test and an In-Person Sensitivity Test."),
+  ("When will the NID DAT Prelims 2027 result come out?", "NID has scheduled the Prelims result for 4 pm on 16 March 2027. Requests for re-totalling can be made online from 4 pm on 16 March until 11:59 pm on 17 March 2027.")],
+ "related": ["nid-nift-uceed-2027-compared", "january-2027-entrance-exams-exam-day-rules", "class-12-board-exams-2027"]
+},
 ]
 
 from content_boards import BOARD_POSTS

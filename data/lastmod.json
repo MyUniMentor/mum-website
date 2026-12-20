@@ -45,7 +45,7 @@
  },
  "blog": {
   "date": "2026-12-20",
-  "hash": "ab7ab775307f47a6a2fa76c620cf4f5e"
+  "hash": "a9a29556f3d40abc11bfeeb395722f19"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -141,7 +141,7 @@
  },
  "exam-calendar": {
   "date": "2026-12-20",
-  "hash": "fdf8f18c432f9fd23906a5342d3badc5"
+  "hash": "809a37c5e7869662f1c9ec13044dd02c"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -302,6 +302,10 @@
  "tulas-university": {
   "date": "2026-11-25",
   "hash": "6c599be91f0018e61f0841a2779a2e34"
+ },
+ "uceed-2027-cut-offs-rank-iit-seats": {
+  "date": "2026-12-20",
+  "hash": "531a6262c559d2c2c0d7985838f3d16f"
  },
  "university-of-petroleum-and-energy-studies": {
   "date": "2026-11-25",

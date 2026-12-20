@@ -1148,6 +1148,94 @@ POSTS = [
   ("When will the NID DAT Prelims 2027 result come out?", "NID has scheduled the Prelims result for 4 pm on 16 March 2027. Requests for re-totalling can be made online from 4 pm on 16 March until 11:59 pm on 17 March 2027.")],
  "related": ["nid-nift-uceed-2027-compared", "january-2027-entrance-exams-exam-day-rules", "class-12-board-exams-2027"]
 },
+{
+ "slug": "uceed-2027-cut-offs-rank-iit-seats",
+ "date": "2026-12-20",
+ "tag": "Entrance exams",
+ "title": "UCEED 2027: Cut-offs, Rank and IIT B.Des Seats | MyUniMentor",
+ "h1": "UCEED 2027: how your marks become a rank and an IIT B.Des seat",
+ "desc": "How UCEED 2027 shortlists on Part A, marks Part B, builds the rank list and allots 245 B.Des seats at seven institutes, from IIT Bombay's 2027 brochure.",
+ "read": 6,
+ "lede": "UCEED 2027 is on Sunday, 17 January 2027. Most students prepare for the paper, but few know what happens to their marks afterwards: who gets Part B checked, how the rank is worked out, which institutes their stream can apply to and when seats are allotted. Here is what IIT Bombay's UCEED 2027 information brochure and website say. We checked <a href=\"https://www.uceed.iitb.ac.in/2027/\" target=\"_blank\" rel=\"noopener\">uceed.iitb.ac.in</a> on 20 December 2026.",
+ "body": """
+<h2>The dates after the exam</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td><strong>UCEED 2027 exam</strong></td><td>Sunday, 17 January 2027, 9 am to 12 noon</td></tr>
+<tr><td><strong>Draft answer key for Part A</strong></td><td>19 January 2027 (comments until 5 pm, 21 January)</td></tr>
+<tr><td><strong>Final answer key for Part A</strong></td><td>26 January 2027</td></tr>
+<tr><td><strong>Part A shortlist announced</strong></td><td>4 February 2027</td></tr>
+<tr><td><strong>Results</strong></td><td>6 March 2027</td></tr>
+<tr><td><strong>Score card download</strong></td><td>10 March to 31 July 2027</td></tr>
+<tr><td><strong>B.Des application (joint seat allocation)</strong></td><td>15 March to 12 April 2027</td></tr>
+<tr><td><strong>Seat allotment rounds</strong></td><td>21 April, 19 May, 14 June, 25 June and 9 July 2027</td></tr>
+</tbody></table></div>
+<p>IIT Bombay marks the seat allotment dates as tentative. UCEED 2027 is also on our <a href="exam-calendar.html">entrance exam calendar</a>, where you can follow it for reminders.</p>
+
+<h2>Step 1: Part A decides who gets Part B checked</h2>
+<p>UCEED is one three-hour paper of 300 marks. Part A is a two-hour computer-based section worth 200 marks:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Questions</th><th>Marking</th><th>Marks</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Numerical answer (NAT)</strong></td><td>14</td><td>+4, no negative marking</td><td>56</td></tr>
+<tr><td><strong>2. Multiple select (MSQ)</strong></td><td>15</td><td>+4 for all correct options only; partial +3, +2 or +1; 0 if skipped; −1 otherwise</td><td>60</td></tr>
+<tr><td><strong>3. Multiple choice (MCQ)</strong></td><td>28</td><td>+3, −0.71 for a wrong answer</td><td>84</td></tr>
+</tbody></table></div>
+<p>Part B, the last hour, has two questions worth 50 marks each: a sketching question and a design aptitude question. The questions appear on screen, but you draw and write your answers in a paper booklet.</p>
+<p>Here is the part many students miss: <strong>Part B is evaluated only for candidates shortlisted on Part A.</strong> The brochure sets the shortlist cut-off for the OPEN category as δ = μ + σ/2, where μ is the average Part A mark of all candidates who appeared and σ is the standard deviation of those marks. The cut-off is 0.9δ for OBC-NCL and EWS candidates and 0.5δ for SC, ST and PwD candidates. If more than 6,400 candidates clear δ, only the top 6,400 are shortlisted (with everyone tied at the 6,400th position included).</p>
+<p>Because the cut-off depends on how everyone else scores, nobody can tell you a "safe" Part A mark in advance. What you can control is accuracy. A wrong MCQ costs 0.71 marks and a wrong MSQ costs 1 mark, while a skipped question costs nothing, so a careless guess in Part A can keep a good drawing in Part B from ever being seen.</p>
+
+<h2>Step 2: Part B has its own minimum</h2>
+<p>Once you are shortlisted, at least two examiners mark each of your Part B answers independently. If their marks differ by more than 10, the answer is evaluated again and moderated. You then need a minimum Part B score out of 100 to be ranked:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Part A shortlist cut-off</th><th>Minimum Part B marks (out of 100)</th></tr></thead>
+<tbody>
+<tr><td><strong>OPEN</strong></td><td>δ</td><td>15</td></tr>
+<tr><td><strong>OBC-NCL, EWS</strong></td><td>0.9δ</td><td>13.5</td></tr>
+<tr><td><strong>SC, ST, PwD</strong></td><td>0.5δ</td><td>7.5</td></tr>
+</tbody></table></div>
+
+<h2>Step 3: the rank is the plain total</h2>
+<p>For everyone who clears both parts, the brochure is simple: <strong>total UCEED score = Part A marks + Part B marks</strong>, out of 300, and the rank list is made from this total. There is no extra weighting. If two candidates tie, the one with more Part B marks ranks higher; if still tied, Section 2 (MSQ) marks decide, then Section 1 (NAT) marks. Candidates still tied after that share the rank.</p>
+<p>So Part B is worth a third of the total and is also the first tie-breaker. Students who spend all their time on aptitude questions and none on sketching give away a large share of the paper.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>In the four weeks left, split your practice. Do timed Part A sets to cut careless negatives, and do one full Part B question a day by hand in 30 minutes, using only black pencils, because UCEED does not allow colour. The UCEED FAQ says previous question papers are in the download section of the official site, so practise on those rather than on unofficial "expected" papers.</p></div>
+
+<h2>Step 4: a rank is not a seat</h2>
+<p>A UCEED rank does not admit you anywhere on its own. To get a B.Des seat at the participating institutes, you must fill one common application on the IIT Bombay admissions portal between 15 March and 12 April 2027. The UCEED office runs a joint seat allocation, and seats are allotted on your All India Rank, your category and the order of institutes you choose. The FAQ is clear that a candidate who misses this registration will not be considered for admission at the IITs.</p>
+<p>The brochure lists 245 B.Des seats at seven institutes:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Institute</th><th>B.Des seats</th><th>Open to all streams?</th></tr></thead>
+<tbody>
+<tr><td><strong>IIITDM Jabalpur</strong></td><td>66</td><td>No (Science with PCM only)</td></tr>
+<tr><td><strong>IIT Guwahati</strong></td><td>56</td><td>No (Science with PCM only)</td></tr>
+<tr><td><strong>IIT Bombay</strong></td><td>37</td><td>Yes</td></tr>
+<tr><td><strong>IIT Hyderabad</strong></td><td>30</td><td>Yes</td></tr>
+<tr><td><strong>IIT Delhi</strong></td><td>20</td><td>Yes</td></tr>
+<tr><td><strong>IIT Roorkee</strong></td><td>20</td><td>No (Science with PCM only)</td></tr>
+<tr><td><strong>IIT Indore</strong></td><td>16</td><td>Yes</td></tr>
+</tbody></table></div>
+<p>Any stream can sit the exam, but only students who took Physics, Chemistry and Mathematics in Class 12 can apply to all seven. Commerce, Humanities and Science students without one of those three subjects can apply to IIT Bombay, IIT Delhi, IIT Hyderabad and IIT Indore, which together have 103 of the 245 seats. If you are not in PCM, plan your choices around those four.</p>
+<p>The brochure also lists other institutes, such as BITS Design School and Somaiya School of Design, that accept UCEED scores through their own admission processes. They are not part of the joint seat allocation, so check each one's website for its own deadlines.</p>
+
+<h2>Rules that can still cost you the seat</h2>
+<ul>
+<li><strong>Class 12.</strong> You must pass Class 12 (or equivalent) in 2026 or 2027 and submit proof of passing to the admitting institute by 30 September 2027. There is no minimum percentage in the brochure, but you must pass.</li>
+<li><strong>One-year score.</strong> The UCEED 2027 score is valid only for admission in 2027–28.</li>
+<li><strong>Two attempts.</strong> You can take UCEED at most twice, in consecutive years.</li>
+<li><strong>Late rounds.</strong> The admission schedule says you cannot withdraw or decline an allotted seat after the last round is announced, so decide before then.</li>
+</ul>
+<p>For the admit card and what you may carry on 17 January, see our <a href="january-2027-entrance-exams-exam-day-rules.html">January exam-day guide</a>. If you are weighing UCEED against NIFT and NID, read our <a href="nid-nift-uceed-2027-compared.html">design exam comparison</a> and our <a href="bdes-after-12th.html">B.Des after 12th guide</a>. If you want help choosing between design schools for your stream, <a href="contact.html">talk to a MyUniMentor counsellor</a>.</p>
+<p>Dates and rules can change. Always confirm on uceed.iitb.ac.in before you act.</p>
+""",
+ "faq": [
+  ("Is UCEED Part B checked for every candidate?", "No. IIT Bombay evaluates Part B only for candidates shortlisted on Part A. For the OPEN category the cut-off is the average Part A mark of all candidates plus half the standard deviation; it is 90% of that for OBC-NCL and EWS and 50% for SC, ST and PwD. At most the top 6,400 are shortlisted, plus ties."),
+  ("How is the UCEED 2027 rank calculated?", "The rank is based on the total of Part A and Part B marks, out of 300. You must clear the Part A shortlist and the Part B minimum (15 out of 100 for OPEN) to be ranked. Ties are broken by Part B marks, then Section 2 and then Section 1 marks."),
+  ("Can Commerce or Humanities students get an IIT B.Des seat through UCEED?", "Yes. Students from any stream can take UCEED 2027. Students without Physics, Chemistry and Mathematics in Class 12 can apply to IIT Bombay, IIT Delhi, IIT Hyderabad and IIT Indore. IIT Guwahati, IIT Roorkee and IIITDM Jabalpur need Science with PCM."),
+  ("When is the UCEED 2027 result and B.Des application?", "UCEED 2027 results are due on 6 March 2027. The common B.Des application for the joint seat allocation runs from 15 March to 12 April 2027, and five allotment rounds follow between 21 April and 9 July 2027 (dates marked tentative).")],
+ "related": ["january-2027-entrance-exams-exam-day-rules", "nid-nift-uceed-2027-compared", "nid-dat-prelims-2027-guide"]
+},
 ]
 
 from content_boards import BOARD_POSTS

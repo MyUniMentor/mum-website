@@ -700,9 +700,9 @@ POSTS = [
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>Phase 1</th><th>Phase 2</th></tr></thead>
 <tbody>
-<tr><td><strong>Registration</strong></td><td>30 Nov 2026 – 15 Feb 2027</td><td>16 Feb – 30 Mar 2027</td></tr>
+<tr><td><strong>Registration</strong></td><td>30 Nov 2026 – 15 Feb 2027</td><td>16 Feb – 30 Apr 2027</td></tr>
 <tr><td><strong>Admit card</strong></td><td>On your dashboard from 26 Feb 2027</td><td>One week before your test</td></tr>
-<tr><td><strong>Tests</strong></td><td>From 6 Mar 2027</td><td>April and May 2027</td></tr>
+<tr><td><strong>Tests</strong></td><td>6–22 Mar 2027</td><td>April and May 2027</td></tr>
 </tbody></table></div>
 <p>NMIMS allots each candidate's test date, session and centre, and the NPAT site says rescheduling is not possible. Merit lists and counselling for Phase 1 follow in April 2027, and for Phase 2 in June 2027. NPAT 2027 is also on our <a href="exam-calendar.html">entrance exam calendar</a>, which is updated as dates change.</p>
 
@@ -750,7 +750,7 @@ POSTS = [
 <p>Dates and rules can change. Always confirm on npat.nmims.edu and the NMIMS handbook before you act.</p>
 """,
  "faq": [
-  ("When is NMIMS NPAT 2027?", "NPAT 2027 has two phases. Phase 1 registration runs from 30 November 2026 to 15 February 2027, with tests from 6 March 2027. Phase 2 registration runs from 16 February to 30 March 2027, with tests in April and May 2027. NMIMS allots your test date, session and centre."),
+  ("When is NMIMS NPAT 2027?", "NPAT 2027 has two phases. Phase 1 registration runs from 30 November 2026 to 15 February 2027, with tests from 6 March 2027. Phase 2 registration runs from 16 February to 30 April 2027, with tests in April and May 2027. NMIMS allots your test date, session and centre."),
   ("What is the NPAT 2027 exam pattern?", "NPAT is a computer-based test at a test centre with 120 questions in 100 minutes: Quantitative Reasoning (60), Logical Reasoning (40) and Verbal Reasoning (20). Each question carries one mark and there is no negative marking."),
   ("How many times can I take NPAT?", "You can take one main attempt and up to two retakes per test category, so three attempts in all. NMIMS uses your highest score across attempts for merit in each phase."),
   ("Do I need maths in Class 12 for NPAT programmes?", "Only for some. Mathematics or Statistics is required for B.Sc Finance, BBA (FinTech), B.Sc Economics and BBA (Finance). BBA, B.Com, BA (Liberal Arts) and several other BBAs are open without maths. Most programmes need at least 50% in Class 12.")],

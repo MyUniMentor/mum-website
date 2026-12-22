@@ -87,7 +87,7 @@
   "date": "2027-01-10",
   "label": "10 Jan 2027",
   "status": "tentative",
-  "note": "Marked tentative by NTA. Applications extended to 24 Nov 2026; with late fee 25–29 Nov 2026. Correction window: 30 Nov–2 Dec 2026. Admit card: 4 Jan 2027.",
+  "note": "Marked tentative by NTA. Applications closed (late fee until 29 Nov 2026). Exam city intimation is out on the NTA NIFTEE website since 21 Dec 2026. Admit card: 4 Jan 2027.",
   "site": "https://exams.nta.nic.in/niftee",
   "id": "nift",
   "auto": [],
@@ -268,6 +268,37 @@
   "note": "Sunday, computer-based, at centres across India (IISER notice of 14 Dec 2026). Registration dates are awaited.",
   "site": "https://www.iiseradmission.in",
   "id": "iiser-iat",
+  "auto": []
+ },
+ {
+  "exam": "VITEEE 2027",
+  "for": "B.Tech at VIT Vellore, Chennai, AP and Bhopal",
+  "streams": [
+   "pcm",
+   "pcb"
+  ],
+  "date": "2027-04-27",
+  "label": "27 Apr–2 May 2027",
+  "status": "tentative",
+  "note": "Marked tentative by VIT. Computer-based test, 2 hours. Applications are open from 20 Oct 2026 to 31 Mar 2027. Admit card: 25–30 Apr 2027 (tentative). PCB students take the Biology paper instead of Maths.",
+  "site": "https://viteee.vit.ac.in",
+  "id": "viteee",
+  "auto": [],
+  "deadline": "2027-03-31",
+  "deadline_label": "Apply by 31 Mar 2027"
+ },
+ {
+  "exam": "COMEDK UGET 2027",
+  "for": "Engineering seats at member private colleges in Karnataka",
+  "streams": [
+   "pcm"
+  ],
+  "date": "2027-05-08",
+  "label": "8 May 2027",
+  "status": "confirmed",
+  "note": "Saturday, computer-based, at centres across India (COMEDK notice of 14 Dec 2026). Application dates are awaited.",
+  "site": "https://www.comedk.org",
+  "id": "comedk-uget",
   "auto": []
  }
 ]

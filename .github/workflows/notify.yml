@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   send:
-    if: github.repository == 'MyUniMentor/myunimentor-website'
+    if: github.repository == 'MyUniMentor/mum-website'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

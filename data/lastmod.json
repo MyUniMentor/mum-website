@@ -1,7 +1,7 @@
 {
  "": {
-  "date": "2026-12-21",
-  "hash": "6dd6a02723731962ee2e8e72ecaef1a4"
+  "date": "2026-12-23",
+  "hash": "2bf43c8000fdbbadf7091224f15de7ae"
  },
  "about": {
   "date": "2026-11-26",
@@ -70,6 +70,10 @@
  "career-counselling-saharanpur": {
   "date": "2026-11-26",
   "hash": "5fb9d6afd307154d8dbec0a014cf9c33"
+ },
+ "career-counsellor": {
+  "date": "2026-12-23",
+  "hash": "5f816aeafd6d47a6df8a39092fa7f54b"
  },
  "career-summit": {
   "date": "2026-12-21",

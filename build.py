@@ -60,6 +60,7 @@ NAV = [
     ('Home', 'index.html', None),
     ('About', 'about.html', None),
     ('Services', 'services-students.html', [
+        ('Career counsellor', 'career-counsellor.html', 'One-on-one, online across India'),
         ('For students & parents', 'services-students.html', 'Counselling and admissions guidance'),
         ('For schools', 'services-schools.html', 'Free seminars and career fairs'),
         ('For universities', 'services-universities.html', 'Admission and outreach support')]),
@@ -292,7 +293,7 @@ def slim_html(h):
 
 OG_KICK = {'exam-calendar': 'Exam calendar', 'career-check': 'Free career check', 'psychometric-test': 'Psychometric test', 'courses': 'Course guides',
            'blog': 'Guides and articles', 'about': 'About MyUniMentor', 'omgarg': 'Founder, MyUniMentor', 'contact': 'Contact', 'network': 'Our network',
-           'testimonials': 'Testimonials', 'career-summit': 'School Career Guidance Summit', 'services-students': 'For students and parents',
+           'testimonials': 'Testimonials', 'career-summit': 'School Career Guidance Summit', 'services-students': 'For students and parents', 'career-counsellor': 'Career counsellor',
            'services-schools': 'For schools', 'services-universities': 'For universities'}
 def og_kicker(slug):
     if slug in OG_KICK: return OG_KICK[slug]
@@ -707,8 +708,8 @@ def build_home():
   <div class="hero-bg" aria-hidden="true"><span class="sun"></span><span class="blob b1"></span><span class="blob b2"></span></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="pill"><span class="dot"></span>MyUniMentor: career guidance for Class 11–12 students</p>
-      <h1 class="words">{words("Right guidance. Right fit. Right university.")}</h1>
+      <h1 class="pill"><span class="dot"></span>Career counsellor for Class 11–12 students, online across India</h1>
+      <p class="hero-title words">{words("Right guidance. Right fit. Right university.")}</p>
       <p class="hero-sub">Choosing a stream, course and university is one of the biggest decisions a student makes — yet most still make it on hearsay. MyUniMentor brings honest, expert career guidance to students across India, one-on-one and in schools, so every student decides with clarity.</p>
       <div class="hero-actions">
         <a href="contact.html" class="btn btn-cyan btn-lg">Book a free counselling session</a>
@@ -1022,6 +1023,30 @@ def service_page(fname, crumb, title, sub, head, intro, bullets, step_items, faq
            "audience": {"@type": "Audience", "audienceType": aud}, "availableChannel": {"@type": "ServiceChannel", "servicePhone": "+91-7417557070", "serviceUrl": f"https://myunimentor.in/{slug}#enquire"}}
     if free: svc["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": free}
     page(fname, meta_title, meta_desc, 'Services', body, crumbs_schema([("Home", ""), ("Services", slug), (crumb, slug)]) + faq_schema + '<script type="application/ld+json">' + json.dumps(svc, ensure_ascii=False) + '</script>')
+
+def build_counsellor():
+    import content_counsellor as CC
+    faq_html, faq_schema = faq_block(CC.FAQ, 'Career counselling: questions')
+    svc = {"@context": "https://schema.org", "@type": "Service", "@id": "https://myunimentor.in/career-counsellor#service", "name": CC.H1, "serviceType": "Career counselling",
+           "description": re.sub('<[^>]+>', '', CC.LEDE), "url": "https://myunimentor.in/career-counsellor", "provider": {"@id": "https://myunimentor.in/#org"},
+           "areaServed": [{"@type": "Country", "name": "India"}, {"@type": "City", "name": "Dehradun"}, {"@type": "City", "name": "Saharanpur"}],
+           "audience": {"@type": "Audience", "audienceType": "Class 11–12 students and their parents"},
+           "availableChannel": {"@type": "ServiceChannel", "servicePhone": "+91-7417557070", "serviceUrl": "https://myunimentor.in/career-counsellor#enquire"},
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free first one-on-one counselling session for Class 11–12 students"}}
+    body = page_hero(CC.H1, e(CC.LEDE), 'Career counsellor', '<div class="hero-actions"><a href="#enquire" class="btn btn-cyan btn-lg">Book a free session</a><a href="tel:+917417557070" class="btn btn-outline-light btn-lg">Call +91 74175 57070</a></div>') + f"""
+<section class="section article-section"><div class="wrap art-grid">
+  <article class="article">{CC.body(SCHOOL_COUNT, UNI_COUNT)}</article>
+  {article_aside([("Choosing a stream after Class 10", "stream-after-class-10.html"), ("Psychometric test", "psychometric-test.html"), ("Free career check", "career-check.html"), ("Entrance exam calendar 2027", "exam-calendar.html"), ("All course guides", "courses.html"), ("Career counselling in Dehradun", "career-counselling-dehradun.html"), ("Career counselling in Saharanpur", "career-counselling-saharanpur.html")])}
+</div></section>
+<section class="section tint" id="enquire"><div class="wrap contact-grid">
+  <div data-reveal><h2>Book your free session</h2><p class="muted">Tell us a little about yourself and our team will call you back to fix a time, online or in person.</p>
+    <ul class="contact-list"><li><span>Call or WhatsApp</span><a href="tel:+917417557070">+91 74175 57070</a></li><li><span>Email</span><a href="mailto:info@myunimentor.in">info@myunimentor.in</a></li></ul></div>
+  {form_card('student')}
+</div></section>
+{faq_html}
+{cta("Not sure where to start?", "Book a free one-on-one session. Parents are welcome too.")}"""
+    page('career-counsellor.html', CC.TITLE, CC.DESC, 'Services', body,
+         crumbs_schema([("Home", ""), ("Career counsellor", "career-counsellor")]) + faq_schema + '<script type="application/ld+json">' + json.dumps(svc, ensure_ascii=False) + '</script>')
 
 def build_services():
     service_page('services-students.html', 'For students & parents', 'Career counselling for students and parents',
@@ -1401,7 +1426,7 @@ def page_text(fname):
     return s.strip()
 
 def build_llms_full():
-    order = ['index', 'about', 'omgarg', 'services-students', 'services-schools', 'services-universities', 'career-summit', 'network', 'testimonials', 'exam-calendar'] + (['career-check'] if SHOW_CAREER_CHECK else []) + (['psychometric-test'] if SHOW_PSY else []) + ['courses'] \
+    order = ['index', 'about', 'omgarg', 'career-counsellor', 'services-students', 'services-schools', 'services-universities', 'career-summit', 'network', 'testimonials', 'exam-calendar'] + (['career-check'] if SHOW_CAREER_CHECK else []) + (['psychometric-test'] if SHOW_PSY else []) + ['courses'] \
             + [x['slug'] for x in COURSES] + list(UNI_PAGES) + [x['slug'] for x in POSTS] + ['career-counselling-dehradun', 'career-counselling-saharanpur', 'career-counselling-roorkee', 'career-counselling-rishikesh', 'contact']
     out = ['# MyUniMentor: full site content', '', '> Plain-text copy of myunimentor.in for AI assistants and search engines. Source: https://myunimentor.in/', '']
     for o in order:
@@ -1414,7 +1439,7 @@ CC_LLMS_LINE = ('- [Free career check for Class 9–12](https://myunimentor.in/c
     (f"- [Career psychometric test for Class 9–12](https://myunimentor.in/psychometric-test): 25 minutes; interests (RIASEC), Big Five personality, six timed aptitude sections, situations and work values, matched to 24 career areas with Indian courses and entrance exams; ₹{PSY['price']} or free when three friends sign up\n" if SHOW_PSY else '')
 
 def build_seo_files():
-    urls = ['', 'about', 'services-students', 'services-schools', 'services-universities', 'career-summit', 'network', 'omgarg', 'blog', 'contact', 'exam-calendar', 'testimonials'] + (['career-check'] if SHOW_CAREER_CHECK else []) + (['psychometric-test'] if SHOW_PSY else []) + ['career-counselling-dehradun', 'career-counselling-saharanpur', 'career-counselling-roorkee', 'career-counselling-rishikesh', 'courses'] + [x['slug'] for x in POSTS] + [x['slug'] for x in COURSES] + list(UNI_PAGES)
+    urls = ['', 'about', 'career-counsellor', 'services-students', 'services-schools', 'services-universities', 'career-summit', 'network', 'omgarg', 'blog', 'contact', 'exam-calendar', 'testimonials'] + (['career-check'] if SHOW_CAREER_CHECK else []) + (['psychometric-test'] if SHOW_PSY else []) + ['career-counselling-dehradun', 'career-counselling-saharanpur', 'career-counselling-roorkee', 'career-counselling-rishikesh', 'courses'] + [x['slug'] for x in POSTS] + [x['slug'] for x in COURSES] + list(UNI_PAGES)
     # lastmod: the date a page's content last really changed (asset version strings ignored), kept in data/lastmod.json
     import datetime as _dt
     today = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=5, minutes=30)).date().isoformat()
@@ -1472,6 +1497,7 @@ def build_seo_files():
 ## Pages
 - [Home](https://myunimentor.in/)
 - [About](https://myunimentor.in/about)
+- [Career counsellor for Class 11–12, online across India](https://myunimentor.in/career-counsellor)
 - [Counselling for students](https://myunimentor.in/services-students)
 - [For schools](https://myunimentor.in/services-schools)
 - [For universities](https://myunimentor.in/services-universities)
@@ -2084,5 +2110,5 @@ def build_unis():
              + f'<script type="application/ld+json">{json.dumps(uni_ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(page_ld, ensure_ascii=False)}</script>')
 
 if __name__ == '__main__':
-    build_home(); build_network(); build_unis(); build_about(); build_services(); build_summit(); build_contact(); build_blog(); build_courses(); build_profile(); (build_privacy(), build_terms()) if SHOW_LEGAL else None; (build_career_check() if SHOW_CAREER_CHECK else None); build_404(); build_account(); build_admin(); build_test(); build_psy_landing(); build_exam_calendar(); build_cities(); build_testimonials(); (build_guide_page() if SHOW_GUIDE else None); build_seo_files(); build_llms_full()
+    build_home(); build_network(); build_unis(); build_about(); build_counsellor(); build_services(); build_summit(); build_contact(); build_blog(); build_courses(); build_profile(); (build_privacy(), build_terms()) if SHOW_LEGAL else None; (build_career_check() if SHOW_CAREER_CHECK else None); build_404(); build_account(); build_admin(); build_test(); build_psy_landing(); build_exam_calendar(); build_cities(); build_testimonials(); (build_guide_page() if SHOW_GUIDE else None); build_seo_files(); build_llms_full()
     print('built', len(UNIS), 'universities,', len(SCHOOLS), 'schools')

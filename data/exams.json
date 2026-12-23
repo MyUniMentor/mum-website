@@ -230,13 +230,15 @@
    "com",
    "hum"
   ],
-  "date": "2027-05-01",
-  "label": "Early May 2027",
-  "status": "expected",
-  "note": "Not announced yet. SET 2026 was held on 2 and 10 May 2026; registration closed on 15 April 2026.",
+  "date": "2027-05-02",
+  "label": "2 & 9 May 2027",
+  "status": "confirmed",
+  "note": "Test 1 on Sunday 2 May and Test 2 on Sunday 9 May 2027: SET 9–10 am, SITEEE 11:30 am–12:30 pm. You can take up to two tests; the higher score counts. Registration and payment close on 15 Apr 2027. Admit cards: 23 Apr (Test 1) and 29 Apr (Test 2). Result: 20 May 2027.",
   "site": "https://www.set-test.org/dates",
   "id": "symbiosis-set",
-  "auto": []
+  "auto": [],
+  "deadline": "2027-04-15",
+  "deadline_label": "Register and pay by 15 Apr 2027"
  },
  {
   "exam": "JIPMAT 2027",

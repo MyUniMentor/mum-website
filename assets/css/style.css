@@ -82,7 +82,7 @@ ul, ol, dl, dd { padding: 0; margin: 0; list-style: none; }
 .has-sub.open .sub { opacity: 1; visibility: visible; transform: none; }
 .sub a { display: block; padding: .7rem .9rem; border-radius: 10px; text-decoration: none; color: var(--ink); }
 .sub a:hover { background: var(--sky); }
-.sub strong { display: block; font-weight: 600; }
+.sub strong, .sub .sb { display: block; font-weight: 600; }
 .sub span { display: block; font-size: .88rem; color: var(--ink-2); }
 .nav-toggle { display: none; }
 
@@ -225,7 +225,7 @@ ul, ol, dl, dd { padding: 0; margin: 0; list-style: none; }
 .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .wall a { display: flex; align-items: center; gap: .9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; height: 100%; }
 .wall a:hover { border-color: var(--cyan); box-shadow: 0 12px 30px -18px rgba(8,114,134,.5); }
-.wall strong { display: block; font-weight: 600; line-height: 1.25; font-size: .98rem; }
+.wall strong, .wall .sb { display: block; font-weight: 600; line-height: 1.25; font-size: .98rem; }
 .wall small { color: var(--ink-2); font-size: .88rem; }
 
 /* ---------- LOR ---------- */
@@ -268,7 +268,7 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.3rem, 1.1rem + .8vw, 1.75rem)/1.3
 .jump { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; transform: translateY(50%); }
 .jump a { flex: 1 1 200px; display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.4rem; background: #fff; border-radius: 18px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); box-shadow: 0 25px 50px -30px rgba(6,22,41,.5); transition: transform .2s; }
 .jump a:hover { transform: translateY(-3px); }
-.jump strong { font: 800 2.2rem/1 var(--f-display); color: var(--teal); }
+.jump strong, .jump .sb { font: 800 2.2rem/1 var(--f-display); color: var(--teal); }
 .jump span { font-weight: 600; }
 .page-hero + .section { padding-top: clamp(6.5rem, 5rem + 4vw, 9rem); }
 
@@ -301,7 +301,7 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.3rem, 1.1rem + .8vw, 1.75rem)/1.3
 
 
 
-.lor strong { display: block; }
+.lor strong, .lor .sb { display: block; }
 .lor small { color: var(--ink-2); }
 
 /* ---------- FOOTER ---------- */
@@ -549,7 +549,7 @@ blockquote { margin: 1rem 0; font: 500 clamp(1.3rem, 1.1rem + .8vw, 1.75rem)/1.3
 .footprint { background: var(--paper); overflow: hidden; }
 .fp-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem 4rem; align-items: center; }
 .fp-list { display: flex; gap: 2rem; margin: 2rem 0; flex-wrap: wrap; }
-.fp-list strong { display: block; font: 800 2.4rem/1 var(--f-display); color: var(--teal); }
+.fp-list strong, .fp-list .sb { display: block; font: 800 2.4rem/1 var(--f-display); color: var(--teal); }
 .fp-list span { font-size: .93rem; color: var(--ink-2); }
 .map { margin: 0; background: radial-gradient(70% 80% at 45% 35%, #F2FBFE, #E4F3F9); border: 1px solid var(--line); border-radius: 28px; padding: 1rem; position: relative; box-shadow: 0 40px 80px -60px rgba(6,22,41,.6); }
 .map svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -729,7 +729,7 @@ textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px
 .lor-big .lor-scan { width: 260px; }
 .lor-stack.real { display: flex; justify-content: center; align-items: center; }
 .lor-stack.real .lor { position: relative; z-index: 2; margin-top: 10px; }
-.lor-stack.real .lor strong, .lor-stack.real .lor small { display: none; }
+.lor-stack.real .lor strong, .lor-stack.real .lor .sb, .lor-stack.real .lor small { display: none; }
 .lor-stack.real .p1 { left: 50%; margin-left: -150px; } .lor-stack.real .p2 { left: 50%; margin-left: -100px; }
 .lor-quote { margin: 0 0 1.6rem; padding-left: 1.3rem; border-left: 3px solid var(--cyan); }
 .lor-quote blockquote { font: 500 clamp(1.15rem, 1rem + .6vw, 1.45rem)/1.4 var(--f-display); margin: 0 0 .6rem; max-width: 40ch; }
@@ -1051,7 +1051,7 @@ textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px
 .lc-track::-webkit-scrollbar { display: none; }
 .lc-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: 180px 1fr; gap: 1.4rem; align-items: center; }
 .lc-slide .lor { width: 100%; }
-.lc-slide .lor strong, .lc-slide .lor small { display: none; }
+.lc-slide .lor strong, .lc-slide .lor .sb, .lc-slide .lor small { display: none; }
 .lc-slide .lor-quote { margin: 0; }
 .lc-slide .lor-quote blockquote { font-size: 1.08rem; }
 .lc-more { margin: 1.1rem 0 0; padding-top: .9rem; border-top: 1px dashed var(--line); font-size: .88rem; color: var(--ink-2); }
@@ -1061,7 +1061,7 @@ textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px
 /* footprint on the homepage: dark band so the map glows */
 .fp-dark { background: var(--night); color: #fff; background-image: var(--noise), radial-gradient(60% 80% at 85% 40%, rgba(17,189,222,.22), transparent 65%); background-blend-mode: soft-light, normal; }
 .fp-dark h2 { color: #fff; } .fp-dark .muted { color: #B9CADA; }
-.fp-dark .fp-list strong { color: var(--cyan-hi); } .fp-dark .fp-list span { color: #C9D7E3; }
+.fp-dark .fp-list strong, .fp-dark .fp-list .sb { color: var(--cyan-hi); } .fp-dark .fp-list span { color: #C9D7E3; }
 .fp-dark .btn:not(.btn-outline) { background: var(--cyan); color: var(--night); }
 .fp-dark .btn-outline { color: #fff; border-color: rgba(255,255,255,.35); background: transparent; }
 .fp-dark .btn-outline:hover { background: rgba(255,255,255,.08); }
@@ -2509,3 +2509,6 @@ body:has(#adm) .mbar { display: none; }
 /* home hero: the keyword line is the H1 (styled as the pill), the slogan is the big line */
 .hero h1.pill { font: 600 .93rem/1.35 var(--f-body); letter-spacing: 0; color: #CFE7F2; max-width: none; margin: 0 0 1.6rem; }
 .hero .hero-title { font-family: var(--f-display); font-size: var(--s-1); font-weight: 800; color: #fff; max-width: 12ch; letter-spacing: -.035em; line-height: 1; margin: 0 0 .5em; }
+
+/* bold-looking labels that are not emphasis (kept out of <strong> for SEO) */
+.sb { font-weight: 700; }

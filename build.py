@@ -88,7 +88,7 @@ def header(active):
     for label, href, sub in NAV:
         cur = ' aria-current="page"' if label == active else ''
         if sub:
-            subs = ''.join(f'<li><a href="{h}"><strong>{e(l)}</strong><span>{e(d)}</span></a></li>' for l, h, d in sub)
+            subs = ''.join(f'<li><a href="{h}"><span class="sb">{e(l)}</span><span>{e(d)}</span></a></li>' for l, h, d in sub)
             items.append(f'<li class="has-sub"><button class="sub-toggle" aria-expanded="false"{cur}>{e(label)}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>'
                          f'<ul class="sub">{subs}</ul></li>')
         else:
@@ -111,13 +111,13 @@ FOOTER = '''<footer class="site-footer">
       <p class="foot-tag">Right Guidance. Right Fit. Right University.</p>
       <p class="foot-legal">MyUniMentor Edtech LLP<br>Dehradun, Uttarakhand 248001</p>
     </div>
-    <nav aria-label="Services"><h2 class="foot-h">Services</h2>
+    <nav aria-label="Services"><p class="foot-h">Services</p>
       <a href="services-students.html">For students &amp; parents</a><a href="services-schools.html">For schools</a><a href="services-universities.html">For universities</a><a href="career-summit.html">Career Summit</a></nav>
-    <nav aria-label="Company"><h2 class="foot-h">Company</h2>
+    <nav aria-label="Company"><p class="foot-h">Company</p>
       <a href="about.html">About us</a><a href="omgarg.html">Om Garg, Founder</a><a href="network.html">Our network</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
-    <nav aria-label="Locations"><h2 class="foot-h">Where we work</h2>
+    <nav aria-label="Locations"><p class="foot-h">Where we work</p>
       <a href="career-counselling-dehradun.html">Career counselling in Dehradun</a><a href="career-counselling-saharanpur.html">Career counselling in Saharanpur</a><a href="career-counselling-roorkee.html">Roorkee (2027)</a><a href="career-counselling-rishikesh.html">Rishikesh (2027)</a></nav>
-    <div><h2 class="foot-h">Get in touch</h2>
+    <div><p class="foot-h">Get in touch</p>
       <a href="tel:+917417557070">+91 74175 57070</a><a href="mailto:info@myunimentor.in">info@myunimentor.in</a>
       <div class="social">
         <a href="https://www.instagram.com/myunimentor.in" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-8.4 0-10zm-2.1 12.5a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.5s-.1-4.3.4-5.5a3.3 3.3 0 0 1 1.8-1.8C7.4 4.2 10.4 4.3 12 4.3s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.5s.1 4.2-.3 5.5z"/></svg></a>
@@ -462,7 +462,7 @@ def form_card(default='student'):
 </div>'''
 
 def school_wall(limit=None):
-    return ''.join(f'<li data-reveal style="--d:{i % 4}"><a href="network.html#schools">{logo("schools", s, "logo logo-round")}<span><strong>{e(s["name"])}</strong><small>{e(s["city"])}, {e(s["board"])}</small></span></a></li>' for i, s in enumerate(SCHOOLS[:limit]))
+    return ''.join(f'<li data-reveal style="--d:{i % 4}"><a href="network.html#schools">{logo("schools", s, "logo logo-round")}<span><span class="sb">{e(s["name"])}</span><small>{e(s["city"])}, {e(s["board"])}</small></span></a></li>' for i, s in enumerate(SCHOOLS[:limit]))
 
 MEDIA = D('media.json')
 PHOTOS = {x['slug']: x for x in D('photos.json')}
@@ -486,8 +486,8 @@ def hero_slides():
         x = PHOTOS[k]; cap = f"{kind}, {x['school']}, {city.get(x['school'], '')}".rstrip(', ')
         # hero crops (4:3.2, as displayed) at 480 and 720px; the first loads now, the rest one by one before they show
         src = f"assets/photos/{k}-hero720.webp"; ss = f"assets/photos/{k}-hero480.webp 480w, {src} 720w"; sz = "(max-width: 900px) 92vw, 520px"
-        imgs += (f'<img src="{src}" srcset="{ss}" sizes="{sz}" alt="" width="720" height="576" fetchpriority="high" decoding="async" class="on" data-cap="{e(cap)}">' if i == 0
-                 else f'<img data-src="{src}" data-srcset="{ss}" sizes="{sz}" alt="" width="720" height="576" decoding="async" data-cap="{e(cap)}">')
+        imgs += (f'<img src="{src}" srcset="{ss}" sizes="{sz}" alt="{e(cap)}" width="720" height="576" fetchpriority="high" decoding="async" class="on" data-cap="{e(cap)}">' if i == 0
+                 else f'<img data-src="{src}" data-srcset="{ss}" sizes="{sz}" alt="{e(cap)}" width="720" height="576" decoding="async" data-cap="{e(cap)}">')
         dots += f'<button class="hs-dot{" on" if i == 0 else ""}" aria-label="Photo {i + 1}" data-i="{i}"></button>'
     first = f"Career Summit, {PHOTOS[picks[0][0]]['school']}, {city.get(PHOTOS[picks[0][0]]['school'], '')}"
     return f'''<figure class="hero-photo hero-slides">{imgs}<figcaption><span class="live-dot"></span><span class="hs-cap">{e(first)}</span></figcaption><div class="hs-dots">{dots}</div></figure>'''
@@ -537,8 +537,8 @@ def reel_cards(names=None):
         ph = sorted(ph, key=lambda x: 'summit' not in x['slug'])
         cover = f'assets/reel-covers/{slug(s["name"])}.webp'   # the video's own cover, when Om has sent it
         if os.path.exists(os.path.join(ROOT, cover)):
-            return f'<img class="reel-img reel-cover" src="{cover}" alt="" width="540" height="959" loading="lazy" decoding="async" draggable="false">'
-        return f'<img class="reel-img" src="assets/photos/{ph[0]["slug"]}-sm.webp" alt="" width="720" height="900" loading="lazy" decoding="async" draggable="false">' if ph else ''
+            return f'<img class="reel-img reel-cover" src="{cover}" alt="{e(s["name"])} Career Summit highlights video" width="540" height="959" loading="lazy" decoding="async" draggable="false">'
+        return f'<img class="reel-img" src="assets/photos/{ph[0]["slug"]}-sm.webp" alt="Career Summit at {e(s["name"])}" width="720" height="900" loading="lazy" decoding="async" draggable="false">' if ph else ''
     for i, s in enumerate(pool):
         has = bool(s.get('reel') or s.get('youtube'))
         src = f'data-yt="{e(s["youtube"])}" data-title="{e(s["name"])}: Career Summit highlights"' if s.get('youtube') else f'data-reel="{e(s.get("reel", ""))}"'
@@ -588,7 +588,7 @@ def lor_card(s, big=False):
     l = s['lor']
     return (f'<button class="lor{" lor-big" if big else ""}" data-src="{l["img"]}" aria-label="Read the full letter of recommendation from {e(s["name"])}">'
             f'<span class="lor-scan"><img src="{l["thumb"]}" alt="Letter of recommendation from {e(s["name"])}" loading="lazy" width="420" height="594"></span>'
-            f'<strong>{e(s["name"])}</strong><small>{e(s["city"])}, {e(s["board"])}</small></button>')
+            f'<span class="sb">{e(s["name"])}</span><small>{e(s["city"])}, {e(s["board"])}</small></button>')
 
 def lor_carousel():
     lors = [s for s in SCHOOLS if s.get('lor')]
@@ -865,9 +865,9 @@ def build_network():
     <h1>Our network</h1>
     <p class="page-sub">The schools where we guide students, and the universities we bring to them. Every name here is a partner we have worked with.</p>
     <div class="jump">
-      <a href="#schools"><strong>{len(SCHOOLS)}</strong><span>Partner schools</span></a>
-      <a href="#universities"><strong>{len(UNIS)}</strong><span>Partner universities</span></a>
-      <a href="#testimonials"><strong>{len(TESTIMONIALS)}</strong><span>Student stories</span></a>
+      <a href="#schools"><span class="sb">{len(SCHOOLS)}</span><span>Partner schools</span></a>
+      <a href="#universities"><span class="sb">{len(UNIS)}</span><span>Partner universities</span></a>
+      <a href="#testimonials"><span class="sb">{len(TESTIMONIALS)}</span><span>Student stories</span></a>
     </div>
   </div>
 </section>
@@ -1570,8 +1570,8 @@ def footprint_section(dark=False):
       <h2>Two cities today. The Garhwal region planned for 2027.</h2>
       <p class="muted">We started where we live — Dehradun — and in Saharanpur, just across the border in Uttar Pradesh. In 2027, we plan to take school career guidance to Rishikesh, Roorkee, Srinagar and the wider Garhwal region.</p>
       <ul class="fp-list">
-        <li><strong>{sum(s["city"] == "Dehradun" for s in SCHOOLS)}</strong><span>partner schools in Dehradun</span></li>
-        <li><strong>{sum(s["city"] == "Saharanpur" for s in SCHOOLS)}</strong><span>partner schools in Saharanpur</span></li>
+        <li><span class="sb">{sum(s["city"] == "Dehradun" for s in SCHOOLS)}</span><span>partner schools in Dehradun</span></li>
+        <li><span class="sb">{sum(s["city"] == "Saharanpur" for s in SCHOOLS)}</span><span>partner schools in Saharanpur</span></li>
         <li><strong>3+</strong><span>new cities in 2027</span></li>
       </ul>
       <div class="hero-actions"><a href="services-schools.html" class="btn">Bring us to your city</a><a href="career-counselling-dehradun.html" class="btn btn-outline">Dehradun</a><a href="career-counselling-saharanpur.html" class="btn btn-outline">Saharanpur</a></div>
@@ -1832,7 +1832,7 @@ def build_cities():
         city_ph = [k for k, x in PHOTOS.items() if x['school'] in names][:6]
         ph_html = f'<section class="section"><div class="wrap"><div class="section-head" data-reveal><h2>MyUniMentor in {name}</h2><p>From our seminars and the Career Summit at schools in {name}.</p></div>{gallery(city_ph)}</div></section>' if len(city_ph) >= 2 else ''
         sch_html = (f'<section class="section schools-wall"><div class="wrap"><div class="section-head" data-reveal><h2>Our partner schools in {name}</h2></div><ul class="wall">' +
-                    ''.join(f'<li data-reveal style="--d:{i % 4}"><a href="network.html#schools">{logo("schools", s, "logo logo-round")}<span><strong>{e(s["name"])}</strong><small>{e(s["board"])}</small></span></a></li>' for i, s in enumerate(schools)) +
+                    ''.join(f'<li data-reveal style="--d:{i % 4}"><a href="network.html#schools">{logo("schools", s, "logo logo-round")}<span><span class="sb">{e(s["name"])}</span><small>{e(s["board"])}</small></span></a></li>' for i, s in enumerate(schools)) +
                     '</ul></div></section>') if schools else ''
         uni_html = (f'<section class="section tint"><div class="wrap"><div class="section-head" data-reveal><h2>{uni_label}</h2><p>Listed alphabetically. Order does not indicate ranking.</p></div><ul class="org-grid unis-grid">' +
                     ''.join(f'<li class="org-card uni" data-reveal style="--d:{i % 4}">{logo("universities", u, "logo logo-card")}<div class="org-body"><h3>{e(u["name"])}</h3><p class="org-meta">{e(u["city"])}</p></div></li>' for i, u in enumerate(unis)) +

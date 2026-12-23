@@ -44,8 +44,8 @@
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
  "blog": {
-  "date": "2026-12-20",
-  "hash": "a9a29556f3d40abc11bfeeb395722f19"
+  "date": "2026-12-23",
+  "hash": "c9fe146d557d476c8b3e7e99949947d1"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -141,7 +141,7 @@
  },
  "exam-calendar": {
   "date": "2026-12-23",
-  "hash": "6cdbf7acfa12082ce6dfff1a23c090e0"
+  "hash": "2dcb7543ac133e51d8e670eb3535152c"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -294,6 +294,10 @@
  "swami-rama-himalayan-university": {
   "date": "2026-11-25",
   "hash": "d743182d28645f471c435ea925c6a76f"
+ },
+ "symbiosis-set-siteee-2027-guide": {
+  "date": "2026-12-23",
+  "hash": "9d3afffb15a73d0ae620a084804c760d"
  },
  "testimonials": {
   "date": "2026-11-23",

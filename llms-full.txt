@@ -1364,16 +1364,16 @@ Step-by-step guides to the entrance exams on this calendar. All guides
 
 - Entrance exams 
 
+## Symbiosis SET and SITEEE 2027: dates, test pattern and who can apply 
+SET and SITEEE 2027 are on 2 and 9 May 2027. Deadline, section-wise pattern, eligibility, the two-test rule and exam-day rules from the official site. 6 min read 
+- Entrance exams 
+
 ## UCEED 2027: how your marks become a rank and an IIT B.Des seat 
 How UCEED 2027 shortlists on Part A, marks Part B, builds the rank list and allots 245 B.Des seats at seven institutes, from IIT Bombay's 2027 brochure. 6 min read 
 - Entrance exams 
 
 ## NID DAT Prelims 2027 on 20 December: what to know and what comes next 
 NID DAT Prelims 2027 is on 20 December 2026 in 17 cities. Admit card, test format, Mains shortlisting, seats and the result date from the NID handbook. 6 min read 
-- Entrance exams 
-
-## NIFT, UCEED and JEE Main in January 2027: admit cards and exam-day rules 
-Admit card dates, reporting times and what you may carry for NIFT (10 Jan), UCEED (17 Jan) and JEE Main Session 1 (20–28 Jan 2027), from the official notices. 6 min read 
 
 ## Exam questions students ask 
 Still unsure? Call or WhatsApp +91 74175 57070 . 
@@ -6771,7 +6771,7 @@ Home / Blog
 
 NMIMS opened registration for NPAT 2027 on 30 November 2026. NPAT is the entrance test for most of its BBA, B.Com, B.Sc Finance, B.Sc Economics and liberal arts programmes. Here are the dates, the test pattern, who can apply and how the three attempts work, taken from npat.nmims.edu and the official NMIMS admissions handbook for 2027 on 2 December 2026. 
 
-By Om Garg , Founder, MyUniMentor · Updated 20 Dec 2026 · 6 min read 
+By Om Garg , Founder, MyUniMentor · Updated 23 Dec 2026 · 6 min read 
 
 ## What NPAT is for 
 
@@ -7763,6 +7763,167 @@ NID DAT, NIFT and UCEED 2027 compared: eligibility, test format, marking and dat
 
 ## NID DAT Prelims 2027 on 20 December: what to know and what comes next 
 NID DAT Prelims 2027 is on 20 December 2026 in 17 cities. Admit card, test format, Mains shortlisting, seats and the result date from the NID handbook. 6 min read 
+
+## Want a plan made for you? 
+Talk to a MyUniMentor counsellor. 1-on-1 counselling is free for students. 
+Book a free session Call +91 74175 57070
+
+
+---
+# Page: https://myunimentor.in/symbiosis-set-siteee-2027-guide
+
+Home / Blog 
+
+## Symbiosis SET and SITEEE 2027: dates, test pattern and who can apply 
+
+Symbiosis International University has published the dates for SET and SITEEE 2027: Sunday 2 May and Sunday 9 May 2027, with registration closing on 15 April. This guide covers which of the two tests you need, the pattern, the Class 12 rules and how selection works. The facts come from the official site, set-test.org, as checked on 23 December 2026. 
+
+By Om Garg , Founder, MyUniMentor · Updated 23 Dec 2026 · 6 min read 
+
+## SET or SITEEE: which one do you need? 
+
+They are two different papers, run by the same university on the same days. 
+
+- SET (Symbiosis Entrance Test) is for the general undergraduate programmes: BBA, BCA, BA (Mass Communication), B.Sc (Economics), B.Sc (Applied Statistics and Data Science), liberal arts, sport and exercise science, and the B.Sc and BBA in Artificial Intelligence. 
+
+- SITEEE is for B.Tech at the Symbiosis Institutes of Technology in Pune, Nagpur and Hyderabad. 
+
+Not every Symbiosis course uses these tests. The official overview says the test is not mandatory at some institutes, including the design institutes in Pune and Nagpur, the nursing college and the culinary school. Check those institutes' own websites for their admission process. The three technology institutes also admit students through JEE Main or state engineering exams. 
+
+## SET and SITEEE 2027 dates 
+
+These are from the official dates page : 
+
+Step Test 1 Test 2 
+
+Registration and payment close Thursday, 15 April 2027 Thursday, 15 April 2027 
+
+Admit card Friday, 23 April 2027 Thursday, 29 April 2027 
+
+Test day Sunday, 2 May 2027 Sunday, 9 May 2027 
+
+SET timing 9:00 to 10:00 am 9:00 to 10:00 am 
+
+SITEEE timing 11:30 am to 12:30 pm 11:30 am to 12:30 pm 
+
+Result Thursday, 20 May 2027 Thursday, 20 May 2027 
+
+There is one deadline for both tests, so you cannot wait for your Test 1 experience before signing up for Test 2. The university says the schedule may change. Both tests are on our entrance exam calendar , which we update when dates move. 
+
+## The test pattern 
+
+Both papers are computer-based, have 60 questions in 60 minutes and carry no negative marking. All sections are compulsory. The official test structure splits them like this: 
+
+Paper Section Questions Marks 
+
+SET General English 16 16 
+
+SET Quantitative 16 16 
+
+SET General Awareness 16 16 
+
+SET Analytical and Logical Reasoning 12 12 
+
+SITEEE Physics 15 30 
+
+SITEEE Chemistry 15 30 
+
+SITEEE Mathematics 30 60 
+
+SET is marked out of 60 and SITEEE out of 120. Two things follow from the table. In SITEEE, Mathematics is half the paper. In SET, General Awareness counts as much as English or Quantitative, and it is the section you cannot build in the last week. 
+
+With one minute per question and no penalty for a wrong answer, never leave a question blank. 
+
+## Who can apply 
+
+The official eligibility page lists rules for each programme. The main ones are: 
+
+- Most SET programmes: Class 12 from a recognised board with at least 50% (45% for SC and ST candidates). That includes the BBA, BA (Mass Communication) and B.Sc (Economics) programmes. 
+
+- B.Sc (Applied Statistics and Data Science): the same marks, plus Mathematics, Applied Mathematics, Statistics or Applied Statistics as a Class 12 subject. 
+
+- B.Tech in computer science, AI and ML, or electronics and telecommunication: Physics and Mathematics are compulsory, with one more subject from a list that includes Chemistry, Computer Science and Biology. You need at least 45% in these subjects together (40% for reserved categories). 
+
+- B.Tech in civil, mechanical or robotics: Physics, Chemistry and Mathematics are all compulsory, with the same marks. 
+
+So a PCB student without Mathematics does not meet the B.Tech rule but can look at most SET programmes. Note that SITEEE has a Chemistry section even for branches that do not insist on Chemistry in Class 12. 
+
+## Two tests, one higher score 
+
+You can take up to two tests across SET and SITEEE, and if you take more than one, the higher score is used for admission. If you want to sit both SET and SITEEE, ask the test office through your registration login how the two-test limit applies to you before you pay. 
+
+Symbiosis also has a rule that catches students out: registering for the test is not the same as applying for a programme. You must also register and pay separately for each programme at each institute. The registration page says that candidates who pay only for the test will not be shortlisted. It also says no changes are allowed after registration, so check your name, photo, city and programme choices before you submit. 
+
+## How selection works after the test 
+
+- SET programmes: each institute shortlists candidates for a personal interaction on the basis of the test score. In the merit list, the score out of 60 is scaled to 70 marks and the interaction carries 30. An institute may add a writing test, group discussion or studio test, and missing any part makes you ineligible. 
+
+- B.Tech through SITEEE: the branch is allotted on your SITEEE percentile, your branch preferences and the seats available. 
+
+If you apply to more than one programme, shortlisting is separate for each, and you must attend each interaction. The 2027 score is valid only for admission in 2027–28. 
+MyUniMentor tip 
+Look at the whole of late April and May before you choose. VITEEE 2027 is tentatively set for 27 April to 2 May, so its last day is the same Sunday as Test 1. COMEDK UGET is on 8 May, the day before Test 2. NEET is usually held on the first Sunday of May, which would also be 2 May, though NTA has not announced the 2027 date. If any of these is on your list, plan around Test 2 and keep Test 1 as the extra attempt. 
+
+## Exam-day rules worth knowing early 
+
+The admit card page is strict on a few points: 
+
+- Print the admit card in colour. Black and white printouts are not accepted. 
+
+- Paste a recent colour passport-size photo on it, not more than six months old. 
+
+- Carry an original photo ID. A soft copy on your phone will not do. 
+
+- Report two hours before the test. Nobody is let in after it starts. 
+
+- Avoid mehndi or colour on your palms for at least five days before, because fingerprints may be taken. 
+
+You choose three test cities when you register. Cities and dates are given first come, first served, so registering early improves your chance of a centre near home. 
+
+## What to do now 
+
+The dates page gives the closing date but no opening date, so check set-test.org for the application link. Use January to shortlist programmes and check the subject rules. CBSE Class 12 exams end on 9 April and ISC exams on 8 April, which leaves about three weeks before Test 1 but less than a week before registration closes. Finish the form before your boards begin; our Class 12 boards guide has the board dates. 
+
+Still comparing courses? Read our guides to BBA after 12th and B.Tech CSE after 12th , or see how the NMIMS NPAT 2027 compares. If you want help building an exam list that does not clash, book a free counselling session . 
+
+Dates and rules can change. Always confirm on set-test.org before you act. 
+
+Free 1-on-1 counselling 
+Talk your options through with a MyUniMentor counsellor. Book a free session 
+For Class 11–12 students. 
+Entrance exam dates 2027 
+JEE, NEET, CUET, CLAT and more, with countdowns, in one calendar. See the exam calendar 
+Keep reading 
+- NMIMS NPAT 2027: dates, test pattern and how retakes work 
+- IPMAT Indore 2027: exam date, test pattern and how selection works 
+- Engineering branches explained for Class 12 students 
+- All course guides 
+- Entrance exam calendar 2027 
+
+## Questions students ask 
+Still unsure? Call or WhatsApp +91 74175 57070 . 
+When are SET and SITEEE 2027? 
+Test 1 is on Sunday 2 May 2027 and Test 2 is on Sunday 9 May 2027. On both days SET runs from 9:00 to 10:00 am and SITEEE from 11:30 am to 12:30 pm. The result is due on 20 May 2027. 
+What is the last date to register for SET and SITEEE 2027? 
+Registration and payment close on Thursday 15 April 2027 for both tests. You must also register and pay separately for each programme you want, or you will not be shortlisted for it. 
+Is there negative marking in SET or SITEEE? 
+No. Both are 60-question, 60-minute computer-based tests with no negative marking. SET carries 60 marks and SITEEE carries 120 marks, half of them in Mathematics. 
+Can I take SET or SITEEE twice? 
+Yes. A candidate can take up to two tests for SET and/or SITEEE 2027, and the higher score is used for admission. Both tests have the same registration deadline, so decide before 15 April 2027. 
+
+## Read next 
+- Entrance exams 
+
+## NMIMS NPAT 2027: dates, test pattern and how retakes work 
+NPAT 2027 registration is open: Phase 1 and 2 dates, the 120-question pattern, eligibility, retakes and NMIMS campuses, from the official NMIMS handbook. 6 min read 
+- Entrance exams 
+
+## IPMAT Indore 2027: exam date, test pattern and how selection works 
+IPMAT Indore 2027 is on 24 April 2027. The three-section test, marking, the 65:35 score-and-interview formula and what to do before registration opens. 6 min read 
+- Courses 
+
+## Engineering branches explained for Class 12 students 
+CSE, AI and Data Science, ECE, Electrical, Mechanical, Civil and more: what each engineering branch studies, who it suits and how to choose. 8 min read 
 
 ## Want a plan made for you? 
 Talk to a MyUniMentor counsellor. 1-on-1 counselling is free for students. 

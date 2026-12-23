@@ -2,7 +2,7 @@
 (function () {
   const KEY = 'mum-tour', WAIT = 6000, SCROLL = .4;
   const store = { get() { try { return localStorage.getItem(KEY); } catch (e) { return 'x'; } }, set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} } };
-  const noAuto = /(^|\/)(contact|career-check)(\.html)?$/.test(location.pathname.replace(/\/$/, ''));
+  const noAuto = /(^|\/)(contact|career-check|test)(\.html)?$/.test(location.pathname.replace(/\/$/, ''));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const href = h => { const a = document.querySelector('#nav a[href="' + h + '"], #nav a[href="' + h.replace(/^\//, '') + '.html"], #nav a[href="' + (h === '/' ? 'index.html' : h.replace(/^\//, '').replace('#', '.html#')) + '"]'); return a; };
   const linkTo = h => { const a = href(h); if (a) return a.getAttribute('href'); const html = document.querySelector('#nav a[href$=".html"]'); return html && h[0] === '/' ? h.slice(1).replace(/(#|$)/, '.html$1') : h; };

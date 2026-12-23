@@ -342,7 +342,7 @@
     if (A.years === '3' && top.some(o => CL[o.k].co.every(c => /^[45]/.test(c.y)))) tips.push('Some paths above take four years or more. A counsellor can show you shorter routes into the same field.');
     if (A.where === 'near') tips.push(`A counsellor can shortlist good universities in and around ${A.city ? esc(A.city) : 'your home state'}. You can also browse our <a href="${link('net')}">partner universities</a>.`);
     if (A.where === 'abroad') tips.push('Planning to study abroad? Start building your profile and English test plan from Class 11.');
-    if (link('psy') !== '#') tips.push(`Want a deeper look? Our <a href="${link('psy')}">25-minute psychometric test</a> adds aptitude, personality and values, with a detailed report.`);
+    if (link('psy') !== '#') tips.push(`Want a deeper look? Our <a href="${link('psy')}">psychometric test</a> adds aptitude, personality and values, with a detailed report.`);
     const first = esc(String(A.name || 'You').split(' ')[0]);
     const share = encodeURIComponent(`My MyUniMentor career check result:\n${top.map((o, i) => `${i + 1}. ${CL[o.k].n}`).join('\n')}\nTake yours: ${location.origin}${location.pathname}`);
     const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });

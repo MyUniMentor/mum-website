@@ -1,4 +1,6 @@
-/* MyUniMentor psychometric test: about 25 minutes, six parts, a detailed report.
+/* MyUniMentor psychometric test: about 30 to 35 minutes, seven parts, a detailed report.
+   Version 2 (Dec 2026): every student gets their own paper, drawn from the question bank in psybank.js to one blueprint.
+   Version 1 (one fixed paper, six parts) is kept below so that older reports and half-finished tests stay exactly as they were.
    Loaded only on /test. Firebase is imported here, never on public pages.
    Sources: interest profiles of occupations from O*NET OnLine (U.S. Department of Labor, CC BY 4.0);
    personality items from the IPIP (public domain: Mini-IPIP, Donnellan et al. 2006, plus five IPIP-50 items);
@@ -62,7 +64,7 @@ const SUBJ_AREAS = { 'Maths': ['data', 'cs', 'core', 'eco', 'fin', 'sci'], 'Phys
   'Hindi or another language': ['lang', 'media'], 'History': ['civil', 'law'], 'Political Science': ['civil', 'law'], 'Geography': ['civil', 'agri', 'arch'], 'Psychology': ['psy'],
   'Art or Design': ['design', 'arch'], 'Physical Education': ['defence', 'allied'] };
 
-/* ---------- Part 1: interests (36 activities, 6 per type) ---------- */
+/* ---------- Part 1: interests (version 1: 36 activities, 6 per type) ---------- */
 const TYPES = {
   R: { n: 'Realistic', nick: 'The Doer', like: 'working with your hands, tools, machines and the physical world', work: 'You like a practical result you can see: something built, fixed or made to work.' },
   I: { n: 'Investigative', nick: 'The Thinker', like: 'asking why, solving problems, science and research', work: 'You enjoy digging into a problem until you really understand it.' },
@@ -147,6 +149,7 @@ const SPA_EX = [[0, 0], [0, 1], [0, 2], [1, 2]];
 const SPA_EXAMPLE = `<div class="psy-spa-ex"><p>In each question you see a shape in a box. Exactly one answer is the <b>same shape, just rotated</b>, like turning a card on a table. The others are <b>mirror images</b>: they look alike, but no amount of turning makes them match.</p>
   <div class="psy-spa-row"><figure>${cellsSvg(SPA_EX)}<figcaption>Shape</figcaption></figure><figure class="ok">${cellsSvg(turn(SPA_EX, 1))}<figcaption>Rotated: correct</figcaption></figure><figure class="no">${cellsSvg(flip(SPA_EX))}<figcaption>Mirror: wrong</figcaption></figure></div></div>`;
 
+const SPA_EXAMPLE2 = SPA_EXAMPLE.replace('In each question you see a shape in a box. Exactly one answer is', 'Four kinds of question: turning a shape, folding paper, closing a box and counting cubes. When you turn a shape, exactly one answer is');
 const APT = [
   { k: 'num', n: 'Numerical reasoning', what: 'working with numbers, percentages, ratios and data', time: 150,
     tip: 'Do 10 minutes of mental maths and table-or-graph questions every day.',
@@ -241,9 +244,10 @@ const VALUES = {
 
 /* ---------- Part 6: about you ---------- */
 const SUBJECTS = Object.keys(SUBJ_AREAS);
+const CLASSES = ['Class 9', 'Class 10', 'Class 11', 'Class 12', 'Gap year / dropper', 'Finished Class 12'];
 const MARKS = ['90% or more', '75–89%', '60–74%', 'Below 60%', 'Prefer not to say'];
 
-const PARTS = [
+const PARTS1 = [
   { k: 'int', n: 'Interests', min: 4, intro: 'For each activity, say how much you would enjoy doing it. Don’t think about whether you are good at it, or what it pays. Just whether you would like doing it.' },
   { k: 'per', n: 'Personality', min: 3, intro: 'How well does each sentence describe you as you are now, not as you wish to be? There are no right or wrong answers.' },
   { k: 'apt', n: 'Aptitude', min: 12, intro: 'Six short timed sections: numbers, words, patterns, shapes, machines, and a speed check. Each has its own timer. Skip anything you cannot solve and come back if time allows. Use rough paper if you like, but no calculator.' },
@@ -251,20 +255,76 @@ const PARTS = [
   { k: 'val', n: 'Values', min: 1, intro: 'What matters most to you in a future job? Tap the six values in order, starting with the most important.' },
   { k: 'about', n: 'About you', min: 1, intro: 'A few quick questions so your report fits your subjects and plans.' }
 ];
+const PARTS2 = [
+  { k: 'int', n: 'Interests', min: 5, intro: 'For each activity, say how much you would enjoy doing it. In between, you will choose between two activities. Don’t think about whether you are good at it, or what it pays. Just whether you would like doing it.' },
+  { k: 'per', n: 'Personality', min: 3, intro: 'How well does each sentence describe you as you are now, not as you wish to be? There are no right or wrong answers.' },
+  { k: 'apt', n: 'Aptitude', min: 19, intro: 'Six short timed sections: numbers, words, logic, shapes, machines, and a speed check. Each has its own timer, and questions get harder as you go. Skip anything you cannot solve and come back if time allows. Use rough paper if you like, but no calculator.' },
+  { k: 'sjt', n: 'Situations', min: 2, intro: 'Six everyday situations. Every option is a reasonable one. Pick what you would most likely do, not what sounds best.' },
+  { k: 'val', n: 'Values', min: 1, intro: 'What matters most to you in a future job? Tap the six values in order, starting with the most important.' },
+  { k: 'about', n: 'About you', min: 1, intro: 'A few quick questions so your report fits your subjects and plans.' },
+  { k: 'pick', n: 'Your pick', min: 1, intro: 'You will see short “a day at work” cards, chosen from your own answers. Each time, tap the day you would rather have. This does not change your scores. Your report shows it next to your result.' }
+];
+/*@BANK@*/
+
+/* ---------- the paper a student sees. Version 1 is the same for everyone; version 2 is built from the ids saved in state.form ---------- */
+const PAPER1 = { v: 1, parts: PARTS1, int: INT.map(([t, text]) => ({ t, text })), per: PER.map(([t, text, r]) => ({ t, text, r })), apt: APT, sjt: SJT };
+const APT2 = { log: { what: 'spotting patterns, rules and order' }, spa: { what: 'turning, folding and stacking shapes in your mind' } };
+const isV2 = st => !!(st && st.v >= 2 && st.form);
+let PAPER2 = null;
+function paper(st) {
+  if (!isV2(st)) return PAPER1;
+  const f = st.form, key = f.seed + '/' + f.lvl;
+  if (PAPER2 && PAPER2.key === key) return PAPER2;
+  return PAPER2 = { key, v: 2, lvl: f.lvl, parts: PARTS2,
+    int: f.int.map(id => id.includes('|') ? { pair: id.split('|').map(intText) } : { t: id[0], text: intText(id) }),
+    per: f.per.map(id => ({ t: id[0], r: id.endsWith('r') ? 1 : 0, text: PER2[id] })),
+    apt: APT.map(sec => Object.assign({}, sec, APT2[sec.k], { time: BLUE[sec.k].time, items: f.apt[sec.k].map((x, i) => aptItem(f, sec.k, i)) })),
+    sjt: f.sjt.map(id => { const k = id.slice(0, -1), [q, o] = SJT2[k][+id.slice(-1)]; return { k, n: SJT.find(x => x.k === k).n, q, o: o.map((t, i) => [t, 3 - i]) }; }) };
+}
+const aptAll = st => paper(st).apt.concat([SPEED]);
 
 /* ======================= scoring ======================= */
 const APT_KEYS = ['num', 'ver', 'log', 'spa', 'mec', 'spd'];
 const band = p => p >= 75 ? 'Strong' : p >= 45 ? 'Good' : 'Building';
 const fitLabel = f => f >= 70 ? 'Strong fit' : f >= 57 ? 'Good fit' : 'Worth exploring';
 const level = p => p >= 65 ? 'hi' : p <= 35 ? 'lo' : 'mid';
+/* Version 2 answers are scored from the ids and marks saved with them, never from the question bank,
+   so a finished report cannot change when the bank does. Interest = ratings plus a share for the either-or choices. */
+const PAIR_SHARE = .2, TIE = 4;
+function rawScores2(S) {
+  const f = S.form, I = {}, R = {}, P = {}, A = {}, J = {};
+  RIASEC.forEach(t => {
+    const v = [], w = []; f.int.forEach((id, i) => { const a = (S.int || [])[i]; if (a == null) return; if (id.includes('|')) { const two = id.split('|').map(x => x[0]); if (two.includes(t)) w.push(two[a - 1] === t ? 100 : 0); } else if (id[0] === t) v.push(a); });
+    R[t] = v.length ? (avg(v) - 1) / 4 * 100 : 0; I[t] = pct(w.length ? (1 - PAIR_SHARE) * R[t] + PAIR_SHARE * avg(w) : R[t]);
+  });
+  Object.keys(TRAITS).forEach(t => { const v = f.per.map((id, i) => id[0] === t && (S.per || [])[i] != null ? (id.endsWith('r') ? 6 - S.per[i] : S.per[i]) : null).filter(v => v != null); P[t] = pct((avg(v) - 1) / 4 * 100); });
+  APT.forEach(sec => { const m = (S.mk || {})[sec.k] || [], n = f.apt[sec.k].length, c = m.filter(x => x === 1).length; A[sec.k] = { c, n, p: pct(c / n * 100), tried: m.filter(x => x != null).length }; });
+  f.sjt.forEach((id, i) => { const pick = (S.sjt || [])[i]; J[id.slice(0, -1)] = pick == null ? null : 3 - pick; });
+  return { I, R, P, A, J };
+}
+/* How carefully the test was answered: several signs together, since none is reliable alone. 0 signs = good, 1 = fair, 2 or more = low */
+function quality(S) {
+  const f = S.form, t = S.t || {}, signs = [], rated = f.int.map((id, i) => id.includes('|') ? null : (S.int || [])[i]).filter(v => v != null), per = (S.per || []).filter(v => v != null);
+  const run = a => { let b = 0, n = 0; a.forEach((v, i) => { n = i && v === a[i - 1] ? n + 1 : 1; b = Math.max(b, n); }); return b; };
+  if (run(rated) >= 14) signs.push('many interest answers in a row were the same');
+  if (run(per) >= 10) signs.push('many personality answers in a row were the same');
+  const tm = (t.int || []).concat(t.per || []).filter(v => v != null); if (tm.length > 30 && tm.filter(v => v < 10).length / tm.length > .4) signs.push('many answers were given in under a second');
+  // do answers to similar questions agree? Compares the spread between the 11 scales with the spread inside them (random answers give about 1)
+  const sets = RIASEC.map(k => f.int.map((id, i) => id[0] === k && !id.includes('|') ? S.int[i] : null)).concat(Object.keys(TRAITS).map(k => f.per.map((id, i) => id[0] === k && S.per[i] != null ? (id.endsWith('r') ? 6 - S.per[i] : S.per[i]) : null))).map(a => a.filter(v => v != null)).filter(a => a.length > 1);
+  if (sets.length > 5) { const all = [].concat(...sets), m = avg(all), sum = (a, g) => a.reduce((x, y) => x + g(y), 0), inside = sum(sets, a => sum(a, v => (v - avg(a)) ** 2)) / (all.length - sets.length), between = sum(sets, a => a.length * (avg(a) - m) ** 2) / (sets.length - 1); if (between < 1.4 * inside) signs.push('answers to similar questions often did not agree'); }
+  const at = [].concat(...APT.map(x => (t[x.k] || []).filter((v, i) => v != null && ((S.apt || {})[x.k] || [])[i] != null))); if (at.length >= 12 && at.filter(v => v < 30).length / at.length > .4) signs.push('many aptitude questions were answered in under three seconds');
+  return { signs, level: signs.length > 1 ? 'low' : signs.length ? 'fair' : 'good' };
+}
 function scoreAll(S) {
-  const ab = S.about || {}, I = {}, P = {}, A = {}, J = {}, Vr = {};
+  const ab = S.about || {}, v2 = isV2(S), raw = v2 ? rawScores2(S) : null, I = v2 ? raw.I : {}, P = v2 ? raw.P : {}, A = v2 ? raw.A : {}, J = v2 ? raw.J : {}, Vr = {};
+  if (!v2) {
   RIASEC.forEach(t => { const v = INT.map((x, i) => x[0] === t ? S.int[i] : null).filter(v => v != null); I[t] = pct((avg(v) - 1) / 4 * 100); });
-  const order = RIASEC.slice().sort((a, b) => I[b] - I[a]);
   Object.keys(TRAITS).forEach(t => { const v = PER.map((x, i) => x[0] === t && S.per[i] != null ? (x[2] ? 6 - S.per[i] : S.per[i]) : null).filter(v => v != null); P[t] = pct((avg(v) - 1) / 4 * 100); });
   APT.forEach(sec => { const ans = (S.apt || {})[sec.k] || [], c = sec.items.filter((it, i) => ans[i] === it.a).length; A[sec.k] = { c, n: sec.items.length, p: pct(c / sec.items.length * 100), tried: ans.filter(x => x != null).length }; });
+  }
+  const order = RIASEC.slice().sort((a, b) => I[b] - I[a]);
   const sp = S.spd || { c: 0, w: 0, n: 0 }; A.spd = { c: sp.c, w: sp.w, n: sp.n, p: pct((sp.c - sp.w) / 24 * 100) };
-  SJT.forEach((s, i) => { const pick = (S.sjt || [])[i]; J[s.k] = pick == null ? null : s.o[pick][1]; });
+  if (!v2) SJT.forEach((s, i) => { const pick = (S.sjt || [])[i]; J[s.k] = pick == null ? null : s.o[pick][1]; });
   (S.val || []).forEach((k, i) => { Vr[k] = i + 1; });
   const st = ab.stream, early = ['Class 9', 'Class 10'].includes(ab.cls);
   const lo = Math.min(...RIASEC.map(t => I[t])), hi = Math.max(...RIASEC.map(t => I[t]));
@@ -282,7 +342,12 @@ function scoreAll(S) {
     return { k, fit: pct(fit), iFit: pct(iFit), aFit: pct(aFit), pFit: pct(pFit), vFit: pct(vFit), subj, fits };
   }).sort((a, b) => b.fit - a.fit);
   const same = arr => { const n = arr.filter(v => v != null); if (n.length < 10) return false; const c = {}; n.forEach(v => { c[v] = (c[v] || 0) + 1; }); return Math.max(...Object.values(c)) / n.length >= .9; };
-  return { I, order, code: order.slice(0, 3).join(''), P, A, J, Vr, areas, flat: hi - lo < 15, rushed: same(S.int || []) || same(S.per || []), early };
+  const out = { I, order, code: order.slice(0, 3).join(''), P, A, J, Vr, areas, flat: hi - lo < 15, rushed: same(S.int || []) || same(S.per || []), early };
+  if (v2) {   // careers within TIE points of the best are a tie for a test this long: one group, at most five
+    const rs = RIASEC.map(t => raw.R[t]);
+    Object.assign(out, { v2: true, flat: Math.max(...rs) - Math.min(...rs) < 15, rushed: false, q: quality(S), group: areas.filter(x => areas[0].fit - x.fit <= TIE).slice(0, 5) });
+  }
+  return out;
 }
 
 /* ======================= app ======================= */
@@ -313,9 +378,13 @@ function clsNow(p) {
   return ORDER[ORDER.indexOf(p.cls) + yrs] || 'Finished Class 12';
 }
 function seedOf(s) { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 7; }
-function fresh() {
-  let r = seedOf(me.uid); const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
-  return { v: 1, part: 0, step: -1, sec: 0, int: [], per: [], apt: {}, left: {}, spd: null, sjt: [], sjtOrder: SJT.map(() => [0, 1, 2, 3].sort(() => rnd() - .5).join('')), val: [], about: {}, started: Date.now() };
+const levelOf = cls => ['Class 9', 'Class 10'].includes(cls) ? 1 : 2;
+const SEEN = () => 'mum-psy-seen-' + me.uid;
+function fresh(cls) {
+  cls = cls || clsNow(profile);
+  const seed = mix(me.uid, Date.now(), Math.random()), rnd = rng(mix(seed, 'order'));
+  let seen = []; try { seen = JSON.parse(localStorage.getItem(SEEN()) || '[]'); } catch (e) {}
+  return { v: 2, form: drawForm(seed, levelOf(cls), Array.isArray(seen) ? seen : []), part: 0, step: -1, sec: 0, int: [], per: [], apt: {}, mk: {}, t: {}, left: {}, spd: null, sjt: [], sjtOrder: SJT.map(() => shuf(rnd, [0, 1, 2, 3]).join('')), val: [], about: { cls }, started: Date.now() };
 }
 const KEY = () => 'mum-psy-' + me.uid;
 /* Firestore refuses undefined values, gaps in lists and lists inside lists: send a clean copy */
@@ -362,7 +431,7 @@ async function unlock(msg) {
   const share = new URL(link('about'), location.href).href.split('#')[0] + '?ref=' + me.uid;
   const wa = 'https://wa.me/?text=' + encodeURIComponent(`I’m taking MyUniMentor’s career psychometric test: interests, aptitude and personality, matched to real courses. Join with my link: ${share}`);
   shell(`<div class="psy-unlock">
-    <div class="psy-unlock-head"><h2>Unlock your career psychometric test</h2><p>About 25 minutes. Six parts. A detailed report with your best-fit careers, courses and entrance exams, and a 90-day plan.</p>${msg ? `<p class="psy-ok">${esc(msg)}</p>` : ''}</div>
+    <div class="psy-unlock-head"><h2>Unlock your career psychometric test</h2><p>About 30–35 minutes. Seven parts. Your own set of questions, and a detailed report with your best-fit careers, courses and entrance exams, and a 90-day plan.</p>${msg ? `<p class="psy-ok">${esc(msg)}</p>` : ''}</div>
     <div class="psy-ways">
       <section class="psy-way psy-way-free"><h3>Free with 3 friends</h3><p>Share your link. When three friends create their free MyUniMentor accounts with it, your test unlocks free.</p>
         <div class="psy-refs"><span class="psy-ref-n">…</span><div class="psy-ref-bar"><span></span></div></div>
@@ -484,15 +553,21 @@ function streamFit(r, ab) {
 
 /* ---------- welcome and parts ---------- */
 function welcome() {
+  const cls = (S.about && S.about.cls) || clsNow(profile);
   shell(`<div class="psy-card psy-welcome"><h2>Your test is ready, ${esc(String(profile.name || '').split(' ')[0])}</h2>
-    <p>About 25 minutes in six parts. Your answers save as you go, so you can stop anytime and come back on any device.</p>
-    <ol class="psy-parts">${PARTS.map(p => `<li><b>${p.n}</b><span>about ${p.min} min</span></li>`).join('')}</ol>
+    <p>About 30–35 minutes in seven parts. This set of questions is yours: other students get different ones. Your answers save as you go, so you can stop anytime and come back on any device.</p>
+    <label class="psy-cls">Your class now<select>${CLASSES.map(c => `<option${c === cls ? ' selected' : ''}>${c}</option>`).join('')}</select><small>This sets the level of the aptitude questions.</small></label>
+    <ol class="psy-parts">${PARTS2.map(p => `<li><b>${p.n}</b><span>about ${p.min} min</span></li>`).join('')}</ol>
     <ul class="psy-tips"><li>Find a quiet place. The aptitude part is timed.</li><li>Answer honestly. There are no right answers outside the aptitude part.</li><li>Keep rough paper and a pen handy. No calculator.</li></ul>
     <button type="button" class="btn btn-cyan btn-lg psy-go">Start the test</button></div>`);
-  ROOT.querySelector('.psy-go').addEventListener('click', () => { save(true); render(); });
+  ROOT.querySelector('.psy-go').addEventListener('click', () => {
+    const c = ROOT.querySelector('.psy-cls select').value;
+    if (levelOf(c) !== S.form.lvl) S = fresh(c); else S.about.cls = c;
+    save(true); render();
+  });
 }
 function frame(inner, opts = {}) {
-  const pi = S.part, part = PARTS[pi];
+  const pi = S.part, PARTS = paper(S).parts, part = PARTS[pi];
   const done = PARTS.map((p, i) => `<li class="${i < pi ? 'done' : i === pi ? 'now' : ''}"><span>${i + 1}</span><b>${p.n}</b></li>`).join('');
   shell(`<div class="psy-test"><ol class="psy-steps" aria-label="Test parts">${done}</ol>
     <div class="psy-top"><span class="psy-count">${opts.count || part.n}</span>${opts.timer != null ? `<span class="psy-timer" role="timer" aria-live="off">${mmss(opts.timer)}</span>` : ''}<div class="psy-bar" aria-hidden="true"><span style="width:${opts.bar || 0}%"></span></div></div>
@@ -502,41 +577,66 @@ function frame(inner, opts = {}) {
 }
 const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 function partIntro(extra = '') {
-  const p = PARTS[S.part];
-  frame(`<div class="psy-intro"><p class="psy-k">Part ${S.part + 1} of 6 · about ${p.min} minutes</p><h2>${p.n}</h2><p>${p.intro}</p>${extra}<button type="button" class="btn btn-cyan btn-lg psy-begin">Begin</button></div>`, { back: S.part > 0, nav: S.part > 0 });
+  const PARTS = paper(S).parts, p = PARTS[S.part];
+  frame(`<div class="psy-intro"><p class="psy-k">Part ${S.part + 1} of ${PARTS.length} · about ${p.min} ${p.min === 1 ? 'minute' : 'minutes'}</p><h2>${p.n}</h2><p>${p.intro}</p>${extra}<button type="button" class="btn btn-cyan btn-lg psy-begin">Begin</button></div>`, { back: S.part > 0, nav: S.part > 0 });
   ROOT.querySelector('.psy-begin').addEventListener('click', () => { S.step = 0; save(); render(); });
 }
 function next() { S.step++; save(); render(); }
 function back() {
   stopTimer();
-  if (S.part === 2) { if (S.step > 0 && S.sec < APT.length) { S.step--; return render(); } return; }
+  if (S.part === 2) { if (S.step > 0 && S.sec < APT.length) { clock(APT[S.sec].k, S.step); S.step--; return render(); } return; }
   if (S.step > 0) S.step--; else if (S.step === 0) S.step = -1;
-  else if (S.part > 0 && S.part !== 3) { S.part--; S.step = S.part === 0 ? INT.length - 1 : S.part === 1 ? PER.length - 1 : 0; }
+  else if (S.part > 0 && S.part !== 3) { S.part--; S.step = S.part === 0 ? S.int.length - 1 : S.part === 1 ? S.per.length - 1 : S.part === 5 ? -1 : 0; }
   save(); render();
 }
 function endPart() { stopTimer(); S.part++; S.step = -1; S.sec = 0; save(true); render(); }
 
+let shownAt = 0;
+/* time spent on a question, in tenths of a second (version 2 only) */
+function clock(key, i) { if (!isV2(S)) return; const a = S.t[key] = S.t[key] || []; a[i] = Math.min(9999, (a[i] || 0) + Math.round((performance.now() - shownAt) / 100)); shownAt = performance.now(); }
 function render() {
   stopTimer(); window.scrollTo({ top: Math.max(0, ROOT.getBoundingClientRect().top + scrollY - 90) });
-  const k = PARTS[S.part] && PARTS[S.part].k;
-  if (S.part >= PARTS.length) return finish();
-  if (k === 'int') return S.step < 0 ? partIntro() : likert(INT, 'int', LIKE, i => INT[i][1], 'How much would you enjoy this?');
-  if (k === 'per') return S.step < 0 ? partIntro() : likert(PER, 'per', ACC, i => PER[i][1], 'How much is this like you?');
+  const Q = paper(S), k = Q.parts[S.part] && Q.parts[S.part].k; shownAt = performance.now();
+  if (S.part >= Q.parts.length) return finish();
+  if (k === 'int') return S.step < 0 ? partIntro() : likert(Q.int, 'int', LIKE, 'How much would you enjoy this?');
+  if (k === 'per') return S.step < 0 ? partIntro() : likert(Q.per, 'per', ACC, 'How much is this like you?');
   if (k === 'apt') return aptitude();
   if (k === 'sjt') return S.step < 0 ? partIntro() : situation();
   if (k === 'val') return S.step < 0 ? partIntro() : values();
   if (k === 'about') return about();
+  if (k === 'pick') return S.step < 0 ? partIntro() : dayPick();
 }
-function likert(list, key, scale, text, ask) {
+function likert(list, key, scale, ask) {
   const i = S.step; if (i >= list.length) return endPart();
-  const cur = S[key][i];
-  frame(`<fieldset class="psy-q"><legend><span class="psy-ask">${ask}</span><span class="psy-stmt">${esc(text(i))}</span></legend>
+  const cur = S[key][i], it = list[i];
+  const opts = { count: `${paper(S).parts[S.part].n} · ${i + 1} of ${list.length}`, bar: i / list.length * 100, back: !(S.part === 0 && i === 0) };
+  if (it.pair) frame(`<fieldset class="psy-q"><legend><span class="psy-ask">Which would you rather do?</span></legend>
+    <div class="psy-either">${it.pair.map((t, v) => `<button type="button" class="psy-opt${cur === v + 1 ? ' on' : ''}" data-v="${v + 1}">${esc(t)}</button>`).join('<span aria-hidden="true">or</span>')}</div></fieldset>
+    <p class="psy-fine">Like both, or neither? Pick the one you would choose if you had to.</p>`, opts);
+  else frame(`<fieldset class="psy-q"><legend><span class="psy-ask">${ask}</span><span class="psy-stmt">${esc(it.text)}</span></legend>
     <div class="psy-scale">${scale.map((l, v) => `<button type="button" class="psy-opt${cur === v + 1 ? ' on' : ''}" data-v="${v + 1}"><i aria-hidden="true">${v + 1}</i>${l}</button>`).join('')}</div></fieldset>
-    <p class="psy-hint">Tip: use keys 1–5.</p>`, { count: `${PARTS[S.part].n} · ${i + 1} of ${list.length}`, bar: i / list.length * 100, back: !(S.part === 0 && i === 0) });
+    <p class="psy-hint">Tip: use keys 1–5.</p>`, opts);
+  let done = false;                                  // a double tap must not answer the next question too
   ROOT.querySelectorAll('.psy-opt').forEach(b => b.addEventListener('click', () => {
+    if (done) return; done = true;
     ROOT.querySelectorAll('.psy-opt').forEach(x => x.classList.toggle('on', x === b));
-    S[key][i] = +b.dataset.v; setTimeout(() => { if ((i + 1) % 12 === 0) save(true); next(); }, 160);
+    S[key][i] = +b.dataset.v; clock(key, i);
+    setTimeout(() => { if ((i + 1) % 12 === 0) save(true); if (hurried(list, key, i)) return nudge(key, i); next(); }, 160);
   }));
+}
+/* Once per part: a gentle check when the last answers were all the same or all given in under a second */
+function hurried(list, key, i) {
+  if (!isV2(S) || (S.t.nudged || {})[key] || i >= list.length - 1) return '';
+  const last = []; for (let j = i; j >= 0 && last.length < 10; j--) if (!list[j].pair) last.push(S[key][j]);
+  const tm = (S.t[key] || []).slice(Math.max(0, i - 7), i + 1);
+  return last.length === 10 && last.every(v => v === last[0]) ? 'same' : tm.length === 8 && tm.every(v => v != null && v < 9) ? 'fast' : '';
+}
+function nudge(key, i) {
+  S.t.nudged = Object.assign({}, S.t.nudged, { [key]: 1 }); save();
+  frame(`<div class="psy-intro"><h2>A quick check</h2><p>Your last few answers were very quick or all the same. If that is how you feel, carry on. If you were rushing, go back a few and take a moment: your report is only as good as your answers.</p>
+    <div class="psy-two"><button type="button" class="btn btn-outline psy-redo">Go back 8 questions</button><button type="button" class="btn btn-cyan psy-on">Carry on</button></div></div>`, { nav: false, count: paper(S).parts[S.part].n, bar: i / paper(S)[key].length * 100 });
+  ROOT.querySelector('.psy-on').addEventListener('click', next);
+  ROOT.querySelector('.psy-redo').addEventListener('click', () => { S.step = Math.max(0, i - 7); for (let j = S.step; j <= i; j++) if (S.t[key]) S.t[key][j] = 0; save(); render(); });
 }
 document.addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -549,29 +649,31 @@ document.addEventListener('keydown', e => {
 /* ---------- aptitude ---------- */
 function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
 function aptitude() {
+  const APT_ALL = aptAll(S), v2 = isV2(S);
   if (S.sec >= APT_ALL.length) return endPart();
   const sec = APT_ALL[S.sec];
   if (S.left[sec.k] == null) S.left[sec.k] = sec.time;
   if (S.step < 0 || S.left[sec.k] <= 0 && S.step < 0) {
-    const first = S.sec === 0 ? `<p class="psy-k">Part 3 of 6 · six timed sections</p><h2>Aptitude</h2><p>${PARTS[2].intro}</p><hr>` : '';
-    frame(`<div class="psy-intro">${first}<p class="psy-k">Section ${S.sec + 1} of ${APT_ALL.length}</p><h3>${sec.n}</h3><p>Tests ${sec.what}. ${sec.k === 'spd' ? `You will see pairs of codes. Tap <b>Same</b> if they match exactly, <b>Different</b> if they don’t. Go as fast as you can without mistakes. Wrong answers count against you. Keys: S = same, D = different.` : `${sec.items.length} questions.`}</p>${sec.k === 'spa' ? SPA_EXAMPLE : ''}
+    const first = S.sec === 0 ? `<p class="psy-k">Part 3 of ${paper(S).parts.length} · six timed sections</p><h2>Aptitude</h2><p>${paper(S).parts[2].intro}</p><hr>` : '';
+    frame(`<div class="psy-intro">${first}<p class="psy-k">Section ${S.sec + 1} of ${APT_ALL.length}</p><h3>${sec.n}</h3><p>Tests ${sec.what}. ${sec.k === 'spd' ? `You will see pairs of codes. Tap <b>Same</b> if they match exactly, <b>Different</b> if they don’t. Go as fast as you can without mistakes. Wrong answers count against you. Keys: S = same, D = different.` : `${sec.items.length} questions${v2 ? ', easier ones first' : ''}.`}</p>${sec.k === 'spa' ? v2 ? SPA_EXAMPLE2 : SPA_EXAMPLE : ''}
       <p class="psy-time">Time: ${mmss(sec.time)}</p><button type="button" class="btn btn-cyan btn-lg psy-begin">Start the timer</button></div>`, { nav: false, count: `Aptitude · section ${S.sec + 1} of ${APT_ALL.length}`, bar: S.sec / APT_ALL.length * 100 });
     ROOT.querySelector('.psy-begin').addEventListener('click', () => { S.step = 0; save(); render(); });
     return;
   }
   if (sec.k === 'spd') return speed();
   const i = Math.min(S.step, sec.items.length - 1), it = sec.items[i], ans = S.apt[sec.k] = S.apt[sec.k] || [], cur = ans[i];
-  const fig = it.seq ? `<div class="psy-seq">${it.seq.map(f => `<span>${svg(f)}</span>`).join('')}<span class="psy-qm">?</span></div>` : it.base ? `<div class="psy-seq psy-base"><span>${it.base}</span><small>This shape</small></div>` : it.fig ? `<div class="psy-mfig">${it.fig}</div>` : '';
-  const pic = !!(it.seq || it.base);
+  const fig = it.grid ? `<div class="psy-grid3">${it.grid.map(f => f ? `<span>${svg(f)}</span>` : '<span class="psy-qm">?</span>').join('')}</div>` : it.seq ? `<div class="psy-seq${it.noq ? ' psy-fold' : ''}">${it.seq.map(f => `<span>${svg(f)}</span>`).join('')}${it.noq ? '' : '<span class="psy-qm">?</span>'}</div>` : it.base ? `<div class="psy-seq psy-base"><span>${it.base}</span><small>This shape</small></div>` : it.fig ? `<div class="psy-mfig">${it.fig}</div>` : '';
+  const pic = it.pic != null ? it.pic : !!(it.seq || it.base);
   frame(`<div class="psy-q"><p class="psy-stmt psy-stmt-s">${it.q}</p>${fig}
     <div class="psy-choices${pic ? ' psy-pics' : ''}">${it.o.map((o, v) => `<button type="button" class="psy-opt${cur === v ? ' on' : ''}" data-v="${v}"><i aria-hidden="true">${'ABCD'[v]}</i>${pic ? (o.startsWith('<svg') ? o : svg(o)) : o}</button>`).join('')}</div>
     <div class="psy-dots" aria-hidden="true">${sec.items.map((x, j) => `<span class="${ans[j] != null ? 'a' : ''}${j === i ? ' c' : ''}"></span>`).join('')}</div></div>`,
     { count: `${sec.n} · ${i + 1} of ${sec.items.length}`, timer: S.left[sec.k], bar: S.sec / APT_ALL.length * 100, back: i > 0, next: i < sec.items.length - 1 ? 'Skip' : 'Finish section' });
   ROOT.querySelectorAll('.psy-opt').forEach(b => b.addEventListener('click', () => {
-    ROOT.querySelectorAll('.psy-opt').forEach(x => x.classList.toggle('on', x === b)); ans[i] = +b.dataset.v; save();
+    ROOT.querySelectorAll('.psy-opt').forEach(x => x.classList.toggle('on', x === b)); ans[i] = +b.dataset.v; if (v2) { const mk = S.mk[sec.k] = S.mk[sec.k] || []; mk[i] = ans[i] === it.a ? 1 : 0; clock(sec.k, i); } save();
     setTimeout(() => { if (i < sec.items.length - 1) next(); else { const nb = ROOT.querySelector('.psy-next'); if (nb) nb.focus(); } }, 180);
   }));
   ROOT.querySelector('.psy-next').addEventListener('click', () => {
+    if (ans[i] == null) clock(sec.k, i);
     if (i < sec.items.length - 1) return next();
     const gaps = sec.items.map((x, j) => ans[j] == null ? j : -1).filter(j => j >= 0);
     if (gaps.length && S.left[sec.k] > 5 && !ROOT.querySelector('.psy-confirm')) {
@@ -597,7 +699,7 @@ function endSection(timeUp) {
   if (timeUp) { const s = ROOT.querySelector('.psy-stage'); if (s) s.insertAdjacentHTML('afterbegin', '<p class="psy-ok">Time is up for this section.</p>'); setTimeout(render, 900); } else render();
 }
 function speed() {
-  const pairs = speedPairs(seedOf(me.uid)), sp = S.spd = S.spd || { c: 0, w: 0, n: 0 };
+  const pairs = speedPairs(isV2(S) ? S.form.seed % 2147483646 + 1 : seedOf(me.uid)), sp = S.spd = S.spd || { c: 0, w: 0, n: 0 };
   const show = () => {
     if (sp.n >= pairs.length) { S.left.spd = 0; return endSection(); }
     const [a, b] = pairs[sp.n];
@@ -606,7 +708,7 @@ function speed() {
   };
   frame(`<div class="psy-q psy-speed"><p class="psy-stmt psy-stmt-s">Are these two codes exactly the same?</p><div class="psy-pair"></div>
     <div class="psy-sd"><button type="button" class="psy-opt" data-v="same"><i aria-hidden="true">S</i>Same</button><button type="button" class="psy-opt" data-v="diff"><i aria-hidden="true">D</i>Different</button></div>
-    <p class="psy-hint">Done: <span class="psy-sp-n">0</span></p></div>`, { count: SPEED.n, timer: S.left.spd, bar: S.sec / APT_ALL.length * 100, back: false, nav: false });
+    <p class="psy-hint">Done: <span class="psy-sp-n">0</span></p></div>`, { count: SPEED.n, timer: S.left.spd, bar: S.sec / 6 * 100, back: false, nav: false });
   ROOT.querySelectorAll('.psy-sd .psy-opt').forEach(btn => btn.addEventListener('click', () => {
     const [a, b] = pairs[sp.n], right = (a === b) === (btn.dataset.v === 'same');
     right ? sp.c++ : sp.w++; sp.n++; btn.classList.add(right ? 'flash' : 'flash-x'); setTimeout(() => btn.classList.remove('flash', 'flash-x'), 120); show();
@@ -616,7 +718,7 @@ function speed() {
 
 /* ---------- situations, values, about you ---------- */
 function situation() {
-  const i = S.step; if (i >= SJT.length) return endPart();
+  const SJT = paper(S).sjt, i = S.step; if (i >= SJT.length) return endPart();
   const s = SJT[i], o = S.sjtOrder[i], ord = (Array.isArray(o) ? o : String(o || '0123').split('')).map(Number), cur = S.sjt[i];
   frame(`<fieldset class="psy-q"><legend><span class="psy-ask">Situation ${i + 1} of ${SJT.length}</span><span class="psy-stmt psy-stmt-s">${esc(s.q)}</span></legend>
     <div class="psy-choices">${ord.map((oi, v) => `<button type="button" class="psy-opt${cur === oi ? ' on' : ''}" data-v="${oi}"><i aria-hidden="true">${v + 1}</i>${esc(s.o[oi][0])}</button>`).join('')}</div></fieldset>`,
@@ -639,14 +741,14 @@ function values() {
 function about() {
   const a = S.about, cls = a.cls || clsNow(profile), st = a.stream || profile.stream || '';
   const opts = (arr, cur) => arr.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`).join('');
-  frame(`<form class="psy-q psy-about acct-form" novalidate><p class="psy-stmt psy-stmt-s">Last step: a little about you</p>
-    <div class="acct-grid"><label>Class<select name="cls">${opts([['Class 9', 'Class 9'], ['Class 10', 'Class 10'], ['Class 11', 'Class 11'], ['Class 12', 'Class 12'], ['Gap year / dropper', 'Gap year / dropper'], ['Finished Class 12', 'Finished Class 12']], cls)}</select></label>
+  frame(`<form class="psy-q psy-about acct-form" novalidate><p class="psy-stmt psy-stmt-s">${isV2(S) ? 'Almost done' : 'Last step'}: a little about you</p>
+    <div class="acct-grid"><label>Class<select name="cls">${opts(CLASSES.filter(c => !isV2(S) || levelOf(c) === S.form.lvl).map(c => [c, c]), cls)}</select></label>
     <label>Stream<select name="stream">${opts(Object.entries(STREAM_NAME).map(([k, v]) => [k, k === 'und' ? 'Not decided yet' : v]), st)}</select></label>
     <label>Marks in your last exam<select name="marks"><option value="">Choose…</option>${opts(MARKS.map(m => [m, m]), a.marks)}</select></label>
     <label>Years you’re happy to study after Class 12<select name="years">${opts([['ns', 'Not sure yet'], ['3', 'About 3'], ['4', 'About 4'], ['5', '5 or more']], a.years || 'ns')}</select></label>
     <label class="acct-span">Where would you like to study?<select name="where">${opts([['india', 'Anywhere in India'], ['near', 'Close to home'], ['abroad', 'Abroad, if possible']], a.where || 'india')}</select></label></div>
     <fieldset class="acct-targets"><legend>Subjects you enjoy most <span class="opt">(up to 3)</span></legend><div class="acct-chips">${SUBJECTS.map(s => `<label><input type="checkbox" name="subj" value="${esc(s)}"${(a.subjects || []).includes(s) ? ' checked' : ''}><span>${esc(s)}</span></label>`).join('')}</div></fieldset>
-    <p class="psy-err" hidden></p><button type="submit" class="btn btn-cyan btn-lg">See my report</button></form>`, { count: 'About you', bar: 50, next: null });
+    <p class="psy-err" hidden></p><button type="submit" class="btn btn-cyan btn-lg">${isV2(S) ? 'Next' : 'See my report'}</button></form>`, { count: 'About you', bar: 50, next: null });
   const f = ROOT.querySelector('form'), err = f.querySelector('.psy-err');
   f.querySelectorAll('[name=subj]').forEach(c => c.addEventListener('change', () => { const on = f.querySelectorAll('[name=subj]:checked'); if (on.length > 3) c.checked = false; }));
   f.addEventListener('submit', e => {
@@ -656,6 +758,18 @@ function about() {
     endPart();
   });
 }
+/* Last part: the student's own top six areas as untitled "a day at work" cards. Three pairs, then the best of the three winners.
+   Shown in the report next to the result, never added to the score: in our simulations, scoring it did not make results more accurate. */
+function dayPick() {
+  const six = scoreAll(S).areas.slice(0, 6).map(a => a.k), p = S.pick;
+  if (!p || p.six.join() !== six.join()) { S.pick = { six, ord: shuf(rng(mix(S.form.seed, 'pick')), six), w: [], top: '' }; S.step = 0; }
+  const P = S.pick, i = S.step; if (i > 3) return endPart();
+  const cards = i < 3 ? [P.ord[2 * i], P.ord[2 * i + 1]] : P.w, cur = i < 3 ? P.w[i] : P.top;
+  frame(`<fieldset class="psy-q"><legend><span class="psy-ask">${i < 3 ? `Choice ${i + 1} of 4` : 'Last one: your three favourites'}</span><span class="psy-stmt psy-stmt-s">${i < 3 ? 'Which day would you rather have?' : 'Which of these days would you like most?'}</span></legend>
+    <div class="psy-choices psy-days">${cards.map((k, v) => `<button type="button" class="psy-opt${cur === k ? ' on' : ''}" data-k="${k}"><i aria-hidden="true">${v + 1}</i>${esc(DAY[k])}</button>`).join('')}</div></fieldset>`, { count: `Your pick · ${i + 1} of 4`, bar: i / 4 * 100 });
+  let done = false;
+  ROOT.querySelectorAll('.psy-opt').forEach(b => b.addEventListener('click', () => { if (done) return; done = true; ROOT.querySelectorAll('.psy-opt').forEach(x => x.classList.toggle('on', x === b)); if (i < 3) { if (P.w[i] !== b.dataset.k) P.top = ''; P.w[i] = b.dataset.k; } else P.top = b.dataset.k; setTimeout(next, 220); }));
+}
 async function finish() {
   clearTimeout(saveT);
   card('Building your report…', '<p>This takes a few seconds.</p>');
@@ -663,7 +777,7 @@ async function finish() {
   S.finished = Date.now();
   const doc = { uid: me.uid, state: clean(S), done: fb.F.serverTimestamp(), name: profile.name || '', cls: S.about.cls || '', stream: S.about.stream || '', code: sc.code, top: sc.areas.slice(0, 3).map(a => a.k), topN: sc.areas.slice(0, 3).map(a => CL[a.k].n), updated: fb.F.serverTimestamp() };
   try { await fb.F.setDoc(D('results', me.uid), doc, { merge: true }); } catch (e) { console.error('report not saved', e); return card('Could not save your report', '<p>Your answers are safe on this device. Check your connection and <button type="button" class="acct-link" onclick="location.reload()">try again</button>.</p>'); }
-  try { localStorage.removeItem(KEY()); } catch (e) {}
+  try { localStorage.removeItem(KEY()); if (isV2(S)) localStorage.setItem(SEEN(), JSON.stringify(S.form.int.join('|').split('|').concat(...Object.values(S.form.apt), S.form.sjt))); } catch (e) {}   // a retake on this device starts with questions not seen before
   report(S, { name: profile.name, when: new Date(), uid: me.uid, own: true, fresh: true });
 }
 
@@ -685,6 +799,7 @@ async function viewOther(uid) {
 const bar = (p, cls = '') => `<span class="psy-meter${cls ? ' ' + cls : ''}"><span style="--w:${Math.max(4, p)}%"></span></span>`;
 const exChip = e => ON_CAL.includes(e) ? `<a href="${link('cal')}">${esc(e)}</a>` : `<span>${esc(e)}</span>`;
 const aptName = k => APT_ALL.find(s => s.k === k).n;
+const topApt = r => { const o = APT_ALL.slice().sort((a, b) => r.A[b.k].p - r.A[a.k].p), t = o.filter(x => r.A[x.k].p === r.A[o[0].k].p).slice(0, 2); return t.map((x, i) => i ? lower(aptName(x.k)) : aptName(x.k)).join(' and '); };   // ties are shown together
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 function whyLines(r, x) {
@@ -734,9 +849,24 @@ function plan(r, top) {
     ['Days 31–60', 'Make a main plan and a backup plan: one course that needs an entrance exam, and one that admits on Class 12 marks or a university’s own test.'],
     ['Days 61–90', `Shortlist universities for both plans and <a href="${link('contact')}">book a free session</a> to check your list.`]];
 }
+const tagOf = f => f >= 70 ? 0 : f >= 57 ? 1 : 2;
+const bandMeter = p => { const n = { Building: 1, Good: 2, Strong: 3 }[band(p)]; return `<span class="psy-band lv${n}" aria-hidden="true"><i></i><i></i><i></i></span>`; };
+/* The student's own pick from the "day at work" cards, set beside the test result */
+function pickBlock(r, P) {
+  const inGroup = r.group.some(x => x.k === P.top), n = k => esc(CL[k].n), x = r.areas.find(a => a.k === P.top), w = whyLines(r, x);
+  const others = r.group.filter(a => a.k !== P.top).slice(0, 3).map(a => n(a.k));
+  return `<div class="psy-streams psy-mypick"><h3>The day you picked</h3>
+    <p class="psy-lead">At the end you chose between days at work without seeing which career they belonged to. Out of your top six areas, you picked:</p>
+    <blockquote>${esc(DAY[P.top])}<cite>${n(P.top)}</cite></blockquote>
+    <p>${inGroup ? `<b>Your pick and your result agree.</b> ${n(P.top)} is ${r.group.length === 1 ? 'your clearest match' : 'in your top group'}, and it is also the day you chose. That is a good reason to look at it first.`
+      : `<b>Your pick is not your closest match, and that is worth a conversation.</b> Your answers point more to ${list(others)}, but this is the day that appealed to you. ${w.watch.length ? w.watch[0] : 'Try a small project or talk to someone who works in it before you decide.'}`}</p>
+    <p class="psy-fine">Your pick is not part of any score. ${P.w.filter(k => k !== P.top).length === 2 ? `The other two days you liked: ${list(P.w.filter(k => k !== P.top).map(n))}.` : ''}</p></div>`;
+}
+const QUAL = { good: ['Good', 'Your answers were steady and took a sensible amount of time.'], fair: ['Fair', 'Read your result with some care: '], low: ['Low', 'Please do not decide anything from this report alone: '] };
 function report(state, meta) {
   stopTimer(); S = state;
-  const r = scoreAll(state), top = r.areas.slice(0, 5), best = top[0], ab = state.about || {};
+  const r = scoreAll(state), v2 = !!r.v2, top = r.areas.slice(0, 5), best = top[0], ab = state.about || {}, grp = v2 ? r.group : [], rest = top.slice(grp.length), one = grp.length === 1;
+  const gLabel = v2 ? fitLabel(best.fit) : '', sections = aptAll(state), pk_ = v2 && state.pick && state.pick.top ? state.pick : null;
   const sf = r.early ? streamFit(r, ab) : null;
   const first = esc(String(meta.name || '').split(' ')[0]);
   const when = meta.when && meta.when.toDate ? meta.when.toDate() : new Date(meta.when && meta.when.seconds ? meta.when.seconds * 1000 : meta.when || Date.now());
@@ -746,7 +876,9 @@ function report(state, meta) {
   const areaCard = (x, n) => {
     const c = CL[x.k], { why, watch } = whyLines(r, x);
     const courses = c.co.map(o => { const ok = early || !st || st === 'und' || o.st.includes(st); return `<li class="${ok ? '' : 'nofit'}"><div><strong>${esc(o.n)}</strong>${ok ? '' : '<em class="warn">Needs a different stream</em>'}</div><span>${esc(o.why)} ${esc(o.y)}.</span><div class="cc-exams">${o.ex.map(exChip).join('')}</div>${o.g ? `<a class="cc-guide" href="${link(o.g)}">Read our guide</a>` : ''}</li>`; }).join('');
-    return `<article class="psy-area"><div class="psy-area-head"><span class="psy-rank">${n + 1}</span><div><h3>${esc(c.n)}</h3><p>${esc(c.c)}</p></div><span class="psy-tag t${x.fit >= 70 ? 0 : x.fit >= 57 ? 1 : 2}">${fitLabel(x.fit)} · ${x.fit}%</span></div>
+    const head = v2 ? `<div class="psy-area-head psy-norank"><div><h3>${esc(c.n)}</h3><p>${esc(c.c)}</p></div><span class="psy-tag t${tagOf(n < grp.length ? best.fit : x.fit)}">${n < grp.length ? gLabel : fitLabel(x.fit)}</span></div>`
+      : `<div class="psy-area-head"><span class="psy-rank">${n + 1}</span><div><h3>${esc(c.n)}</h3><p>${esc(c.c)}</p></div><span class="psy-tag t${tagOf(x.fit)}">${fitLabel(x.fit)} · ${x.fit}%</span></div>`;
+    return `<article class="psy-area">${head}
       <dl class="psy-parts4"><div><dt>Interests</dt><dd>${bar(x.iFit)}</dd></div><div><dt>Aptitude</dt><dd>${bar(x.aFit)}</dd></div><div><dt>Personality</dt><dd>${bar(x.pFit)}</dd></div><div><dt>Values</dt><dd>${bar(x.vFit)}</dd></div></dl>
       ${why.length ? `<div class="psy-why"><b>Why it fits you</b><ul>${why.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
       ${watch.length ? `<div class="psy-watch"><b>Keep in mind</b><ul>${watch.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
@@ -759,7 +891,7 @@ function report(state, meta) {
   const vals = Object.keys(VALUES).sort((a, b) => (r.Vr[a] || 9) - (r.Vr[b] || 9));
   const bottom = r.areas.slice(-3).reverse();
   const tips = studyTips(r), steps = plan(r, top);
-  const share = encodeURIComponent(`My MyUniMentor psychometric test result: my interest code is ${r.code}. Top matches:\n${top.slice(0, 3).map((x, i) => `${i + 1}. ${CL[x.k].n}`).join('\n')}\nTake yours: ${new URL(link('about'), location.href).href.split('#')[0]}${meta.own ? '?ref=' + meta.uid : ''}`);
+  const share = encodeURIComponent(`My MyUniMentor psychometric test result: my interest code is ${r.code}. ${v2 ? (one ? 'Best match' : 'My top group') : 'Top matches'}:\n${(v2 ? grp : top.slice(0, 3)).map((x, i) => `${v2 ? '•' : i + 1 + '.'} ${CL[x.k].n}`).join('\n')}\nTake yours: ${new URL(link('about'), location.href).href.split('#')[0]}${meta.own ? '?ref=' + meta.uid : ''}`);
   shell(`<div class="psy-report">
   ${meta.demo ? `<div class="psy-sample"><p><b>This is a sample report.</b> It belongs to a made-up student, Riya, in Class 11 (PCB). Yours is built from your own answers.</p><a class="btn btn-cyan btn-small" href="${link('about')}#how-it-works">Take the test</a></div>` : meta.own ? '' : `<p class="psy-viewing">You are viewing ${esc(meta.name)}’s report.</p>`}
   <header class="psy-cover">
@@ -769,10 +901,12 @@ function report(state, meta) {
     <p class="psy-meta">${esc(ab.cls || '')}${st ? ' · ' + esc(STREAM_NAME[st] || '') : ''} · ${date} · Report ${rid}</p>
     <div class="psy-sum">
       <div class="psy-icode"><span>Your interest code</span><b>${r.code}</b><small>${r.code.split('').map(l => TYPES[l].nick).join(' · ')}</small></div>
-      <div class="psy-top3"><span>Your top matches</span><ol>${top.slice(0, 3).map(x => `<li><b>${esc(CL[x.k].n)}</b><em>${fitLabel(x.fit)}</em></li>`).join('')}</ol></div>
-      <div class="psy-str"><span>Your strongest aptitude</span><b>${aptName(APT_ALL.slice().sort((a, b) => r.A[b.k].p - r.A[a.k].p)[0].k)}</b><small>Top trait: ${TRAITS[Object.keys(TRAITS).sort((a, b) => r.P[b] - r.P[a])[0]].n}</small></div>
+      ${v2 ? `<div class="psy-top3"><span>${one ? 'Your clearest match' : 'Your top group'}</span><ul>${grp.map(x => `<li><b>${esc(CL[x.k].n)}</b></li>`).join('')}</ul><small>${one ? `${gLabel}. It came out clearly ahead of the rest.` : `${gLabel}. Too close to rank, so all ${grp.length} deserve a look.`}</small></div>`
+      : `<div class="psy-top3"><span>Your top matches</span><ol>${top.slice(0, 3).map(x => `<li><b>${esc(CL[x.k].n)}</b><em>${fitLabel(x.fit)}</em></li>`).join('')}</ol></div>`}
+      <div class="psy-str"><span>${v2 ? 'Strongest today' : 'Your strongest aptitude'}</span><b>${v2 ? topApt(r) : aptName(APT_ALL.slice().sort((a, b) => r.A[b.k].p - r.A[a.k].p)[0].k)}</b><small>Top trait: ${TRAITS[Object.keys(TRAITS).sort((a, b) => r.P[b] - r.P[a])[0]].n}</small></div>
     </div>
     ${sf ? `<div class="psy-pick"><span>Best stream for you in Class 11</span><b>${esc(STREAM_NAME[sf.pick])}</b><small>${sf.pick === 'pcmb' ? 'Your top matches need both Maths and Biology. PCMB keeps both open, but it is the heaviest load.' : (sf.list[0].areas.length ? `Best route to ${sf.list[0].areas.slice(0, 3).map(k => esc(CL[k].n)).join(', ')}.` : 'Your top paths are open from any stream, so pick the subjects you enjoy most.') + (sf.close ? ` A close second: ${esc(STREAM_NAME[sf.close])}.` : '')}</small></div>` : ''}
+    ${v2 ? `<p class="psy-qual q-${r.q.level}"><b>How dependable is this result? ${QUAL[r.q.level][0]}.</b> ${QUAL[r.q.level][1]}${r.q.signs.length ? list(r.q.signs) + '. A counsellor can go through it with you.' : ''}</p>` : ''}
     ${r.rushed ? '<p class="cc-note">Many of your answers were the same. If you rushed, your result may be less accurate. A counsellor can go through it with you.</p>' : ''}
     ${r.flat ? '<p class="cc-note">Your interests are spread quite evenly, so you are open to many paths. Your aptitude and values matter more in narrowing them down. A counsellor can help.</p>' : ''}
     <div class="hero-actions psy-actions"><button type="button" class="btn btn-cyan psy-pdf">Download as PDF</button>${meta.demo ? '' : `<a class="btn btn-outline" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Share on WhatsApp</a>`}<a class="btn btn-outline" href="${link('contact')}">Talk it through: free session</a></div>
@@ -780,7 +914,9 @@ function report(state, meta) {
 
   <section class="psy-sec"><h2><span>1</span>Your best-fit career paths</h2>
     <p class="psy-lead">We matched your answers against 24 career areas. Each match weighs your interests (50%), aptitude (25%), personality (15%) and values (10%), plus the subjects you enjoy${early ? '' : ' and whether your stream allows it'}.</p>
-    <div class="psy-areas">${top.map(areaCard).join('')}</div>
+    ${v2 ? `<h3 class="psy-gh">${one ? 'Your clearest match' : `Your top group (${grp.length})`}</h3><p class="psy-lead">${one ? 'This one came out clearly ahead of the others.' : 'These came out so close together that a test cannot honestly rank them. The order does not matter. Use the reasons on each card to decide which to explore first.'}</p>
+    <div class="psy-areas">${grp.map(areaCard).join('')}</div>${rest.length ? `<h3 class="psy-gh">Also worth a look</h3><p class="psy-lead">A step behind, but still among your five best.</p><div class="psy-areas">${rest.map((x, i) => areaCard(x, i + grp.length)).join('')}</div>` : ''}
+    ${pk_ ? pickBlock(r, pk_) : ''}` : `<div class="psy-areas">${top.map(areaCard).join('')}</div>`}
     ${sf ? `<div class="psy-streams"><h3>Which stream suits you in Class 11</h3>
       <p class="psy-lead">Each stream is scored mostly (65%) on how well it leads to your best-fit career paths, and partly (35%) on how ready you look for it today: the aptitude it leans on and the subjects you enjoy. Paths open from any stream count a little for every stream.${ab.stream && ab.stream !== 'und' ? (ab.stream === sf.pick || (sf.pick === 'pcmb' && ['pcm', 'pcb'].includes(ab.stream)) ? ` You are thinking of <b>${esc(STREAM_NAME[ab.stream])}</b>, which fits your result.` : ` You are thinking of <b>${esc(STREAM_NAME[ab.stream])}</b>. Your result points to <b>${esc(STREAM_NAME[sf.pick])}</b>, so it is worth talking this through with a counsellor before you decide.`) : ''}</p>
       <div class="psy-strlist">${sf.list.map((x, i) => `<div class="psy-strrow${x.st === sf.pick || (sf.pick === 'pcmb' && ['pcm', 'pcb'].includes(x.st) && i < 2) ? ' on' : ''}"><b>${esc(STREAM_NAME[x.st])}</b>${bar(x.p)}<span>${x.p}%</span><small>${x.areas.length ? 'Best route to: ' + x.areas.map(k => esc(CL[k].n)).join(', ') : 'Not the usual route to your top 6 paths'}${x.liked.length ? ' · You enjoy ' + x.liked.map(esc).join(', ') : ''}</small></div>`).join('')}</div>
@@ -794,9 +930,9 @@ function report(state, meta) {
     <div class="psy-cols">${r.code.split('').map(l => `<div class="psy-mini"><h3>${TYPES[l].n}: ${TYPES[l].nick}</h3><p>You enjoy ${TYPES[l].like}. ${TYPES[l].work}</p></div>`).join('')}</div></section>
 
   <section class="psy-sec psy-brk"><h2><span>3</span>Your aptitudes</h2>
-    <p class="psy-lead">How you did on six short timed sections. Aptitudes grow with practice, so treat these as where you stand today, not a limit.</p>
-    <div class="psy-bars">${APT_ALL.map(s => `<div class="psy-brow"><b>${s.n} <small>${s.what}</small></b>${bar(r.A[s.k].p, 'b-' + band(r.A[s.k].p).toLowerCase())}<span>${band(r.A[s.k].p)}</span></div>`).join('')}</div>
-    <p class="psy-small">${APT.map(s => `${s.n}: ${r.A[s.k].c} of ${r.A[s.k].n} right`).join(' · ')} · Speed: ${r.A.spd.c} right, ${r.A.spd.w} wrong in a minute.</p></section>
+    <p class="psy-lead">How you did on six short timed sections${v2 ? `, at the level for ${state.form.lvl === 1 ? 'Class 9–10' : 'Class 11 and above'}` : ''}. ${v2 ? 'We show bands, not marks, because a few questions either way can be luck. ' : ''}Aptitudes grow with practice, so treat these as where you stand today, not a limit.</p>
+    <div class="psy-bars">${sections.map(s => `<div class="psy-brow"><b>${s.n} <small>${s.what}</small></b>${v2 ? bandMeter(r.A[s.k].p) : bar(r.A[s.k].p, 'b-' + band(r.A[s.k].p).toLowerCase())}<span>${band(r.A[s.k].p)}</span></div>`).join('')}</div>
+    ${v2 ? '<p class="psy-small"><b>Strong:</b> most questions right, including harder ones. <b>Good:</b> about half or more. <b>Building:</b> fewer than half, so practice will help most here.</p></section>' : `<p class="psy-small">${APT.map(s => `${s.n}: ${r.A[s.k].c} of ${r.A[s.k].n} right`).join(' · ')} · Speed: ${r.A.spd.c} right, ${r.A.spd.w} wrong in a minute.</p></section>`}
 
   <section class="psy-sec psy-brk"><h2><span>4</span>Your personality</h2>
     <p class="psy-lead">Based on the Big Five, the most researched model of personality. No score is good or bad: each has strengths, and each fits some work better.</p>
@@ -813,7 +949,7 @@ function report(state, meta) {
 
   <section class="psy-sec psy-brk"><h2><span>7</span>Paths to think twice about</h2>
     <p class="psy-lead">These came lowest for you. Not impossible, just less likely to suit you right now.</p>
-    <ul class="psy-low">${bottom.map(x => `<li><b>${esc(CL[x.k].n)}</b><span>${fitLabel(x.fit) === 'Worth exploring' ? 'Low match' : fitLabel(x.fit)} · ${x.fit}%. Leans ${list(AREA[x.k].code.split('').map(l => TYPES[l].n))}.</span></li>`).join('')}</ul></section>
+    <ul class="psy-low">${bottom.map(x => `<li><b>${esc(CL[x.k].n)}</b><span>${fitLabel(x.fit) === 'Worth exploring' ? 'Low match' : fitLabel(x.fit)}${v2 ? '' : ` · ${x.fit}%`}. Leans ${list(AREA[x.k].code.split('').map(l => TYPES[l].n))}.</span></li>`).join('')}</ul></section>
 
   <section class="psy-sec"><h2><span>8</span>How to study, for you</h2>
     <ul class="psy-tiplist">${tips.map(([h, b]) => `<li><b>${h}</b> ${b}</li>`).join('')}</ul></section>
@@ -823,10 +959,15 @@ function report(state, meta) {
     <div class="cc-cta"><p><strong>This report is a starting point, not a final answer.</strong> Book a free session and a MyUniMentor counsellor will go through it with you, alongside your marks and plans.</p><a class="btn btn-cyan" href="${link('contact')}">Book a free session</a></div></section>
 
   <section class="psy-sec psy-method"><h2><span>10</span>How this report works</h2>
-    <p><b>Interests:</b> 36 activities across Holland’s six types. Each career area’s interest profile comes from the U.S. Department of Labor’s O*NET interest codes for related occupations (for example, ${esc(AREA[best.k].occ.slice(0, 2).map(o => o[0] + ' (' + o[1] + ')').join(' and '))} for your top match).</p>
+    ${v2 ? `<p><b>Your own paper:</b> your questions were drawn from a larger bank to a fixed plan, with the same mix of topics and of easier and harder questions for everyone at your level. Another student gets a different set, and so will you if you take the test again.</p>
+    <p><b>Interests:</b> 36 activities rated one by one and 12 either-or choices, across Holland’s six types. Each career area’s interest profile comes from the U.S. Department of Labor’s O*NET interest codes for related occupations (for example, ${esc(AREA[best.k].occ.slice(0, 2).map(o => o[0] + ' (' + o[1] + ')').join(' and '))} for ${one ? 'your top match' : 'one area in your top group'}).</p>
+    <p><b>Personality:</b> 25 statements based on the International Personality Item Pool (the Mini-IPIP and the IPIP Big Five), reworded by MyUniMentor for school students.</p>
+    <p><b>Aptitude, situations and values:</b> written by MyUniMentor. Values follow O*NET’s six work values. The difficulty of each question is set by our own judgement for now, and will be adjusted once enough students have taken the test.</p>
+    <p><b>Top group:</b> areas within 4 points of your best one, out of 100, are shown together. <b>How dependable:</b> we look for very fast answers, long runs of the same answer and answers that do not agree with each other.</p>
+    <p><b>What it is not:</b> this is a guidance tool, not a medical or clinical test, and it does not use fingerprints or “learning styles”, which are not backed by evidence. We compare you with your own profile; comparisons with other students will be added once enough students have taken the test.</p>` : `<p><b>Interests:</b> 36 activities across Holland’s six types. Each career area’s interest profile comes from the U.S. Department of Labor’s O*NET interest codes for related occupations (for example, ${esc(AREA[best.k].occ.slice(0, 2).map(o => o[0] + ' (' + o[1] + ')').join(' and '))} for your top match).</p>
     <p><b>Personality:</b> 25 statements from the International Personality Item Pool (the Mini-IPIP and the IPIP Big Five), free public-domain scales used in research worldwide.</p>
     <p><b>Aptitude, situations and values:</b> written by MyUniMentor. Values follow O*NET’s six work values.</p>
-    <p><b>What it is not:</b> this is a guidance tool, not a medical or clinical test, and it does not use fingerprints or “learning styles”, which are not backed by evidence. Each section is short, so read scores as rough bands. We compare you with your own profile; comparisons with other students will be added once enough students have taken the test.</p>
+    <p><b>What it is not:</b> this is a guidance tool, not a medical or clinical test, and it does not use fingerprints or “learning styles”, which are not backed by evidence. Each section is short, so read scores as rough bands. We compare you with your own profile; comparisons with other students will be added once enough students have taken the test.</p>`}
     <p class="psy-small">This report uses information from O*NET OnLine by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. MyUniMentor has modified some of this information. USDOL/ETA has not approved, endorsed or tested these modifications. O*NET® is a trademark of USDOL/ETA.</p>
     <p class="psy-print-foot">myunimentor.in · +91 74175 57070 · info@myunimentor.in · Report ${rid}</p></section>
   </div>`);
@@ -842,9 +983,11 @@ function report(state, meta) {
 
 /* ---------- demo (#demo): a full report from sample answers, for previews only ---------- */
 function demoState() {
-  const s = { v: 1, int: INT.map(([t], i) => ({ I: 5, A: 4, S: 4, R: 2, E: 3, C: 2 }[t] - (i % 3 === 0 ? 1 : 0))), per: PER.map(([t, , rv], i) => { const hi = { E: 3, A: 4, C: 3, S: 3, O: 5 }[t]; return rv ? 6 - hi : hi; }),
-    apt: { num: [2, 2, 1, 1, 2, 0], ver: [1, 1, 2, 3, 0, 1], log: [1, 2, 3, 0, 3, 0], spa: SPA_SHAPES.map((x, i) => i < 3 ? x.a : (x.a + 1) % 4), mec: [0, 0, 1, 1, 0] }, spd: { c: 19, w: 2, n: 21 },
-    sjt: [0, 0, 1, 0, 2, 0], val: ['ach', 'rel', 'ind', 'rec', 'wc', 'sup'], about: { cls: 'Class 11', stream: 'pcb', marks: '75–89%', years: '5', where: 'india', subjects: ['Biology', 'Psychology', 'English'] } };
+  const f = drawForm(20261223, 2), like = { I: 5, S: 4, A: 3, E: 2, R: 3, C: 2 }, trait = { E: 3, A: 5, C: 3, S: 3, O: 5 }, right = { num: 4, ver: 7, log: 5, spa: 4, mec: 3 };
+  const s = { v: 2, form: f, int: f.int.map((id, i) => { if (id.includes('|')) { const [a, b] = id.split('|'); return like[a[0]] >= like[b[0]] ? 1 : 2; } return Math.max(1, like[id[0]] - (i % 4 === 0 ? 1 : 0)); }), per: f.per.map((id, i) => { const v = Math.max(1, trait[id[0]] - (i % 5 === 0 ? 1 : 0)); return id.endsWith('r') ? 6 - v : v; }),
+    apt: {}, mk: {}, t: { int: f.int.map(() => 42), per: f.per.map(() => 38) }, spd: { c: 19, w: 2, n: 21 }, sjt: [0, 0, 1, 0, 2, 0], val: ['ach', 'rel', 'ind', 'rec', 'wc', 'sup'], about: { cls: 'Class 11', stream: 'pcb', marks: '75–89%', years: '5', where: 'india', subjects: ['Biology', 'Psychology', 'English'] } };
+  Object.keys(right).forEach(k => { s.mk[k] = f.apt[k].map((x, i) => i < right[k] ? 1 : 0); });
+  const six = scoreAll(s).areas.slice(0, 6).map(a => a.k); s.pick = { six, ord: six, w: [six[1], six[2], six[4]], top: six[1] };
   return s;
 }
 

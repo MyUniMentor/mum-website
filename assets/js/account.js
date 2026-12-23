@@ -310,9 +310,9 @@ function psyBox(r, p, mine) {
   const first = esc(String(p.name || '').split(' ')[0]);
   const body = r && r.done ? `<p class="acct-muted">${mine ? 'Your' : first + '’s'} report is ready. Interest code <b>${esc(r.code || '')}</b>.</p>${(r.topN || []).length ? `<ol class="acct-top">${r.topN.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
       <a class="btn btn-cyan btn-small" href="${link('test')}${mine ? '' : '?u=' + esc(p.uid)}">${mine ? 'View my report' : 'View ' + first + '’s report'}</a>`
-    : mine ? `<p class="acct-muted">${r && r.state ? 'You have started the test. Pick up where you left off.' : 'About 25 minutes: interests, aptitude, personality and values, with a detailed report and your best-fit careers.'}</p>
+    : mine ? `<p class="acct-muted">${r && r.state ? 'You have started the test. Pick up where you left off.' : 'About 30–35 minutes, with your own set of questions: interests, aptitude, personality and values, with a detailed report and your best-fit careers.'}</p>
       <div class="acct-btns"><a class="btn btn-cyan btn-small" href="${link('test')}">${r && r.state ? 'Continue the test' : 'Take the test'}</a><a class="btn btn-outline btn-small" href="${link('psy')}">What’s in it</a></div>`
-    : `<p class="acct-muted">Not taken yet. It takes about 25 minutes and gives a detailed career report.</p><a class="btn btn-outline btn-small" href="${link('psy')}">About the test</a>`;
+    : `<p class="acct-muted">Not taken yet. It takes about 30–35 minutes and gives a detailed career report.</p><a class="btn btn-outline btn-small" href="${link('psy')}">About the test</a>`;
   return `<section class="acct-box acct-psy"><div class="acct-box-head">${ic('chart', 'ic-head')}<h3>Psychometric test</h3></div>${body}</section>`;
 }
 function savedBox(p) {

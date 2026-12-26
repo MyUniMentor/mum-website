@@ -1545,16 +1545,16 @@ Step-by-step guides to the entrance exams on this calendar. All guides
 
 - Entrance exams 
 
+## VITEEE 2027: dates, exam pattern, eligibility and what PCB students can take 
+VITEEE 2027 is planned for 27 April to 2 May, with applications open to 31 March. Pattern, time per section, marks rules and B.Tech options for PCB. 6 min read 
+- Entrance exams 
+
 ## Symbiosis SET and SITEEE 2027: dates, test pattern and who can apply 
 SET and SITEEE 2027 are on 2 and 9 May 2027. Deadline, section-wise pattern, eligibility, the two-test rule and exam-day rules from the official site. 6 min read 
 - Entrance exams 
 
 ## UCEED 2027: how your marks become a rank and an IIT B.Des seat 
 How UCEED 2027 shortlists on Part A, marks Part B, builds the rank list and allots 245 B.Des seats at seven institutes, from IIT Bombay's 2027 brochure. 6 min read 
-- Entrance exams 
-
-## NID DAT Prelims 2027 on 20 December: what to know and what comes next 
-NID DAT Prelims 2027 is on 20 December 2026 in 17 cities. Admit card, test format, Mains shortlisting, seats and the result date from the NID handbook. 6 min read 
 
 ## Exam questions students ask 
 Still unsure? Call or WhatsApp +91 74175 57070 . 
@@ -8105,6 +8105,173 @@ IPMAT Indore 2027 is on 24 April 2027. The three-section test, marking, the 65:3
 
 ## Engineering branches explained for Class 12 students 
 CSE, AI and Data Science, ECE, Electrical, Mechanical, Civil and more: what each engineering branch studies, who it suits and how to choose. 8 min read 
+
+## Want a plan made for you? 
+Talk to a MyUniMentor counsellor. 1-on-1 counselling is free for students. 
+Book a free session Call +91 74175 57070
+
+
+---
+# Page: https://myunimentor.in/viteee-2027-guide
+
+Home / Blog 
+
+## VITEEE 2027: dates, exam pattern, eligibility and what PCB students can take 
+
+VITEEE is the entrance exam for B.Tech at the four VIT campuses: Vellore, Chennai, AP and Bhopal. Applications for 2027 are open until 31 March, which falls in the middle of board exams. This guide covers the dates, the pattern, the marks you need in Class 12 and the rules students often miss. The facts come from VIT's official VITEEE pages, checked on 26 December 2026. 
+
+By Om Garg , Founder, MyUniMentor · Updated 26 Dec 2026 · 6 min read 
+
+## VITEEE 2027 dates 
+
+These are from the official VITEEE website . VIT marks everything after the application deadline as tentative. 
+
+Step Date 
+
+Applications open 20 October 2026 
+
+Mock test available March 2027 
+
+Last date to apply 31 March 2027 
+
+Admit card 25 to 30 April 2027 (tentative) 
+
+Exam 27 April to 2 May 2027 (tentative) 
+
+Result Second week of May 2027 (tentative) 
+
+Online counselling starts Second week of May 2027 (tentative) 
+
+The exam runs over several days, but you sit it once. VIT says a candidate can appear only once for VITEEE 2027, and that breaking this rule leads to cancellation of the application and admission. Session timings have not been announced yet. We track the dates on our entrance exam calendar . 
+
+## Exam pattern: 100 questions in two hours 
+
+VITEEE is a computer-based test in English only. All questions are multiple choice. 
+
+Section Questions Time 
+
+Mathematics or Biology 40 50 minutes 
+
+Physics 25 30 minutes 
+
+Chemistry 25 30 minutes 
+
+English and Aptitude 5 + 5 10 minutes 
+
+You get four marks for a correct answer and lose one for a wrong answer. Questions left blank, or only marked for review, score zero. 
+
+Two things follow from this pattern: 
+
+- Maths or Biology is 40% of the paper. No other section comes close, so a weak score here is hard to recover elsewhere. 
+
+- Pace matters. You have about 75 seconds per Maths or Biology question, 72 seconds per Physics or Chemistry question and one minute each for English and Aptitude. Practise with a timer for each section, not only for the full paper. 
+
+The official site has a separate syllabus PDF for each subject. Compare these with your Class 12 syllabus before you buy any extra material. 
+
+## Who can apply 
+
+VIT checks the year you passed Class 12, your subjects and your marks in three subjects. There is no age limit. 
+
+- Year: you passed Class 12 in 2025 or 2026, or are appearing in 2027. Anyone who passed in 2024 or earlier is not eligible. 
+
+- PCM students: at least 60% in Physics, Chemistry and Mathematics together, and at least 50% in Mathematics. 
+
+- PCB students: at least 60% in Physics, Chemistry and Biology together, and at least 50% in Biology. 
+
+- Relaxation: SC and ST candidates, and candidates from Jammu and Kashmir, Ladakh and the northeastern states, need 50% in the three subjects together. 
+
+- English must be one of your Class 12 subjects. 
+
+The 60% is for your three science subjects, not your overall percentage. VIT's own FAQ gives the example of a student with 62% overall but 53.35% in PCM, who is not eligible. VIT verifies eligibility only after you have paid the tuition fee, so work out your expected PCM or PCB percentage honestly before you apply. 
+
+## What PCB students can study through VITEEE 
+
+Most B.Tech programmes in India need Mathematics, so this is one of the more useful parts of VITEEE for Biology students. If you take the Biology paper, the official eligibility document limits you to these six programmes: 
+
+B.Tech programme Campus 
+
+Biotechnology Vellore, Chennai, AP 
+
+CSE (Bioinformatics) Vellore 
+
+Health Sciences and Technology Vellore 
+
+Bioengineering Bhopal 
+
+CSE (Health Informatics) Bhopal 
+
+CSE (Education Technology) Bhopal 
+
+Students who take the Mathematics paper and meet the marks rule are eligible for all B.Tech programmes. If you study PCMB, the paper you pick therefore decides how many branches are open to you. Choose Biology only if you are sure about one of the six. For options outside engineering, see our guide to careers after PCB beyond MBBS . 
+
+## How admission works after the exam 
+
+Seats are given on your VITEEE rank, your eligibility and what is still available when your turn comes. During online counselling you choose the campus, programme and fee category. Three rules to know before that day: 
+
+- JEE Main and SAT scores are not considered for B.Tech admission, however good they are. 
+
+- There is no management quota. VIT says so on its website, so treat anyone who offers you a "direct seat" as a warning sign. 
+
+- There is no upgrade later. Once admitted, you cannot slide to another branch, campus or category. 
+
+The third rule is the one to prepare for. Make a written order of campus and branch combinations before results come out, and check the fee for each category on VIT's site with your parents. Our engineering branches guide explains what each branch studies. 
+MyUniMentor tip 
+Put the whole spring on one sheet. JEE Main Session 2 is scheduled for 2 to 7 April, CBSE Class 12 exams end on 9 April and COMEDK UGET is on 8 May. NEET is usually held on the first Sunday of May, which would be 2 May, the last VITEEE day, though NTA has not announced the 2027 date. If you plan to write NEET as well, watch both official sites before you settle your schedule. 
+
+## Filling the form without mistakes 
+
+- Your address decides your test city. VIT allots the city from the correspondence address in your application. If you live in a hostel or are staying with relatives for coaching, think about which address you enter. 
+
+- The photo is taken live. It must be captured with your device camera against a plain white or off-white background. 
+
+- Sign the way you will sign on exam day. Use a black or dark blue pen on plain white paper. VIT warns that a signature that does not match at the exam may lead to disqualification. 
+
+- Keep your documents ready. You need a scanned Class 10 mark sheet and an accepted ID or address proof, such as Aadhaar, a passport or a school ID. 
+
+## What to do now 
+
+Do not leave the form for March. CBSE Class 12 exams start on 16 February, so January is the better time to fill it. Our Class 12 boards guide has the full schedule. Take the official mock test when it opens in March, then use the gap after your last board paper for timed practice. 
+
+VITEEE should be one exam in a plan, not the whole plan. Pair it with JEE Main or a state exam, and one university that admits on Class 12 marks. If you want help building that list, book a free counselling session . 
+
+The exam dates are tentative and rules can change. Always confirm on viteee.vit.ac.in before you act. 
+
+Free 1-on-1 counselling 
+Talk your options through with a MyUniMentor counsellor. Book a free session 
+For Class 11–12 students. 
+Entrance exam dates 2027 
+JEE, NEET, CUET, CLAT and more, with countdowns, in one calendar. See the exam calendar 
+Keep reading 
+- Engineering branches explained for Class 12 students 
+- JEE Main 2027 Session 1: dates, pattern and a checklist 
+- Symbiosis SET and SITEEE 2027: dates, test pattern and who can apply 
+- All course guides 
+- Entrance exam calendar 2027 
+
+## Questions students ask 
+Still unsure? Call or WhatsApp +91 74175 57070 . 
+What is the last date to apply for VITEEE 2027? 
+Applications for VITEEE 2027 are open until 31 March 2027 on the official VITEEE website. The exam is planned for 27 April to 2 May 2027, which VIT has marked as tentative. 
+Can PCB students apply for VITEEE 2027? 
+Yes. PCB students take the Biology paper and can join six B.Tech programmes: Biotechnology, CSE (Bioinformatics), Health Sciences and Technology, Bioengineering, CSE (Health Informatics) and CSE (Education Technology). They need 60% in Physics, Chemistry and Biology together and at least 50% in Biology. 
+Is there negative marking in VITEEE 2027? 
+Yes. A correct answer earns four marks and a wrong answer costs one mark. Unanswered questions and questions only marked for review score zero. 
+Does VIT accept JEE Main scores for B.Tech? 
+No. VIT states that JEE Main and SAT scores are not considered for its B.Tech admissions. Seats are given on VITEEE rank, eligibility and availability, and there is no management quota. 
+
+## Read next 
+- Courses 
+
+## Engineering branches explained for Class 12 students 
+CSE, AI and Data Science, ECE, Electrical, Mechanical, Civil and more: what each engineering branch studies, who it suits and how to choose. 8 min read 
+- Entrance exams 
+
+## JEE Main 2027 Session 1: dates, pattern and a checklist 
+JEE Main 2027 Session 1 dates, the application deadline, correction window, exam pattern and a simple checklist for Class 12 students, from the NTA bulletin. 6 min read 
+- Entrance exams 
+
+## Symbiosis SET and SITEEE 2027: dates, test pattern and who can apply 
+SET and SITEEE 2027 are on 2 and 9 May 2027. Deadline, section-wise pattern, eligibility, the two-test rule and exam-day rules from the official site. 6 min read 
 
 ## Want a plan made for you? 
 Talk to a MyUniMentor counsellor. 1-on-1 counselling is free for students. 

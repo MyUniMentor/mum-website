@@ -44,8 +44,8 @@
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
  "blog": {
-  "date": "2026-12-23",
-  "hash": "c9fe146d557d476c8b3e7e99949947d1"
+  "date": "2026-12-26",
+  "hash": "8ffaa6aa86d425e6723a782e38403bd7"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -144,8 +144,8 @@
   "hash": "567457654cf8b2540e19e316a414cb0d"
  },
  "exam-calendar": {
-  "date": "2026-12-23",
-  "hash": "2dcb7543ac133e51d8e670eb3535152c"
+  "date": "2026-12-26",
+  "hash": "eb8ab518a4a680e8365ea5372fefbcae"
  },
  "geeta-university": {
   "date": "2026-11-25",
@@ -322,5 +322,9 @@
  "uttaranchal-university": {
   "date": "2026-11-25",
   "hash": "5c2a4b512acbdd9fb8da85acd1bfe25d"
+ },
+ "viteee-2027-guide": {
+  "date": "2026-12-26",
+  "hash": "5ddf826b2a5d4e8b31e57c6a38e77ae3"
  }
 }

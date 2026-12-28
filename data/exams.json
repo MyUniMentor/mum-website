@@ -157,7 +157,7 @@
   "date": "2027-05-02",
   "label": "Early May 2027",
   "status": "expected",
-  "note": "Not announced yet. NEET is usually held on the first Sunday of May.",
+  "note": "Exact dates not notified yet. NTA's website lists applications in February–March 2027 and the exam on the first Sunday of May 2027.",
   "site": "https://neet.nta.nic.in",
   "id": "neet-ug",
   "auto": [
@@ -174,9 +174,9 @@
    "hum"
   ],
   "date": "2027-05-15",
-  "label": "May 2027",
+  "label": "May–June 2027",
   "status": "expected",
-  "note": "Not announced yet. Registration is usually open in January–February.",
+  "note": "Exact dates not announced yet. NTA's website lists applications in February–March 2027 and the exam window in May–June 2027.",
   "site": "https://cuet.nta.nic.in",
   "id": "cuet-ug",
   "auto": [

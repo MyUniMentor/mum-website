@@ -1766,7 +1766,7 @@ def build_404():
 EXAMS = D('exams.json')
 CITIES = D('cities.json')
 TESTIMONIALS = D('testimonials.json')
-CHECKED = '23 December 2026'
+CHECKED = '28 December 2026'
 
 def build_exam_calendar():
     from datetime import date
@@ -1783,8 +1783,8 @@ def build_exam_calendar():
         ("When is JEE Main 2027?", "JEE Main 2027 Session 1 is scheduled for 20–24 and 28 January 2027. Applications closed on 22 November 2026 (with late fee until 26 November); the correction window is 27–29 November 2026 and admit cards are due on 13 January 2027. Session 2 is scheduled for 2–7 April 2027. Read our <a href=\"jee-main-2027-session-1-guide.html\">JEE Main Session 1 guide</a>."),
         ("When is JEE Advanced 2027?", "JEE Advanced 2027 will be held on 23 May 2027, organised by IIT Delhi. Only the top JEE Main candidates are eligible to appear."),
         ("When are VITEEE and COMEDK UGET 2027?", "VITEEE 2027, for B.Tech at the VIT campuses, is scheduled from 27 April to 2 May 2027 (marked tentative by VIT), and applications are open until 31 March 2027. COMEDK UGET 2027, for engineering seats at member private colleges in Karnataka, will be held on Saturday 8 May 2027; its application dates are awaited."),
-        ("When is NEET UG 2027?", "NTA has not announced the NEET UG 2027 date yet. NEET is usually held on the first Sunday of May."),
-        ("When is CUET UG 2027?", "CUET UG 2027 has not been announced yet. It is expected in May 2027, and registration is usually open in January–February. Read our <a href=\"cuet-guide-class-12.html\">CUET guide</a>."),
+        ("When is NEET UG 2027?", "NTA has not issued the NEET UG 2027 notification yet. Its website lists the exam on the first Sunday of May 2027 (2 May) and the application window in February–March 2027, so treat these as expected until the official notice is out."),
+        ("When is CUET UG 2027?", "NTA has not announced exact CUET UG 2027 dates yet. Its website lists the exam window as May–June 2027 and the application window as February–March 2027. Read our <a href=\"cuet-guide-class-12.html\">CUET guide</a>."),
         ("When is CLAT 2027?", "CLAT 2027 was scheduled for 6 December 2026, from 2 pm to 4 pm. Applications closed on 31 October 2026. Dates for CLAT 2028 are awaited. See our <a href=\"law-after-12th.html\">law after 12th guide</a>."),
         ("When is AILET 2027?", "AILET 2027, the entrance test for the BA LLB (Hons.) programme at National Law University Delhi, was scheduled for 13 December 2026, from 2 pm to 4 pm. Applications closed on 10 November 2026. Dates for AILET 2028 are awaited. Read our <a href=\"ailet-2027-exam-pattern-final-week.html\">AILET 2027 guide</a>."),
         ("When are the design entrance exams (NID DAT, NIFT, UCEED) for 2027?", "NID DAT 2027 Prelims was held on 20 December 2026; its result is due on 16 March 2027 and the Mains dates are awaited. NIFT 2027 is on 10 January 2027 (tentative; applications closed, exam city intimation out since 21 December 2026, admit cards due on 4 January 2027) and UCEED 2027 is on 17 January 2027 (registration closed on 10 November 2026; admit cards from 1 January 2027). See our <a href=\"bdes-after-12th.html\">B.Des guide</a>."),

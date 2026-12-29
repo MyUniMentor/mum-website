@@ -302,5 +302,22 @@
   "site": "https://www.comedk.org",
   "id": "comedk-uget",
   "auto": []
+ },
+ {
+  "exam": "BITSAT 2027",
+  "for": "B.E., B.Pharm. and M.Sc. at BITS Pilani (Pilani, Goa and Hyderabad campuses)",
+  "streams": [
+   "pcm",
+   "pcb"
+  ],
+  "date": "2027-04-20",
+  "label": "20–22 Apr & 27–29 May 2027",
+  "status": "tentative",
+  "note": "Marked tentative by BITS Pilani. Session 1: 20–22 Apr 2027. Session 2: 27–29 May 2027. Applications opened on 28 Dec 2026 and close on 23 Mar 2027 for Session 1 or both sessions; a separate Session 2 window runs from 21 Apr to 3 May 2027. PCB students can apply only for selected programmes.",
+  "site": "https://admissions.bits-pilani.ac.in/FD/FD.html",
+  "id": "bitsat",
+  "auto": [],
+  "deadline": "2027-03-23",
+  "deadline_label": "Apply by 23 Mar 2027 (Session 1 or both)"
  }
 ]

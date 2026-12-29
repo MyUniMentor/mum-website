@@ -1429,6 +1429,107 @@ POSTS = [
   ("Does VIT accept JEE Main scores for B.Tech?", "No. VIT states that JEE Main and SAT scores are not considered for its B.Tech admissions. Seats are given on VITEEE rank, eligibility and availability, and there is no management quota.")],
  "related": ["engineering-branches-explained", "jee-main-2027-session-1-guide", "symbiosis-set-siteee-2027-guide"]
 },
+{
+ "slug": "bitsat-2027-guide",
+ "date": "2026-12-29",
+ "tag": "Entrance exams",
+ "title": "BITSAT 2027: Dates, Sessions, Pattern | MyUniMentor",
+ "h1": "BITSAT 2027: dates, two sessions, test pattern and who can apply",
+ "desc": "BITSAT 2027 applications are open until 23 March. Session 1 is on 20–22 April and Session 2 on 27–29 May. Pattern, marks rules and how to use both sessions.",
+ "read": 6,
+ "lede": "BITSAT is the entrance test for BITS Pilani and its Goa and Hyderabad campuses. Applications for 2027 opened on 28 December 2026. You can take the test twice, and the first deadline falls during board exams. This guide covers the dates, the pattern, the Class 12 marks you need and how to decide between one session and two. The facts come from BITS Pilani's official admissions pages, checked on 29 December 2026.",
+ "body": """
+<h2>BITSAT 2027 dates</h2>
+<p>These are from the <a href="https://admissions.bits-pilani.ac.in/FD/FD.html" target="_blank" rel="noopener">official BITS Pilani admissions page</a>. BITS marks all of them as tentative.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Session 1</th><th>Session 2</th></tr></thead>
+<tbody>
+<tr><td><strong>Apply</strong></td><td>28 December 2026 to 23 March 2027</td><td>With Session 1, or 21 April to 3 May 2027</td></tr>
+<tr><td><strong>Edit the form</strong></td><td>29 to 30 March</td><td>7 May</td></tr>
+<tr><td><strong>Test city allotted</strong></td><td>8 April</td><td>14 May</td></tr>
+<tr><td><strong>Book your date and slot</strong></td><td>8 to 9 April</td><td>14 to 15 May</td></tr>
+<tr><td><strong>Hall ticket</strong></td><td>From 17 April</td><td>From 24 May</td></tr>
+<tr><td><strong>Test</strong></td><td>20 to 22 April 2027</td><td>27 to 29 May 2027</td></tr>
+</tbody></table></div>
+<p>The slot booking window is only two days long. BITS says that if you do not book in that window, the system gives you a slot on its own. Put both windows in your phone calendar now. We track the main dates on our <a href="exam-calendar.html">entrance exam calendar</a>.</p>
+
+<h2>One session or both?</h2>
+<p>By 23 March you choose Session 1 only or both sessions. Under the BITSAT 2026 rules, a student can appear at most twice, and the higher of the two scores counts for admission. A weaker second attempt therefore did not pull anyone down.</p>
+<p>If you apply for Session 1 only and change your mind, the Session 2 window is open from 21 April to 3 May. Some ways to think about it:</p>
+<ul>
+<li><strong>Take both</strong> if BITS is one of your top choices. Session 1 comes soon after boards and JEE Main Session 2, so you may not be at your best.</li>
+<li><strong>Take Session 1 only</strong> if BITS is a backup and you would rather keep May for JEE Advanced or CUET.</li>
+<li><strong>Take Session 2 only</strong> if you need April for board papers or revision. You then have a single attempt.</li>
+</ul>
+
+<h2>Test pattern: 130 questions in three hours</h2>
+<p>The table below is from the <a href="https://admissions.bits-pilani.ac.in/FD/downloads/BITSAT-2026_Brochure.pdf" target="_blank" rel="noopener">official BITSAT 2026 brochure</a>. We could not find the 2027 brochure on the admissions site when we checked, so confirm the pattern there before you plan mock tests.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Questions</th></tr></thead>
+<tbody>
+<tr><td><strong>Physics</strong></td><td>30</td></tr>
+<tr><td><strong>Chemistry</strong></td><td>30</td></tr>
+<tr><td><strong>English Proficiency</strong></td><td>10</td></tr>
+<tr><td><strong>Logical Reasoning</strong></td><td>20</td></tr>
+<tr><td><strong>Mathematics (or Biology for some programmes)</strong></td><td>40</td></tr>
+</tbody></table></div>
+<p>All questions are multiple choice. A correct answer earns three marks, a wrong answer costs one, and a blank scores zero. That makes 390 marks in total. There is no break and no time limit for each part, so you can move between subjects freely.</p>
+<p>Two features make BITSAT different from JEE Main:</p>
+<ul>
+<li><strong>Speed.</strong> You have about 83 seconds per question on average. Spend less than that on English and Logical Reasoning and you gain time for Mathematics.</li>
+<li><strong>Extra questions.</strong> If you answer all 130 and still have time, you can choose to attempt up to 12 more: three each from Physics, Chemistry, Mathematics or Biology, and Logical Reasoning. Once you open them, you cannot go back and change your first 130 answers.</li>
+</ul>
+<p>Do not guess your way to 130 just to unlock the extra questions. Each wrong answer costs a mark, and blind guesses can cost more than the extra questions give back.</p>
+
+<h2>Class 12 marks you need</h2>
+<p>A good score alone is not enough. The <a href="https://admissions.bits-pilani.ac.in/FD/BITSAT_eligibility.html" target="_blank" rel="noopener">official eligibility page</a> still shows the 2026 rules, which were:</p>
+<ul>
+<li><strong>Total:</strong> at least 75% in Physics, Chemistry and Mathematics taken together.</li>
+<li><strong>Each subject:</strong> at least 60% in each of the three.</li>
+<li><strong>Theory and practicals</strong> both count when the percentage is worked out.</li>
+<li><strong>Year:</strong> only students appearing in Class 12 that year, or who had passed the year before, could apply.</li>
+</ul>
+<p>If the same year rule carries over, the 2027 test would be for students appearing in 2027 or who passed in 2026. If you passed earlier, check the 2027 rules before you apply.</p>
+<p>The 75% rule is why boards matter here. A student with 70% in PCM could not join under these rules, whatever the BITSAT score. Our <a href="class-12-board-exams-2027.html">Class 12 boards guide</a> has the full exam schedule.</p>
+
+<h2>What PCB students can apply for</h2>
+<p>PCB students take Biology instead of Mathematics, but the choice is narrow. The 2026 brochure listed three programmes for them:</p>
+<ul>
+<li>B.Pharm.</li>
+<li>B.E. Environmental and Sustainability Engineering</li>
+<li>M.Sc. Biological Sciences</li>
+</ul>
+<p>BITS says PCB students are not eligible for its other first-degree programmes and cannot transfer to one or add a dual degree later. If you want more options, read our guide to <a href="careers-after-pcb-beyond-mbbs.html">careers after PCB beyond MBBS</a>, or compare the B.Tech programmes open to PCB students through <a href="viteee-2027-guide.html">VITEEE</a>.</p>
+
+<h2>How admission works after the test</h2>
+<p>Taking BITSAT does not put you in the admission list by itself. You must also submit a separate preference form with your Class 12 marks and your order of campus and programme choices. For 2027 this form is open from 3 May to 8 June, with an edit window on 11 and 12 June. The first admission list is planned for 17 June.</p>
+<p>BITS states these rules clearly in its <a href="https://admissions.bits-pilani.ac.in/FD/BITSAT_FAQs.html" target="_blank" rel="noopener">official FAQs</a>:</p>
+<ul>
+<li><strong>JEE Main scores are not considered.</strong></li>
+<li><strong>There is no management quota</strong> and no reservation. Be careful with anyone who offers you a "confirmed seat".</li>
+<li><strong>Board toppers have a separate route.</strong> Students who rank first in their state or central board can seek direct admission if they meet the eligibility rules.</li>
+</ul>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>Check the clashes before you pick your sessions. JEE Main Session 2 is scheduled for 2 to 7 April and CBSE Class 12 exams end on 9 April, so Session 1 leaves you about ten days to switch to BITSAT practice. JEE Advanced is on 23 May, four days before Session 2. NTA lists CUET UG for May and June but has not given exact dates, so keep the end of May flexible if you plan to write it.</p></div>
+
+<h2>What to do now</h2>
+<ol>
+<li><strong>Apply in January.</strong> CBSE Class 12 exams start on 16 February, and the 23 March deadline falls in the middle of them.</li>
+<li><strong>Match your form to your Aadhaar card.</strong> The 2026 brochure asked candidates to carry their Aadhaar card, with details matching the application.</li>
+<li><strong>Practise without a calculator.</strong> Calculators and log tables were not allowed in 2026.</li>
+<li><strong>Add English and Logical Reasoning to your week.</strong> They were 30 of the 130 questions, and JEE preparation does not cover them.</li>
+<li><strong>List your branches early.</strong> Our <a href="engineering-branches-explained.html">engineering branches guide</a> explains what each one studies.</li>
+</ol>
+<p>BITSAT should sit next to JEE Main and one university that is a safe option for your marks. If you want help building that list, <a href="contact.html">book a free counselling session</a>.</p>
+<p>The dates are tentative and rules can change. Always confirm on admissions.bits-pilani.ac.in before you act.</p>
+""",
+ "faq": [
+  ("When is BITSAT 2027?", "BITSAT 2027 has two sessions. Session 1 is planned for 20 to 22 April 2027 and Session 2 for 27 to 29 May 2027. BITS Pilani has marked these dates as tentative."),
+  ("What is the last date to apply for BITSAT 2027?", "The deadline is 23 March 2027 if you want Session 1 or both sessions. A separate application window for Session 2 is planned from 21 April to 3 May 2027."),
+  ("Can I take BITSAT twice?", "Yes. You can apply for both sessions. Under the BITSAT 2026 rules a student could appear at most twice, and the higher of the two scores was used for admission."),
+  ("Does BITS Pilani accept JEE Main scores?", "No. BITS Pilani says in its official FAQs that it does not consider JEE Main scores. Admission is based on the BITSAT score, along with the Class 12 marks rule, and there is no management quota.")],
+ "related": ["viteee-2027-guide", "jee-main-2027-session-1-guide", "engineering-branches-explained"]
+},
 ]
 
 from content_boards import BOARD_POSTS

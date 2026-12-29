@@ -43,9 +43,13 @@
   "date": "2026-11-25",
   "hash": "62ee7063f9edd87175b895dcaadd6fb2"
  },
+ "bitsat-2027-guide": {
+  "date": "2026-12-29",
+  "hash": "4d78bba0955b9905ca021483312ec328"
+ },
  "blog": {
-  "date": "2026-12-26",
-  "hash": "8ffaa6aa86d425e6723a782e38403bd7"
+  "date": "2026-12-29",
+  "hash": "b62b103ddb2ee7fff2125e7b18a8e8fe"
  },
  "btech-cse-after-12th": {
   "date": "2026-11-25",
@@ -144,8 +148,8 @@
   "hash": "567457654cf8b2540e19e316a414cb0d"
  },
  "exam-calendar": {
-  "date": "2026-12-28",
-  "hash": "e8f319ccc282616dc902227757c05d7c"
+  "date": "2026-12-29",
+  "hash": "25ec9e23607826879c0ba3e90f5d7aca"
  },
  "geeta-university": {
   "date": "2026-11-25",

@@ -3,7 +3,8 @@
 if (window.top !== window.self) { try { window.top.location = location.href; } catch (e) {} document.documentElement.style.display = 'none'; }   // never inside someone else's frame (clickjacking)
 const ROOT = document.getElementById('adm');
 const CFG = window.MUM_ACCOUNT || {};
-const FB_VER = '12.11.0';
+const FB_VER = '12.19.0';
+const SESSION_DAYS = 7;   // same limit as isAdmin() in firestore.rules
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => ROOT.querySelector(s), $$ = s => [...ROOT.querySelectorAll(s)];
 const link = k => { const a = document.querySelector('.acct-links a[data-k="' + k + '"]'); return a ? a.getAttribute('href') : '#'; };
@@ -215,7 +216,8 @@ function people() {
 }
 function csv(list, name) {
   const cols = ['name', 'role', 'email', 'whatsapp', 'cls', 'stream', 'city', 'school', 'targets', 'exams', 'parentEmails', 'created', 'stage', 'followUp', 'lastNote'];
-  const cell = v => '"' + String(Array.isArray(v) ? v.join('; ') : v && (v.toDate || v instanceof Date) ? fmt(v, true) : v == null ? '' : v).replace(/"/g, '""') + '"';
+  // a name like =HYPERLINK(…) must open as text in Excel and Sheets, never run as a formula
+  const cell = v => '"' + String(Array.isArray(v) ? v.join('; ') : v && (v.toDate || v instanceof Date) ? fmt(v, true) : v == null ? '' : v).replace(/^(?=\s*[=+\-@])/, "'").replace(/"/g, '""') + '"';
   const val = (u, c) => c === 'stream' ? STREAMS[u.stream] || u.stream : c === 'cls' ? (u.role === 'student' ? school(u).cls : '') : c === 'stage' ? STAGES[stageOf(u.uid)] : c === 'followUp' ? crmOf(u.uid).follow : c === 'lastNote' ? ((crmOf(u.uid).log || []).slice(-1)[0] || {}).text : u[c];
   const out = [cols.join(',')].concat(list.map(u => cols.map(c => cell(val(u, c))).join(','))).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + out], { type: 'text/csv' })); a.download = `myunimentor-${name}-${ymd()}.csv`; a.click();
@@ -424,7 +426,7 @@ async function binAnn(a) {
   S.ann = S.ann.filter(x => x.id !== a.id); S.bin.unshift(local(Object.assign(item, { id })));
 }
 async function restore(it) {
-  const F = fb.F, b = F.writeBatch(fb.db), kind = it.kind || 'account', uid = uidOf(it);
+  const F = fb.F, b = F.writeBatch(fb.db), kind = kindOf(it), uid = uidOf(it);
   const back = { account: () => {}, report: () => {}, test: () => {}, announcement: () => {} };
   if (kind === 'account') {
     if (!uid) throw new Error('This entry was saved without an account ID, so it can’t be restored. Ask them to sign up again.');
@@ -436,7 +438,7 @@ async function restore(it) {
     }
     const prof = Object.assign({}, it); ['id', 'uid', 'kind', 'deletedAt', 'deletedBy', 'deletedByEmail', 'test'].forEach(k => delete prof[k]);
     b.set(F.doc(fb.db, 'users', uid), prof);
-    const tt = it.test || {};
+    const tt = (it.deletedBy === 'admin' && it.test) || {};   // only staff deletions carry a test unlock; one inside a self-deleted profile would be made up
     if (tt.access && !accessOf(uid)) b.set(F.doc(fb.db, 'access', uid), tt.access);
     if (tt.result && !resultOf(uid)) b.set(F.doc(fb.db, 'results', uid), tt.result);
     back.account = () => { S.users.push(Object.assign(prof, { id: uid, uid })); if (tt.access && !accessOf(uid)) S.access.push(Object.assign({ id: uid }, tt.access)); if (tt.result && !resultOf(uid)) S.results.push(Object.assign({ id: uid }, tt.result)); };
@@ -455,17 +457,18 @@ async function restore(it) {
   await b.commit();
   back[kind](); S.bin = S.bin.filter(x => x.id !== it.id); sortAll();
 }
+const kindOf = b => b.deletedBy !== 'user' && Object.keys(KINDS).includes(b.kind) ? b.kind : 'account';   // self-deleted accounts are copies of what the user stored, so never trust the field as it is
 function binRows() {
   const q = low(BQ);
-  return S.bin.filter(b => (!BK || (b.kind || 'account') === BK) && (!q || low([b.name, b.email, b.whatsapp, b.city].join(' ')).includes(q)));
+  return S.bin.filter(b => (!BK || kindOf(b) === BK) && (!q || low([b.name, b.email, b.whatsapp, b.city].join(' ')).includes(q)));
 }
 function binTab() {
-  const rows = binRows(), n = k => S.bin.filter(b => (b.kind || 'account') === k).length;
+  const rows = binRows(), n = k => S.bin.filter(b => kindOf(b) === k).length;
   return `<div class="adm-tools"><div class="adm-tools-row">${searchBox('bq', BQ, 'Search the Bin')}
       <select class="adm-bk adm-f${BK ? ' is-on' : ''}" aria-label="Show"><option value="">Everything (${S.bin.length})</option>${Object.entries(KINDS).map(([k, x]) => `<option value="${k}"${BK === k ? ' selected' : ''}>${x}s (${n(k)})</option>`).join('')}</select></div></div>
     <p class="acct-muted">Everything deleted, by you or by students and parents themselves, waits here until you delete it forever. Counselling requests are never deleted.</p>
     <div class="adm-table-wrap"><table class="adm-table adm-cards adm-bin"><thead><tr><th>What</th><th>Details</th><th>Deleted</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
-    ${rows.map(b => { const k = b.kind || 'account', self = b.deletedBy !== 'admin', d = b.data || {};
+    ${rows.map(b => { const k = kindOf(b), self = b.deletedBy !== 'admin', d = b.data || {};
       const det = k === 'account' ? [b.email, b.whatsapp ? '+91 ' + b.whatsapp : '', b.role === 'parent' ? 'Parent' : [b.cls, STREAMS[b.stream]].filter(Boolean).join(', '), b.city, b.test ? 'with test ' + (b.test.result && b.test.result.done ? 'report' : 'unlock') : ''].filter(Boolean).map(esc).join('<br>')
         : k === 'report' ? esc(b.email) + `<br>${d.done ? 'Finished ' + fmt(d.done) : 'Not finished'}${d.code ? ', code ' + esc(d.code) : ''}`
         : k === 'test' ? esc(b.email) + '<br>' + esc(VIA[(d.access || {}).via] || 'Unlocked') + (d.result ? ', with report' : '')
@@ -479,14 +482,14 @@ function wireBin() {
   const s = $('[data-keep="bq"]'); s.addEventListener('input', () => { BQ = s.value; render(); });
   $('.adm-bk').addEventListener('change', e => { BK = e.target.value; render(); });
   $$('.adm-restore').forEach(b => b.addEventListener('click', async () => {
-    const it = S.bin.find(x => x.id === b.dataset.id), k = it.kind || 'account';
+    const it = S.bin.find(x => x.id === b.dataset.id), k = kindOf(it);
     if (k === 'account' && it.deletedBy !== 'admin' && !confirm(`${it.name} deleted this account themselves. Restore it only if they asked you to.\n\nRestore now?`)) return;
     b.disabled = true; b.textContent = 'Restoring…';
     try { await restore(it); render(); } catch (x) { alert(x.code ? rulesMsg(x) : x.message); b.disabled = false; b.textContent = 'Restore'; }
   }));
   $$('.adm-purge').forEach(b => b.addEventListener('click', async () => {
     const it = S.bin.find(x => x.id === b.dataset.id);
-    if (!confirm(`Delete “${it.name}” (${KINDS[it.kind || 'account']}) forever?\n\nThis can’t be undone.`)) return;
+    if (!confirm(`Delete “${it.name}” (${KINDS[kindOf(it)]}) forever?\n\nThis can’t be undone.`)) return;
     try { await fb.F.deleteDoc(fb.F.doc(fb.db, 'archive', it.id)); S.bin = S.bin.filter(x => x.id !== it.id); render(); } catch (x) { alert(rulesMsg(x)); }
   }));
 }
@@ -646,7 +649,7 @@ function testTab() {
 const PRICE = 99;   // keep equal to PSY['price'] in build.py and TEST_PRICE in the accounts Apps Script
 function codePrice(c) { return c.kind === 'pct' ? Math.max(1, Math.round(PRICE * (100 - c.off) / 100)) : c.kind === 'flat' ? Math.max(1, PRICE - c.off) : 0; }
 function codeGives(c) { return c.kind === 'pct' ? `${c.off}% off (₹${codePrice(c)})` : c.kind === 'flat' ? `₹${c.off} off (₹${codePrice(c)})` : 'Free access'; }
-function newCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = 'MUM-'; for (let i = 0; i < 5; i++) c += A[Math.random() * A.length | 0]; return c; }
+function newCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; return 'MUM-' + [...crypto.getRandomValues(new Uint32Array(6))].map(n => A[n % A.length]).join(''); }
 function wireTest() {
   const F = fb.F, me = fb.auth && fb.auth.currentUser;
   const s = $('[data-keep="tq"]'); s.addEventListener('input', () => { TQ = s.value; render(); });
@@ -704,11 +707,14 @@ function wireTest() {
   if (location.hash === '#demo') return demo();
   if (!CFG.firebase || !CFG.firebase.apiKey) return gate('Not set up', 'Firebase settings are missing.');
   try { await loadFb(); } catch (e) { return gate('Could not load', 'Check your internet connection and refresh.'); }
+  let old = false;
   fb.A.onAuthStateChanged(fb.auth, async u => {
+    if (!u && old) return gate('Log in again', `For safety, staff log in again every ${SESSION_DAYS} days.`, `<a class="btn btn-cyan" href="${link('account')}?next=/admin">Log in</a>`);
     if (!u) return gate('Log in first', 'Log in with your MyUniMentor staff email, then come back to this page.', `<a class="btn btn-cyan" href="${link('account')}">Log in</a>`);
     const t = await u.getIdTokenResult(true);
     if (t.claims.admin !== true) return gate('Staff only', `You’re logged in as ${esc(t.claims.em || u.email || '')}, which isn’t on the admin list.`);
     ME = t.claims.em || u.email || '';
+    if (Date.now() - new Date(t.authTime) > SESSION_DAYS * 864e5) { old = true; return fb.A.signOut(fb.auth); }   // comes back here signed out
     try { await load(); render(); } catch (e) { gate('Could not load data', esc(e.message) + '. Check that the latest Firestore rules are published.'); }
   });
 })();

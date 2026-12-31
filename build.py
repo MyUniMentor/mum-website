@@ -30,7 +30,7 @@ def logo(kind, item, cls='logo'):
     small = (f' srcset="assets/logos/{kind}/{s}-128.webp 128w, assets/logos/{kind}/{s}.webp 200w" sizes="64px"'
              if 'uni-logo-big' not in cls and 'logo-card' not in cls and os.path.exists(os.path.join(ROOT, f'assets/logos/{kind}/{s}-128.webp')) else '')
     return (f'<span class="{cls}" data-initials="{e(initials(item.get("short") or item["name"]))}">'
-            f'<img src="assets/logos/{kind}/{s}.webp"{small} alt="{e(item["name"])} logo" width="200" height="200" loading="lazy" decoding="async" onerror="this.remove()"></span>')
+            f'<img src="assets/logos/{kind}/{s}.webp"{small} alt="{e(item["name"])} logo" width="200" height="200" loading="lazy" decoding="async" data-rm></span>')
 
 # Sun rays from the logo, fanning out from the bottom centre (used as hero texture)
 def rays_svg(n=23, color='%2311BDDE'):
@@ -220,7 +220,7 @@ META = {
 ]
 }
 
-import hashlib, rcssmin, rjsmin
+import base64, hashlib, rcssmin, rjsmin
 _css = open(os.path.join(ROOT, 'assets/css/style.css')).read(); _js = open(os.path.join(ROOT, 'assets/js/main.js')).read(); _cjs = open(os.path.join(ROOT, 'assets/js/check.js')).read()
 _tjs = open(os.path.join(ROOT, 'assets/js/tour.js')).read(); _ajs = open(os.path.join(ROOT, 'assets/js/account.js')).read()
 _djs = open(os.path.join(ROOT, 'assets/js/admin.js')).read()
@@ -287,6 +287,26 @@ def clean_urls(h):
     h = re.sub(r'((?:data-)?srcset=")([^"]*)"', lambda m: m.group(1) + re.sub(r'(^|, )assets/', r'\1/assets/', m.group(2)) + '"', h)
     return h
 
+def policy(h, fname):
+    """Content Security Policy for one finished page. Inline scripts run only if their exact text is listed here (by hash),
+    so code slipped in through a form, a link or the database is blocked by the browser. Each page allows only the outside hosts it uses."""
+    app = fname in ('account.html', 'admin.html', 'test.html', 'career-check.html'); pay = fname == 'test.html'
+    inline = [m.group(2) for m in re.finditer(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', h, re.S) if 'ld+json' not in m.group(1)]
+    # Razorpay's own script has not been tested without 'unsafe-inline', so the payment page keeps it (browsers ignore it if hashes are present)
+    ok = "'unsafe-inline'" if pay else ' '.join(dict.fromkeys("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in inline))
+    src = {'default-src': "'self'", 'script-src': "'self' " + ok, 'style-src': "'self' 'unsafe-inline'", 'img-src': "'self' data:", 'font-src': "'self'",
+           'connect-src': "'self' https://script.google.com https://script.googleusercontent.com", 'frame-src': 'https://www.youtube-nocookie.com https://www.instagram.com',
+           'form-action': "'self' https://script.google.com", 'base-uri': "'self'", 'object-src': "'none'"}
+    if app:
+        src['script-src'] += ' https://www.gstatic.com/firebasejs/'
+        src['connect-src'] += ' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com'
+        src['frame-src'] = "'none'"
+    else: src['script-src'] += ' https://www.instagram.com'
+    if pay:
+        src['script-src'] += ' https://checkout.razorpay.com'; src['connect-src'] += ' https://*.razorpay.com'
+        src['img-src'] += ' https:'; src['frame-src'] = 'https://*.razorpay.com'
+    return h.replace('{CSP}', '; '.join(f'{k} {v}' for k, v in src.items()) + '; upgrade-insecure-requests')
+
 def slim_html(h):
     h = re.sub(r'\n[ \t]+', '\n', h)
     return re.sub(r'\n{2,}', '\n', h)
@@ -323,13 +343,7 @@ def head_social(fname, title, schema):
         art = (f'<meta property="article:published_time" content="{pub.group(1)}">' if pub else '') + (f'<meta property="article:modified_time" content="{mod.group(1)}">' if mod else '') + f'<meta property="article:section" content="{e(og_kicker(slug))}">'
     return img, alt, art
 
-# Content Security Policy (meta, since GitHub Pages cannot send headers): only our own files, Firebase, Apps Script and Razorpay may load
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://checkout.razorpay.com https://www.instagram.com; "
-       "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; "
-       "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com https://www.gstatic.com https://*.razorpay.com https://*.firebaseio.com wss://*.firebaseio.com; "
-       "frame-src https://*.razorpay.com https://*.firebaseapp.com https://www.youtube-nocookie.com https://www.instagram.com; form-action 'self' https://script.google.com; "
-       "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
-
+# Content Security Policy: a meta tag, since GitHub Pages cannot send headers. Built per page in policy().
 def page(fname, title, desc, active, body, schema=''):
     title, desc = META.get(fname, (title, desc))
     img, img_alt, art = head_social(fname, title, schema)
@@ -338,7 +352,7 @@ def page(fname, title, desc, active, body, schema=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex, nofollow">' if fname in NOINDEX else '<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
 <link rel="canonical" href="https://myunimentor.in/{'' if fname == 'index.html' else fname.replace('.html', '')}">
@@ -359,7 +373,7 @@ def page(fname, title, desc, active, body, schema=''):
 <script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/assets/*"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
-<script>document.documentElement.className="js"</script>
+<script>document.documentElement.className="js";document.addEventListener("error",function(e){{var t=e.target;if(t&&t.hasAttribute&&t.hasAttribute("data-rm"))t.remove()}},true)</script>
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 {header(active)}
@@ -371,7 +385,7 @@ def page(fname, title, desc, active, body, schema=''):
 </body>
 </html>
 '''
-    open(os.path.join(ROOT, fname), 'w', encoding='utf-8').write(slim_html(clean_urls(doc.replace('{VER}', VER).replace('{UNI_COUNT}', str(len(UNIS))).replace('{SCHOOL_COUNT}', str(len(SCHOOLS))).replace('{CITY_COUNT}', str(len({s['city'] for s in SCHOOLS}))))))
+    open(os.path.join(ROOT, fname), 'w', encoding='utf-8').write(policy(slim_html(clean_urls(doc.replace('{VER}', VER).replace('{UNI_COUNT}', str(len(UNIS))).replace('{SCHOOL_COUNT}', str(len(SCHOOLS))).replace('{CITY_COUNT}', str(len({s['city'] for s in SCHOOLS}))))), fname))
 
 WEBSITE_SCHEMA = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "@id": "https://myunimentor.in/#website", "name": "MyUniMentor", "alternateName": ["My Uni Mentor"], "url": "https://myunimentor.in/", "inLanguage": "en-IN", "publisher": {"@id": "https://myunimentor.in/#org"}}) + '</script>'
 ORG_SCHEMA = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://myunimentor.in/#org","name":"MyUniMentor","alternateName":["My Uni Mentor","MyUniMentor Edtech LLP"],"description":"Career counselling and university admissions guidance for students across India, online and in person. Based in Dehradun, Uttarakhand.","disambiguatingDescription":"Indian career counselling and admissions guidance organisation at myunimentor.in, run by MyUniMentor Edtech LLP, Dehradun.","foundingDate":"2026","legalName":"MyUniMentor Edtech LLP","url":"https://myunimentor.in/","logo":"https://myunimentor.in/assets/img/logo-dark.png","slogan":"Right Guidance. Right Fit. Right University.","email":"info@myunimentor.in","telephone":"+91-7417557070","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","postalCode":"248001","addressCountry":"IN"},"founder":{"@type":"Person","@id":"https://myunimentor.in/omgarg#person","name":"Om Garg","jobTitle":"Founder","url":"https://myunimentor.in/omgarg"},"areaServed":[{"@type":"Country","name":"India"},{"@type":"City","name":"Dehradun"},{"@type":"City","name":"Saharanpur"}],"knowsAbout":["Career counselling","Online career counselling","Psychometric career assessment","University admissions in India","Choosing a stream after Class 10","Entrance exams: JEE, NEET, CUET, CLAT","School career fairs"],"sameAs":["https://www.youtube.com/@myunimentor_in","https://www.instagram.com/myunimentor.in","https://www.facebook.com/p/My-Uni-Mentor-61595547407499/","https://www.linkedin.com/company/myunimentor/","https://share.google/ocON7keUcOY0Q2Gak"]}</script>'''
@@ -1452,6 +1466,7 @@ def build_seo_files():
         txt = re.sub(r'\?v=[0-9a-f]+', '', open(f, encoding='utf-8').read())
         m = re.search(r'(?s)<main.*?</main>', txt); txt = m.group(0) if m else txt          # only the page's own content counts
         txt = re.sub(r'"dateModified": ?"[^"]*"|Updated \d{1,2} \w{3} \d{4}', '', txt)   # the date itself is not a content change
+        txt = txt.replace(' data-rm>', ' onerror="this.remove()">')   # same logo as before the Dec 2026 security update: not a content change
         h = hashlib.md5(txt.encode()).hexdigest()
         if known.get(u, {}).get('hash') != h: known[u] = {'hash': h, 'date': today}
     json.dump({u: known[u] for u in urls if u in known}, open(mpath, 'w'), indent=1, sort_keys=True)

@@ -8,7 +8,7 @@
 if (window.top !== window.self) { try { window.top.location = location.href; } catch (e) {} document.documentElement.style.display = 'none'; }   // never inside someone else's frame (clickjacking)
 const ROOT = document.getElementById('psy');
 const CFG = window.MUM_ACCOUNT || {}, TEST = window.MUM_TEST || {};
-const FB_VER = '12.11.0';
+const FB_VER = '12.19.0';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const link = k => { const a = document.querySelector('.psy-links a[data-k="' + k + '"]'); return a ? a.getAttribute('href') : '#'; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -323,7 +323,7 @@ function scoreAll(S) {
   APT.forEach(sec => { const ans = (S.apt || {})[sec.k] || [], c = sec.items.filter((it, i) => ans[i] === it.a).length; A[sec.k] = { c, n: sec.items.length, p: pct(c / sec.items.length * 100), tried: ans.filter(x => x != null).length }; });
   }
   const order = RIASEC.slice().sort((a, b) => I[b] - I[a]);
-  const sp = S.spd || { c: 0, w: 0, n: 0 }; A.spd = { c: sp.c, w: sp.w, n: sp.n, p: pct((sp.c - sp.w) / 24 * 100) };
+  const sp = Object.fromEntries(['c', 'w', 'n'].map(k => [k, Number((S.spd || {})[k]) || 0])); A.spd = { c: sp.c, w: sp.w, n: sp.n, p: pct((sp.c - sp.w) / 24 * 100) };
   if (!v2) SJT.forEach((s, i) => { const pick = (S.sjt || [])[i]; J[s.k] = pick == null ? null : s.o[pick][1]; });
   (S.val || []).forEach((k, i) => { Vr[k] = i + 1; });
   const st = ab.stream, early = ['Class 9', 'Class 10'].includes(ab.cls);
@@ -404,7 +404,7 @@ const progress = s => s ? s.part * 1000 + (s.sec || 0) * 50 + Math.max(0, s.step
 async function start() {
   ROOT.classList.add('is-loading');
   // On a slow connection, say so after 8 seconds instead of showing "Loading" with no end
-  setTimeout(() => { if (ROOT.classList.contains('is-loading') && !ROOT.querySelector('.psy-slow')) ROOT.querySelector('.psy-card')?.insertAdjacentHTML('beforeend', '<p class="psy-slow psy-fine">This is taking longer than usual, probably a slow connection. Your answers are safe. <a href="" onclick="location.reload();return false">Try again</a></p>'); }, 8000);
+  setTimeout(() => { if (ROOT.classList.contains('is-loading') && !ROOT.querySelector('.psy-slow')) ROOT.querySelector('.psy-card')?.insertAdjacentHTML('beforeend', '<p class="psy-slow psy-fine">This is taking longer than usual, probably a slow connection. Your answers are safe. <button type="button" class="acct-link psy-reload">Try again</button></p>'); ROOT.querySelector('.psy-reload')?.addEventListener('click', () => location.reload()); }, 8000);
   try { await loadFb(); } catch (e) { return card('Could not load the test', '<p>Check your internet connection and refresh the page.</p>'); }
   fb.A.onAuthStateChanged(fb.auth, async u => {
     me = u;
@@ -776,7 +776,7 @@ async function finish() {
   const sc = scoreAll(S);
   S.finished = Date.now();
   const doc = { uid: me.uid, state: clean(S), done: fb.F.serverTimestamp(), name: profile.name || '', cls: S.about.cls || '', stream: S.about.stream || '', code: sc.code, top: sc.areas.slice(0, 3).map(a => a.k), topN: sc.areas.slice(0, 3).map(a => CL[a.k].n), updated: fb.F.serverTimestamp() };
-  try { await fb.F.setDoc(D('results', me.uid), doc, { merge: true }); } catch (e) { console.error('report not saved', e); return card('Could not save your report', '<p>Your answers are safe on this device. Check your connection and <button type="button" class="acct-link" onclick="location.reload()">try again</button>.</p>'); }
+  try { await fb.F.setDoc(D('results', me.uid), doc, { merge: true }); } catch (e) { console.error('report not saved', e); card('Could not save your report', '<p>Your answers are safe on this device. Check your connection and <button type="button" class="acct-link psy-reload">try again</button>.</p>'); ROOT.querySelector('.psy-reload').addEventListener('click', () => location.reload()); return; }
   try { localStorage.removeItem(KEY()); if (isV2(S)) localStorage.setItem(SEEN(), JSON.stringify(S.form.int.join('|').split('|').concat(...Object.values(S.form.apt), S.form.sjt))); } catch (e) {}   // a retake on this device starts with questions not seen before
   report(S, { name: profile.name, when: new Date(), uid: me.uid, own: true, fresh: true });
 }
@@ -992,7 +992,8 @@ function demoState() {
 }
 
 if (ROOT) {
-  const demo = ['#demo', '#demo-test', '#demo-unlock'].includes(location.hash);
+  // The sample report is public. The other two previews work only on a developer's own computer, otherwise #demo-test would be a free way around the ₹99.
+  const demo = location.hash === '#demo' || (['localhost', '127.0.0.1'].includes(location.hostname) && ['#demo-test', '#demo-unlock'].includes(location.hash));
   if (demo) {                                   // previews only: nothing is saved anywhere
     me = { uid: 'udemo0000000000000000000000000', email: 'riya@example.com', getIdToken: async () => '' };
     profile = { name: 'Riya Sharma', role: 'student', cls: 'Class 11', stream: 'pcb', clsSession: sessionOf(new Date()) };

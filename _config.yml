@@ -6,9 +6,22 @@ exclude:
   - content_blog.py
   - content_courses.py
   - content_boards.py
+  - content_counsellor.py
   - data_boards.py
   - data
   - tools
   - src
   - firestore.rules
   - __pycache__
+  # readable sources: pages load only the built .min files
+  - assets/js/account.js
+  - assets/js/admin.js
+  - assets/js/check.js
+  - assets/js/ds.js
+  - assets/js/main.js
+  - assets/js/psy.js
+  - assets/js/psybank.js
+  - assets/js/tour.js
+  - assets/css/style.css
+  # the Class 12 guide is still hidden (SHOW_GUIDE in build.py): take this line out when it goes live
+  - assets/downloads

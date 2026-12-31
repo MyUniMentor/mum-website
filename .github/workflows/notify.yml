@@ -28,21 +28,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
         with:
           fetch-depth: 20
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5.6.0
         with:
           python-version: '3.12'
-      - run: pip install --quiet firebase-admin
+      - run: pip install --quiet firebase-admin==7.8.0
       - name: Send
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           BREVO_KEY: ${{ secrets.BREVO_KEY }}
           BEFORE: ${{ github.event.before }}
           TEST_TO: ${{ github.event.inputs.test_to }}
+          MODE: ${{ github.event_name == 'push' && 'changes' || github.event.inputs.mode || 'scheduled' }}
         run: |
           if [ -z "$FIREBASE_SA" ] || [ -z "$BREVO_KEY" ]; then echo "Secrets not set yet, skipping."; exit 0; fi
-          MODE="${{ github.event.inputs.mode }}"
-          if [ "${{ github.event_name }}" = "push" ]; then MODE=changes; fi
-          python3 tools/notify.py "${MODE:-scheduled}"
+          python3 tools/notify.py "$MODE"

@@ -3,7 +3,7 @@
 if (window.top !== window.self) { try { window.top.location = location.href; } catch (e) {} document.documentElement.style.display = 'none'; }   // never inside someone else's frame (clickjacking)
 const ROOT = document.getElementById('acct');
 const CFG = window.MUM_ACCOUNT || {};
-const FB_VER = '12.11.0';
+const FB_VER = '12.19.0';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => ROOT.querySelector(s);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -225,7 +225,7 @@ async function viewDash() {
   shell(`<div class="acct-dash">
     ${helloBox(isStudent, child, subject, reqs)}
     ${yearBanner(isStudent, child)}
-    ${pending.map(p => `<div class="acct-banner">${ic('family')}<p><strong>${esc(p.parentName || 'A parent')}</strong> (${esc(p.parentEmail)}) wants to follow your plan and get your exam emails.</p><div class="acct-banner-btns"><button class="btn btn-cyan btn-small acct-accept" data-id="${p.id}">Accept</button><button class="btn btn-outline btn-small acct-decline" data-id="${p.id}">Decline</button></div><p class="acct-err" hidden></p></div>`).join('')}
+    ${pending.map(p => `<div class="acct-banner">${ic('family')}<p><strong>${esc(p.parentName || 'A parent')}</strong> (${esc(p.parentEmail)}) wants to follow your plan and get your exam emails.</p><div class="acct-banner-btns"><button class="btn btn-cyan btn-small acct-accept" data-id="${esc(p.id)}">Accept</button><button class="btn btn-outline btn-small acct-decline" data-id="${esc(p.id)}">Decline</button></div><p class="acct-err" hidden></p></div>`).join('')}
     <div class="acct-cols">
       <div class="acct-col">
         ${!isStudent && !child ? linkBox(myLinks) : ''}
@@ -493,10 +493,11 @@ let loadRequests = async function (uid) {
 };
 async function start() {
   const F = fb.F, snap = await F.getDoc(F.doc(fb.db, 'users', me.uid));
+  const next = new URLSearchParams(location.search).get('next');
+  if (next === '/admin') return location.replace(next);   // staff need no student profile; the admin page and the database check who they are
   if (!snap.exists()) return viewSetup(me.email);
   profile = snap.data(); profile.uid = me.uid;
   await mergeLocal();
-  const next = new URLSearchParams(location.search).get('next');
   if (next && /^\/(?!\/)[\w\-./?=&%]*$/.test(next) && !/^\/account/.test(next)) { remember(true); return location.replace(next); }
   return viewDash();
 }

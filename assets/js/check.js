@@ -152,7 +152,7 @@
   /* Logged-in students: save the result straight to their account. Firebase loads only here, after the result. */
   async function saveToAccount(rec) {
     const CFG = window.MUM_ACCOUNT; if (!CFG || !CFG.firebase) return false;
-    const base = 'https://www.gstatic.com/firebasejs/12.11.0/';
+    const base = 'https://www.gstatic.com/firebasejs/12.19.0/';
     const [app, auth, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
     const au = auth.getAuth(app.initializeApp(CFG.firebase));
     const u = await new Promise(r => { const off = auth.onAuthStateChanged(au, x => { off(); r(x); }); });
@@ -347,7 +347,7 @@
     const share = encodeURIComponent(`My MyUniMentor career check result:\n${top.map((o, i) => `${i + 1}. ${CL[o.k].n}`).join('\n')}\nTake yours: ${location.origin}${location.pathname}`);
     const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
     stage.innerHTML = `<div class="cc-result"><div class="cc-print-head"><img src="${link('logo')}" alt="MyUniMentor" width="191" height="52"><div><b>Career check result</b><span>${esc(A.name || '')} · ${today}</span></div></div><p class="cc-k">Your result</p><h2>${first}, here are your top career paths</h2>
-      <p class="muted">Class ${A.cls} · ${SN(A.stream)}</p>${A.restored ? '' : saveBox()}${top[0].raw === 0 ? '<p class="cc-note">You said “Not me” to every activity, so these are only rough starting points. That is completely normal — a counsellor can help you find what does excite you.</p>' : ''}<div class="cc-areas">${html}</div>
+      <p class="muted">Class ${esc(A.cls)} · ${SN(A.stream)}</p>${A.restored ? '' : saveBox()}${top[0].raw === 0 ? '<p class="cc-note">You said “Not me” to every activity, so these are only rough starting points. That is completely normal — a counsellor can help you find what does excite you.</p>' : ''}<div class="cc-areas">${html}</div>
       ${extra ? `<div class="cc-also"><b>Also worth a look:</b> ${CL[extra.k].n} — ${CL[extra.k].c.toLowerCase()}.</div>` : ''}
       ${tips.length ? `<div class="cc-tips"><h3>Next steps for you</h3><ul>${tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
       <div class="cc-cta"><p><strong>This is a starting point, not a final answer.</strong> ${A.phone ? `A MyUniMentor counsellor will call you on +91 ${esc(A.phone)} to look at your marks, strengths and options with you.` : `<a href="${link('contact')}">Book a free session</a> and a MyUniMentor counsellor will look at your marks, strengths and options with you.`}</p>
@@ -376,8 +376,17 @@
     return on ? '<div class="cc-save wait"><p>Saving to your account…</p></div>' : `<div class="cc-save">${saveAsk()}</div>`;
   }
 
+  /* The #r=… link can be made by anyone, so only answers this quiz can produce are kept; everything else is dropped. */
+  function safeResult(o) {
+    const has = (m, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(m, k), str = v => typeof v === 'string' ? v.slice(0, 80) : '', pick = (list, v) => list.includes(v) ? v : null;
+    if (!o || typeof o !== 'object') return {};
+    const deep = {}; Object.keys(o.deep || {}).forEach(k => { const i = Number(o.deep[k]); if (has(CL, k) && CL[k].dq && Number.isInteger(i) && CL[k].dq.o[i]) deep[k] = String(i); });
+    return { cls: pick(['9', '10', '11', '12'], o.cls), stream: has(STREAMS, o.stream) ? o.stream : null, cards: Array.isArray(o.cards) ? o.cards.slice(0, 20).map(v => pick([0, 1, 2], v)) : [], deep,
+      tie: has(CL, o.tie) ? o.tie : null, years: pick(['3', '4', '5', 'ns'], o.years), exams: Array.isArray(o.exams) ? o.exams.filter(x => x === 'none' || has(EX_LABEL, x)) : [],
+      where: pick(['near', 'india', 'abroad'], o.where), name: str(o.name), city: str(o.city) };
+  }
   const saved = /^#r=([\w-]+)$/.exec(location.hash);
-  if (saved) { try { Object.assign(A, dec(saved[1]), { restored: true }); if (A.cls && A.stream && A.cards && A.cards.length === TR[track()].length) { pos = 99; } } catch (x) { } }
+  if (saved) { try { Object.assign(A, safeResult(dec(saved[1])), { restored: true }); if (A.cls && A.stream && A.cards && A.cards.length === TR[track()].length) { pos = 99; } } catch (x) { } }
   const qc = new URLSearchParams(location.search).get('c');
   if (['9', '10', '11', '12'].includes(qc)) { A.cls = qc; pos = 1; }
   back.addEventListener('click', () => {

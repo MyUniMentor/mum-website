@@ -4,7 +4,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    // Staff log in again every 7 days, so an old session (a lost laptop, someone who left the team) stops working on its own.
+    function isAdmin() { return signedIn() && request.auth.token.admin == true && request.time.toMillis() / 1000 - request.auth.token.auth_time < 7 * 24 * 3600; }
     function myEmail() { return request.auth.token.em; }
     function isParentOf(uid) { return signedIn() && request.auth.uid in get(/databases/$(database)/documents/users/$(uid)).data.parents; }
     function short(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
@@ -14,7 +15,21 @@ service cloud.firestore {
       return d.size() <= 25 && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
         && short(d, 'city', 60) && short(d, 'school', 120) && short(d, 'cls', 30) && short(d, 'stream', 10)
         && fewer(d, 'saved', 60) && fewer(d, 'exams', 40) && fewer(d, 'targets', 20) && fewer(d, 'parents', 5) && fewer(d, 'parentEmails', 5)
-        && (!('check' in d) || (d.check is map && d.check.size() <= 8));
+        && (!('check' in d) || (d.check is map && d.check.size() <= 8))
+        && (!('notify' in d) || (d.notify is map && d.notify.size() <= 6));
+    }
+    // The link document two accounts share: always <parent's uid>_<child's email with every other character as _>
+    function linkId(parentUid, email) { return parentUid + '_' + email.replace('[^a-z0-9]', '_'); }
+    // Parents see a student's data and get their emails, so one can be added only after that parent asked and this student accepted.
+    function parentsOk() {
+      let was = resource.data.get('parents', []); let now = request.resource.data.get('parents', []);
+      let wasE = resource.data.get('parentEmails', []); let nowE = request.resource.data.get('parentEmails', []);
+      return (was.hasAll(now) && wasE.hasAll(nowE))
+        || (now.size() == was.size() + 1 && now.hasAll(was) && acceptedBy(now[now.size() - 1], wasE, nowE));
+    }
+    function acceptedBy(parentUid, wasE, nowE) {
+      let l = get(/databases/$(database)/documents/links/$(linkId(parentUid, myEmail()))).data;
+      return l.parentUid == parentUid && l.childEmail == myEmail() && l.status == 'accepted' && wasE.concat([l.parentEmail]).hasAll(nowE);
     }
 
     match /users/{uid} {
@@ -22,14 +37,16 @@ service cloud.firestore {
       // A profile is created together with its WhatsApp number (one number = one account).
       allow create: if signedIn() && request.auth.uid == uid && request.resource.data.email == myEmail()
                     && request.resource.data.role in ['student', 'parent'] && sane(request.resource.data)
+                    && request.resource.data.keys().hasOnly(['email', 'role', 'name', 'whatsapp', 'city', 'created', 'notify', 'parents', 'parentEmails', 'saved', 'ref', 'cls', 'clsSession', 'stream', 'school', 'targets', 'exams'])
+                    && request.resource.data.created == request.time && request.resource.data.get('parents', []).size() == 0 && request.resource.data.get('parentEmails', []).size() == 0
                     && request.resource.data.whatsapp is string && request.resource.data.whatsapp.matches('^[6-9][0-9]{9}$')
                     && getAfter(/databases/$(database)/documents/phones/$(request.resource.data.whatsapp)).data.uid == uid
                     // who invited them (for the free psychometric test): only set when the account is created
                     && (!('ref' in request.resource.data) || (request.resource.data.ref is string && request.resource.data.ref.matches('^u[0-9a-f]{27}$') && request.resource.data.ref != uid));
       allow update: if isAdmin() || (signedIn() && request.auth.uid == uid && sane(request.resource.data)
-                    && request.resource.data.email == resource.data.email && request.resource.data.role == resource.data.role
-                    && request.resource.data.get('whatsapp', '') == resource.data.get('whatsapp', '')
-                    && request.resource.data.get('ref', '') == resource.data.get('ref', ''));
+                    // only what the dashboard and career check change; email, role, WhatsApp number and invite are fixed. A new editable field must be added here.
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['saved', 'exams', 'notify', 'cls', 'clsSession', 'check', 'parents', 'parentEmails'])
+                    && parentsOk());
       allow delete: if isAdmin();   // students and parents delete with an emailed code; the server keeps a copy in archive
       allow create: if isAdmin();   // staff restoring an account from the Bin
     }
@@ -37,19 +54,28 @@ service cloud.firestore {
       allow read: if signedIn() && (resource.data.parentUid == request.auth.uid || resource.data.childEmail == myEmail() || isAdmin());
       allow create: if signedIn() && request.resource.data.parentUid == request.auth.uid
                     && request.resource.data.parentEmail == myEmail() && request.resource.data.status == 'pending'
-                    && request.resource.data.size() <= 8 && short(request.resource.data, 'parentName', 80) && short(request.resource.data, 'childEmail', 254);
+                    && id == linkId(request.auth.uid, request.resource.data.childEmail) && request.resource.data.created == request.time
+                    && request.resource.data.keys().hasOnly(['parentUid', 'parentName', 'parentEmail', 'childEmail', 'status', 'created']) && short(request.resource.data, 'parentName', 80) && short(request.resource.data, 'childEmail', 254);
       allow update: if signedIn() && resource.data.childEmail == myEmail() && request.resource.data.childUid == request.auth.uid
-                    && request.resource.data.parentUid == resource.data.parentUid && request.resource.data.parentEmail == resource.data.parentEmail
-                    && request.resource.data.childEmail == resource.data.childEmail
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'childUid', 'childName'])
                     && request.resource.data.status in ['accepted', 'declined'] && short(request.resource.data, 'childName', 80);
       allow delete: if signedIn() && (resource.data.parentUid == request.auth.uid || isAdmin());
+    }
+    // A session request can be shown only to the student, whoever asked, and the student's linked parents.
+    function viewersOk(uid, viewers) {
+      let parents = get(/databases/$(database)/documents/users/$(uid)).data.get('parents', []);
+      return (uid == request.auth.uid || request.auth.uid in parents) && parents.concat([uid, request.auth.uid]).hasAll(viewers);
     }
     match /requests/{id} {
       allow read: if signedIn() && (request.auth.uid in resource.data.viewers || isAdmin());
       allow create: if signedIn() && request.resource.data.by == request.auth.uid && request.resource.data.status == 'requested'
-                    && request.auth.uid in request.resource.data.viewers && request.resource.data.viewers.size() <= 7
-                    && request.resource.data.size() <= 16 && short(request.resource.data, 'topic', 600)
-                    && (request.resource.data.uid == request.auth.uid || isParentOf(request.resource.data.uid));
+                    && request.resource.data.keys().hasOnly(['uid', 'viewers', 'by', 'byName', 'studentName', 'email', 'phone', 'cls', 'stream', 'topic', 'slot', 'status', 'created'])
+                    && request.resource.data.created == request.time
+                    && request.resource.data.topic is string && short(request.resource.data, 'topic', 600) && short(request.resource.data, 'slot', 60)
+                    && short(request.resource.data, 'byName', 80) && short(request.resource.data, 'studentName', 80) && short(request.resource.data, 'email', 254)
+                    && short(request.resource.data, 'phone', 15) && short(request.resource.data, 'cls', 30) && short(request.resource.data, 'stream', 10)
+                    && request.auth.uid in request.resource.data.viewers && request.resource.data.viewers is list && request.resource.data.viewers.size() <= 7
+                    && viewersOk(request.resource.data.uid, request.resource.data.viewers);
       allow update, delete: if isAdmin();
     }
     // One account per WhatsApp number. Claimed in the same write as the profile; nobody can read or take someone else's.
@@ -72,7 +98,9 @@ service cloud.firestore {
                     && exists(/databases/$(database)/documents/access/$(uid))
                     && (resource == null || !('done' in resource.data))
                     && request.resource.data.keys().hasOnly(['uid', 'state', 'updated', 'done', 'name', 'cls', 'stream', 'code', 'top', 'topN'])
-                    && request.resource.data.state is map && request.resource.data.state.size() <= 20;
+                    && request.resource.data.state is map && request.resource.data.state.size() <= 20
+                    && short(request.resource.data, 'name', 80) && short(request.resource.data, 'cls', 30) && short(request.resource.data, 'stream', 10) && short(request.resource.data, 'code', 10)
+                    && fewer(request.resource.data, 'top', 5) && fewer(request.resource.data, 'topN', 5);
       allow delete: if isAdmin();
       allow create: if isAdmin();   // staff restoring a report from the Bin
     }

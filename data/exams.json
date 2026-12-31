@@ -120,7 +120,7 @@
   "date": "2027-01-20",
   "label": "20–24 & 28 Jan 2027",
   "status": "confirmed",
-  "note": "Applications closed (late fee until 26 Nov 2026). Correction window: 27–29 Nov 2026. Exam city: 30 Dec 2026. Admit card: 13 Jan 2027. Session 2 is scheduled for 2–7 April 2027.",
+  "note": "Applications closed (late fee until 26 Nov 2026). Exam city intimation is out on the NTA JEE Main website since 30 Dec 2026. Admit card: 13 Jan 2027. Session 2 is scheduled for 2–7 April 2027.",
   "site": "https://jeemain.nta.nic.in",
   "id": "jee-main-session-1",
   "auto": [
@@ -319,5 +319,20 @@
   "auto": [],
   "deadline": "2027-03-23",
   "deadline_label": "Apply by 23 Mar 2027 (Session 1 or both)"
+ },
+ {
+  "exam": "MHT CET 2027",
+  "for": "Engineering and pharmacy courses at colleges in Maharashtra",
+  "streams": [
+   "pcm",
+   "pcb"
+  ],
+  "date": "2027-04-08",
+  "label": "8–13 & 16–26 Apr 2027",
+  "status": "tentative",
+  "note": "Marked tentative by the Maharashtra CET Cell (press release of 16 Nov 2026). First attempt: PCB group 8–13 Apr, PCM group 16–26 Apr 2027. Second attempt: PCB 6–8 May, PCM 10–15 May 2027. Application dates are awaited.",
+  "site": "https://cetcell.mahacet.org",
+  "id": "mht-cet",
+  "auto": []
  }
 ]

@@ -139,6 +139,16 @@ try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^u[0-
     viewer.addEventListener('close', () => { body.innerHTML = ''; });
     viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   }
+  // "On this page" list in articles: mark the section being read
+  const tocLinks = $$('.art-toc a');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const past = new Set(), io = new IntersectionObserver(es => {   // a heading counts as read once it is in the top third
+      es.forEach(x => past[x.isIntersecting ? 'add' : 'delete']('#' + x.target.id));
+      const cur = tocLinks.filter(l => past.has(l.hash)).pop() || tocLinks[0];
+      tocLinks.forEach(l => l.classList.toggle('on', l === cur));
+    }, { rootMargin: '99999px 0px -67% 0px' });
+    tocLinks.forEach(l => { const h = document.getElementById(l.hash.slice(1)); if (h) io.observe(h); });
+  }
   // Embedded players load once they are actually on screen (Google renders with a tall screen, so it still sees them)
   const lazyFrames = $$('iframe[data-src]');
   if (lazyFrames.length) {

@@ -344,7 +344,24 @@ def head_social(fname, title, schema):
     return img, alt, art
 
 # Content Security Policy: a meta tag, since GitHub Pages cannot send headers. Built per page in policy().
+def art_toc(body):
+    """Articles get an "On this page" list on the left (shown on wide screens only), made from their own h2 headings."""
+    m = re.search(r'(<div class="wrap art-grid">\s*)(<article class="article">.*?</article>)', body, re.S)
+    if not m or 'uni-body' in body: return body
+    items, used = [], set()
+    def head(h):
+        text = html.unescape(re.sub(r'<[^>]+>', '', h.group(2))).strip(); s = re.search(r'id="([^"]+)"', h.group(1))
+        hid = s.group(1) if s else 's-' + (re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')[:48].strip('-') or str(len(items)))
+        while hid in used: hid += '-2'
+        used.add(hid); items.append((hid, text))
+        return h.group(0) if s else f'<h2 id="{hid}"{h.group(1)}>{h.group(2)}</h2>'
+    art = re.sub(r'<h2([^>]*)>(.*?)</h2>', head, m.group(2), flags=re.S)
+    if len(items) < 3: return body
+    nav = '<nav class="art-toc" aria-label="On this page"><strong>On this page</strong><ol>' + ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in items) + '</ol></nav>'
+    return body[:m.start()] + m.group(1).replace('art-grid"', 'art-grid has-toc"') + nav + art + body[m.end():]
+
 def page(fname, title, desc, active, body, schema=''):
+    body = art_toc(body)
     title, desc = META.get(fname, (title, desc))
     img, img_alt, art = head_social(fname, title, schema)
     doc = f'''<!DOCTYPE html>
@@ -1224,7 +1241,7 @@ def build_blog():
                   "image": [f"https://myunimentor.in/assets/og/{p_['slug']}.jpg", "https://myunimentor.in/assets/img/og-image.jpg"], "mainEntityOfPage": f"https://myunimentor.in/{p_['slug']}",
                   "author": {"@type": "Person", "name": "Om Garg", "url": "https://myunimentor.in/omgarg", "jobTitle": "Founder, MyUniMentor"},
                   "publisher": {"@type": "Organization", "@id": "https://myunimentor.in/#org", "name": "MyUniMentor", "logo": {"@type": "ImageObject", "url": "https://myunimentor.in/assets/img/icon-v2-512.png"}}}
-        body = page_hero(p_['h1'], e(p_['lede']), "Blog", meta) + f'''
+        body = page_hero(p_['h1'], e(re.sub(r'<[^>]+>', '', p_['lede'])), "Blog", meta) + f'''
 <section class="section article-section"><div class="wrap art-grid">
   <article class="article">{p_['body']}</article>
   {article_aside([(x['h1'], x['slug'] + '.html') for x in rel] + [("All course guides", "courses.html"), ("Entrance exam calendar 2027", "exam-calendar.html")])}
@@ -1433,7 +1450,7 @@ AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Searc
 def page_text(fname):
     s = open(os.path.join(ROOT, fname), encoding='utf-8').read()
     m = re.search(r'<main[^>]*>(.*)</main>', s, re.S); s = m.group(1) if m else s
-    s = re.sub(r'<(script|style|svg|noscript|dialog)[^>]*>.*?</\1>', ' ', s, flags=re.S)
+    s = re.sub(r'<(script|style|svg|noscript|dialog)[^>]*>.*?</\1>', ' ', s, flags=re.S); s = re.sub(r'<nav class="art-toc".*?</nav>', ' ', s, flags=re.S)
     s = re.sub(r'<(h[1-3])[^>]*>', '\n\n## ', s); s = re.sub(r'<(li|dt)[^>]*>', '\n- ', s); s = re.sub(r'<(p|dd|summary|tr|br)[^>]*>', '\n', s)
     s = re.sub(r'<[^>]+>', ' ', s); s = html.unescape(s)
     s = re.sub(r'[ \t]+', ' ', s); s = re.sub(r'\n[ \t]+', '\n', s); s = re.sub(r'\n{3,}', '\n\n', s)
@@ -1466,6 +1483,7 @@ def build_seo_files():
         txt = re.sub(r'\?v=[0-9a-f]+', '', open(f, encoding='utf-8').read())
         m = re.search(r'(?s)<main.*?</main>', txt); txt = m.group(0) if m else txt          # only the page's own content counts
         txt = re.sub(r'"dateModified": ?"[^"]*"|Updated \d{1,2} \w{3} \d{4}', '', txt)   # the date itself is not a content change
+        txt = re.sub(r'<nav class="art-toc".*?</nav>', '', txt).replace('art-grid has-toc"', 'art-grid"'); txt = re.sub(r'<h2 id="s-[^"]*"', '<h2', txt)   # the side list is layout, not content
         txt = txt.replace(' data-rm>', ' onerror="this.remove()">')   # same logo as before the Dec 2026 security update: not a content change
         h = hashlib.md5(txt.encode()).hexdigest()
         if known.get(u, {}).get('hash') != h: known[u] = {'hash': h, 'date': today}

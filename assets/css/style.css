@@ -2603,3 +2603,19 @@ body:has(#adm) .mbar { display: none; }
 }
 @media (min-width: 961px) { .cta-inner { flex-wrap: nowrap; } .cta-inner > :first-child { flex: 1 1 0; min-width: 0; } .cta-inner > :last-child { flex: none; } }
 @media (min-width: 1400px) { .hs-a .reels { --hs-w: calc((100% - 70px) / 6); } }   /* the six school films fill the row */
+/* summit film: film at the right edge, school covers as a full row that fills the space beside it */
+@media (min-width: 961px) {
+  .film-grid { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(3rem, 5.5vw, 6rem); }
+  .film .film-frame { width: clamp(20rem, 27vw, 24rem); justify-self: end; }
+  .film h2 { max-width: none; }
+  .film .summit-intro { max-width: 62ch; }
+  .film-facts { gap: 3.5rem; }
+  .film-covers { display: block; margin-bottom: 0; }
+  .film-covers ul { gap: clamp(.6rem, 1vw, 1rem); margin-bottom: .9rem; }
+  .film-covers li { flex: 1 1 0; width: auto; margin-left: 0; border: 0; border-radius: 14px; }
+}
+/* three city numbers on one row; letters next to their quote; no hole at the end of the testimonials */
+@media (min-width: 561px) { .fp-list { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem clamp(1rem, 2vw, 2rem); } .fp-list li { max-width: 9rem; } }
+@media (min-width: 961px) { .lor-grid { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: clamp(3rem, 5.5vw, 6rem); } .lor-grid p, .lor-grid blockquote { max-width: none; } }
+@media (min-width: 1500px) { .tgrid:not(.t-strip) .tcard:last-child:nth-child(3n + 2) { grid-column: span 2; } .tgrid:not(.t-strip) .tcard.has-photo:last-child:nth-child(3n + 2) { grid-template-columns: 17% 1fr; } .tgrid:not(.t-strip) .tcard:last-child:nth-child(3n + 2) blockquote { max-width: none; } }
+@media (min-width: 961px) { .fp-grid .hero-actions { gap: .6rem; } .fp-grid .hero-actions .btn { padding-inline: 1.15rem; } }

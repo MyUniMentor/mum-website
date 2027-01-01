@@ -14,6 +14,8 @@ City fields everywhere complete and correct spellings from `assets/data/cities.j
 
 Share images: `tools/og.py` makes a 1200×630 image per page in `assets/og/` (cached in `data/og.json`; it only redraws when a title changes). Commit both. CSS rules that only style `/account`, `/admin` and `/test` (`.acct`, `.adm`, `.psy`) are split into `assets/css/app.min.css` at build time and loaded only on those pages.
 
+Layout (Jan 2027): page width is `--wrap` in `assets/css/style.css`, and from 1500px screens the base font grows, so size things in rem, not px. The large-screen rules sit in the "wider layout" block at the end of that file. Articles get an "On this page" list (`art_toc()` in build.py) from their h2s by themselves. Check any layout change at 390, 1366, 1920 and 2560 px. An article's `lede` is shown as plain text, so put no links in it.
+
 ## Where content lives
 - `data/exams.json` — exam calendar. Fields: exam, for, date (YYYY-MM-DD), label (as shown), status (`confirmed` | `tentative` | `expected`), streams, note, site (official URL).
   Also keep these fields when editing: `id` (stable slug without the year, never change it), `auto` (streams that get this exam by default), and optional `deadline` (YYYY-MM-DD) + `deadline_label` for the registration deadline. Give new exams an `id` and `auto` too.

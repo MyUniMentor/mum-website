@@ -2595,3 +2595,11 @@ body:has(#adm) .mbar { display: none; }
 @media (min-width: 1700px) { .org-grid:not(.unis-grid) { grid-template-columns: repeat(6, 1fr); } .unis-grid .logo-card { aspect-ratio: 2.5/1; } }
 @media (min-width: 2200px) { :root { --wrap: 108rem; } }
 @media (max-width: 560px) { .cred-list li { grid-template-columns: 2.4rem minmax(0, 1fr); } .cred-list span { white-space: normal; border-radius: 14px; text-align: left; } .org-meta { flex-wrap: wrap; gap: .35rem .6rem; } #schools .uni-tools { justify-content: flex-start; } .uni-tools .search, .uni-tools .search input { width: 100%; } }
+/* founder band: a smaller photo, and a quote that fills the space beside it */
+@media (min-width: 961px) {
+  .founder-band .founder-grid { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: clamp(3rem, 5.5vw, 6rem); }
+  .founder-band blockquote { max-width: none; font-size: clamp(1.5rem, 1rem + 1.25vw, 2.1rem); line-height: 1.4; }
+  .founder-band::before { top: 2.5rem; right: max(3vw, (100% - var(--wrap)) / 2); font-size: 15rem; line-height: .9; }
+}
+@media (min-width: 961px) { .cta-inner { flex-wrap: nowrap; } .cta-inner > :first-child { flex: 1 1 0; min-width: 0; } .cta-inner > :last-child { flex: none; } }
+@media (min-width: 1400px) { .hs-a .reels { --hs-w: calc((100% - 70px) / 6); } }   /* the six school films fill the row */

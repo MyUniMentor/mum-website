@@ -1530,6 +1530,102 @@ POSTS = [
   ("Does BITS Pilani accept JEE Main scores?", "No. BITS Pilani says in its official FAQs that it does not consider JEE Main scores. Admission is based on the BITSAT score, along with the Class 12 marks rule, and there is no management quota.")],
  "related": ["viteee-2027-guide", "jee-main-2027-session-1-guide", "engineering-branches-explained"]
 },
+{
+ "slug": "iiser-iat-2027-guide",
+ "date": "2027-01-01",
+ "tag": "Entrance exams",
+ "title": "IISER IAT 2027: Date, Eligibility, Courses | MyUniMentor",
+ "h1": "IISER IAT 2027: exam date, eligibility and courses for PCM and PCB students",
+ "desc": "IISER Aptitude Test 2027 is on 6 June. See who can apply, which courses need Maths, when the form opens and how admission to the seven IISERs works.",
+ "read": 6,
+ "lede": "The IISER Aptitude Test (IAT) is the single entrance test for the seven Indian Institutes of Science Education and Research. IAT 2027 is on Sunday 6 June, and both PCM and PCB students can take it. This guide covers the dates, the marks rule, which courses need Maths and how admission works. The facts come from the official IISER admissions website, checked on 1 January 2027.",
+ "body": """
+<h2>IAT 2027 dates: what is announced and what is not</h2>
+<p>The IISERs announced the test date in a <a href="https://www.iiseradmission.in/notices" target="_blank" rel="noopener">notice on 14 December 2026</a>. Most other dates are still to come.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Status on 1 January 2027</th></tr></thead>
+<tbody>
+<tr><td><strong>Application form</strong></td><td>Expected to open in early March 2027 (marked tentative)</td></tr>
+<tr><td><strong>Last date to apply</strong></td><td>Not announced</td></tr>
+<tr><td><strong>Test</strong></td><td>Sunday 6 June 2027, computer-based, at centres across India</td></tr>
+<tr><td><strong>Counselling schedule</strong></td><td>Not announced</td></tr>
+</tbody></table></div>
+<p>The early March opening comes from the <a href="https://www.iiseradmission.in/faqs" target="_blank" rel="noopener">official FAQs</a>. Board exams will be running at that time, so it is easy to miss. We track the date on our <a href="exam-calendar.html">entrance exam calendar</a>.</p>
+
+<h2>What is an IISER?</h2>
+<p>IISERs are institutes for students who want to study science in depth and try real research. There are seven: Pune, Kolkata, Mohali, Bhopal, Thiruvananthapuram, Tirupati and Berhampur. Each one is autonomous and awards its own degrees.</p>
+<p>Their main course is the five-year BS-MS, which gives you a bachelor's and a master's degree together. The final year includes a compulsory research thesis. All seven are fully residential, so you live in a campus hostel.</p>
+
+<h2>Who can apply for IAT 2027</h2>
+<p>These rules are from the <a href="https://www.iiseradmission.in/eligibility" target="_blank" rel="noopener">official eligibility page</a> for 2027:</p>
+<ul>
+<li><strong>Year:</strong> you passed Class 12 in 2025 or 2026, or you are appearing in 2027. Students who took a gap year can therefore apply.</li>
+<li><strong>Stream:</strong> science, with at least three of Biology, Chemistry, Mathematics and Physics.</li>
+<li><strong>Marks:</strong> at least 60%, or 55% for SC, ST and PwD students.</li>
+<li><strong>Board:</strong> recognised by COBSE, the council of Indian school boards.</li>
+</ul>
+<p>Read the marks rule carefully. The percentage is worked out from your marks in all subjects, not only the science ones. A weak English or optional paper can pull you below the line. The year that counts is the year you first passed, so a later improvement exam does not change it.</p>
+<p>You can apply while your Class 12 result is pending. You upload the result when the counselling portal opens after the IAT results.</p>
+
+<h2>Which courses need Maths</h2>
+<p>This is the question PCB students ask most. Maths is not compulsory for the regular five-year BS-MS. It is compulsory for the other courses.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Course</th><th>Where</th><th>Maths in Class 12</th></tr></thead>
+<tbody>
+<tr><td><strong>BS-MS (5 years)</strong></td><td>All seven IISERs</td><td>Not compulsory</td></tr>
+<tr><td><strong>BS-MS in Computational and Data Sciences (5 years)</strong></td><td>Kolkata</td><td>Compulsory</td></tr>
+<tr><td><strong>BS in Economic Sciences (4 years)</strong></td><td>Bhopal</td><td>Compulsory</td></tr>
+<tr><td><strong>BS in Economic and Statistical Sciences (4 years)</strong></td><td>Tirupati</td><td>Compulsory</td></tr>
+<tr><td><strong>B.Tech (4 years)</strong></td><td>Bhopal</td><td>Compulsory</td></tr>
+</tbody></table></div>
+<p>The B.Tech at Bhopal has three branches: Chemical Engineering, Electrical Engineering and Computer Science, and Data Science and Engineering. Mohali has also added BS-MS majors in Geology and Environmental Sciences.</p>
+<p>In the regular BS-MS you generally do not pick a department at the time of admission. You choose it after you join, and the major is allotted in the second or third year, depending on the IISER. That helps if you like science but cannot yet decide between, say, biology and chemistry.</p>
+
+<h2>Test pattern: what we know so far</h2>
+<p>The official site says IAT 2027 will have 60 questions from Biology, Chemistry, Mathematics and Physics. Its FAQs say all four subjects carry equal weight.</p>
+<p>That matters for your preparation. A PCM student will see Biology questions, and a PCB student will see Maths questions. The marking scheme, syllabus and mock test for 2027 are <a href="https://www.iiseradmission.in/iat" target="_blank" rel="noopener">marked "will be released soon"</a>. Until then, treat any marking scheme on a coaching website as last year's.</p>
+
+<h2>How admission works</h2>
+<ol>
+<li><strong>One form.</strong> A single application is valid for all seven IISERs.</li>
+<li><strong>One test.</strong> IAT 2027 is the only way in. The IISERs do not run a separate JEE or NEET route.</li>
+<li><strong>Preferences.</strong> Your offer depends on your IAT rank, the seats available and the order of choices you submit.</li>
+<li><strong>Rounds.</strong> Seats are filled through counselling rounds after the result.</li>
+</ol>
+<p>The site lists 2,343 seats in total for 2027. The split by institute and course has not been published yet, and neither have closing ranks. Be careful with any "expected cut-off" you read before then.</p>
+
+<h2>Where else an IAT score can help</h2>
+<p>The Indian Institute of Science (IISc), Bengaluru also used the IAT for its four-year Bachelor of Science (Research) in 2026. Its <a href="https://bs-ug.iisc.ac.in/admissions/selection-process" target="_blank" rel="noopener">selection page</a> lists IAT 2026 or JEE Advanced 2026 for Indian students, with Physics, Chemistry and Mathematics in Class 12. The page still shows the 2026 rules, so check it again for 2027. IISc runs its own admission process, separate from the IISERs.</p>
+
+<div class="callout"><strong>MyUniMentor tip</strong><p>IAT falls at the end of a crowded season. JEE Advanced is on 23 May, exactly two weeks earlier. NEET UG is expected in early May, and NTA lists CUET UG for May and June without exact dates. Use those two weeks after your main exam for the subject you dropped in Class 11. If you are a PCM student, that means Biology from your NCERT books. If you are a PCB student, it means basic Maths.</p></div>
+
+<h2>Is an IISER right for you?</h2>
+<p>It is a good fit if most of these are true:</p>
+<ul>
+<li>You enjoy asking why something works, not only solving the question.</li>
+<li>You are open to higher studies, a PhD or a research career.</li>
+<li>You are comfortable with five years on a residential campus.</li>
+<li>You would study science even without a fixed job title at the end.</li>
+</ul>
+<p>Think again if your real goal is a core engineering job or medicine. Compare the options in our <a href="engineering-branches-explained.html">engineering branches guide</a> or our guide to <a href="careers-after-pcb-beyond-mbbs.html">careers after PCB beyond MBBS</a>. Many students take IAT alongside JEE or NEET because it keeps a strong science option open.</p>
+
+<h2>What to do now</h2>
+<ol>
+<li><strong>Put boards first.</strong> You need 60% across all subjects, so give time to every paper. Our <a href="class-12-board-exams-2027.html">Class 12 boards guide</a> has the schedule.</li>
+<li><strong>Set a reminder for 1 March.</strong> Start checking iiseradmission.in for the form from that day.</li>
+<li><strong>Keep your documents together.</strong> Have your Class 10 and 12 records and any category certificate ready.</li>
+<li><strong>Read about the seven campuses.</strong> You will need an order of preference, and each IISER has its own strengths.</li>
+</ol>
+<p>Not sure whether research, engineering or medicine suits you? <a href="contact.html">Book a free counselling session</a> and talk it through with us.</p>
+<p>Dates and rules can change. Always confirm on iiseradmission.in before you act.</p>
+""",
+ "faq": [
+  ("When is the IISER Aptitude Test 2027?", "IAT 2027 is on Sunday 6 June 2027. It is a computer-based test held at centres across India, as announced by the IISERs on 14 December 2026."),
+  ("When will the IAT 2027 application form open?", "The official IISER FAQs say the application portal is tentatively scheduled to open at the beginning of March 2027. The last date to apply has not been announced yet."),
+  ("Can PCB students apply to IISERs without Maths?", "Yes, for the regular five-year BS-MS, where Maths in Class 12 is not compulsory. Maths is compulsory for the B.Tech, the four-year BS courses and the BS-MS in Computational and Data Sciences."),
+  ("Can I get into an IISER with a JEE or NEET score?", "No. The IISERs say there is a single admission channel, and all candidates are admitted through IAT 2027. You need to fill in the IAT form and take the test.")],
+ "related": ["careers-after-pcb-beyond-mbbs", "jee-advanced-2027-eligibility", "bitsat-2027-guide"]
+},
 ]
 
 from content_boards import BOARD_POSTS

@@ -1802,7 +1802,7 @@ def build_404():
 EXAMS = D('exams.json')
 CITIES = D('cities.json')
 TESTIMONIALS = D('testimonials.json')
-CHECKED = '1 January 2027'
+CHECKED = '2 January 2027'
 
 def build_exam_calendar():
     from datetime import date
@@ -1820,7 +1820,7 @@ def build_exam_calendar():
         ("When is JEE Advanced 2027?", "JEE Advanced 2027 will be held on 23 May 2027, organised by IIT Delhi. Only the top JEE Main candidates are eligible to appear."),
         ("When are VITEEE and COMEDK UGET 2027?", "VITEEE 2027, for B.Tech at the VIT campuses, is scheduled from 27 April to 2 May 2027 (marked tentative by VIT), and applications are open until 31 March 2027. COMEDK UGET 2027, for engineering seats at member private colleges in Karnataka, will be held on Saturday 8 May 2027; its application dates are awaited."),
         ("When is BITSAT 2027?", "BITSAT 2027, the entrance test for BITS Pilani, has two sessions: 20–22 April and 27–29 May 2027 (marked tentative by BITS Pilani). Applications opened on 28 December 2026 and close on 23 March 2027 for Session 1 or both sessions; a separate window for Session 2 runs from 21 April to 3 May 2027. Read our <a href=\"bitsat-2027-guide.html\">BITSAT 2027 guide</a>."),
-        ("When is MHT CET 2027?", "The Maharashtra CET Cell has announced tentative dates for MHT CET 2027, the entrance test for engineering and pharmacy courses at colleges in Maharashtra. First attempt: 8–13 April for the PCB group and 16–26 April 2027 for the PCM group. Second attempt: 6–8 May for PCB and 10–15 May 2027 for PCM. Application dates are awaited."),
+        ("When is MHT CET 2027?", "The Maharashtra CET Cell has announced tentative dates for MHT CET 2027, the entrance test for engineering and pharmacy courses at colleges in Maharashtra. First attempt: 8–13 April for the PCB group and 16–26 April 2027 for the PCM group. Second attempt: 6–8 May for PCB and 10–15 May 2027 for PCM. Application dates are awaited. The CET Cell has moved to a new official website, cet.maharashtra.gov.in."),
         ("When is NEET UG 2027?", "NTA has not issued the NEET UG 2027 notification yet. Its website lists the exam on the first Sunday of May 2027 (2 May) and the application window in February–March 2027, so treat these as expected until the official notice is out."),
         ("When is CUET UG 2027?", "NTA has not announced exact CUET UG 2027 dates yet. Its website lists the exam window as May–June 2027 and the application window as February–March 2027. Read our <a href=\"cuet-guide-class-12.html\">CUET guide</a>."),
         ("When is CLAT 2027?", "CLAT 2027 was scheduled for 6 December 2026, from 2 pm to 4 pm. Applications closed on 31 October 2026. Dates for CLAT 2028 are awaited. See our <a href=\"law-after-12th.html\">law after 12th guide</a>."),
